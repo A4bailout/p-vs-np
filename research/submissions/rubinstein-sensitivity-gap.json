@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rubinstein's separation: sensitivity ≤ √n but block sensitivity ≥ n/2, so every decision tree needs depth ≥ s²/2",
+  "claim": "Rubin.result uses pr-129's flip, Blocks, BS and Sens on pr-70's decision trees over Nat-indexed variables. A block is a list of pairs of variables. Block B is hit by x at a pair p in B when, among the variables of B, exactly the two of p are true. R Bs is the OR over the blocks of being hit at some pair. Good Bs says pairs have distinct variables, the pairs of a block are disjoint, and each variable lies in at most one block. The theorem proves two things. (1) Sensitivity bound: if Good Bs, there are at most s blocks, and every block has at most s variables, then Sens (R Bs) s. On a 1-input every sensitive variable lies in one hit block. On a 0-input each block contains at most one sensitive variable, because two different variables completing the same block to hits at pairs p and p' would force the symmetric difference of p and p' to have exactly two elements, impossible for equal or disjoint pairs. (2) For the family with 2q blocks of q pairs (n = 4q² variables): sensitivity is at most 2q = √n. The all-false input has 2q² = n/2 disjoint sensitive blocks (the pairs), so every bound BS (R) b has b ≥ 2q². Every decision tree computing R has depth at least 2q² = s²/2, by pr-129's bs ≤ D. This is Rubinstein's quadratic gap between sensitivity and block sensitivity, on the track's definitions.",
+  "novelty": "pr-129 proves s ≤ bs ≤ C ≤ D and D ≤ s·bs² ≤ bs³, and lists Rubinstein's separation of s from bs as not formalized. pr-100 proves deg ≤ s² (Huang). No credited record shows any gap between sensitivity and block sensitivity. This record gives the classical explicit family with s ≤ √n and bs ≥ n/2 on pr-129's exact definitions, and transfers it to decision-tree depth through pr-129's bs ≤ D. It shows that the polynomial relations proved on the track cannot collapse to linear ones in s. The mathematics is Rubinstein's (1995); no priority is claimed. The contribution is the kernel-checked, core-Lean formalization, including a general sensitivity bound for OR-of-exactly-one-pair functions over arbitrary disjoint pair blocks.",
+  "prior_art": [
+    {
+      "reference": "D. Rubinstein, Sensitivity vs. block sensitivity of Boolean functions, Combinatorica 15(2), 1995, https://doi.org/10.1007/bf01200762",
+      "relationship": "Source of the function and of the quadratic separation formalized here."
+    },
+    {
+      "reference": "N. Nisan, CREW PRAMs and Decision Trees, SIAM Journal on Computing 20(6), 1991, https://doi.org/10.1137/0220062",
+      "relationship": "Introduces block sensitivity and asks how it relates to sensitivity."
+    },
+    {
+      "reference": "Accepted track contribution pr-129-c2166c4b1474-07cc99703dd0 (block-sensitivity-chain, PR #129)",
+      "relationship": "Imported formal dependency: flip, Blocks, BS, Sens, nodup_len and BlockSens.result part (3), bs ≤ D. Its limitations name this separation as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution PR #100 (huang-sensitivity)",
+      "relationship": "Not imported. Proves deg ≤ s², on a different variable model; Huang's bs ≤ s⁴ remains unformalized on the track."
+    }
+  ],
+  "research_direction": "Sensitivity versus block sensitivity on the track's decision trees: explicit separations",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/bf01200762",
+        "title": "Sensitivity vs. block sensitivity of Boolean functions",
+        "authors": [
+          "David Rubinstein"
+        ],
+        "relationship": "Source of the separating function formalized here.",
+        "priority_evidence": "Published in Combinatorica 15(2), 1995, pages 297–299."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/129",
+        "title": "Block sensitivity on the track's decision trees: s ≤ bs ≤ C ≤ D, C ≤ s·bs, D ≤ C₁·bs₀, hence D ≤ s·bs² ≤ bs³",
+        "authors": [
+          "filipmm (pr-129)"
+        ],
+        "relationship": "Supplies the definitions and the imported bs ≤ D.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #129), 2026-12-12."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the records on the research branch of MuncleUscles/p-vs-np were read; pr-129 names Rubinstein's separation as not formalized and no record shows a gap between s and bs. No search for external proof-assistant formalizations was made. The proof was written against pr-129's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rubinstein-sensitivity-gap.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rubinstein-sensitivity-gap.json --lean (dependency pr-129, with pr-99 and pr-70, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-129-c2166c4b1474-07cc99703dd0",
+      "use": "The statement uses pr-129's Blocks, BS and Sens with its flip; the 1-input case uses its nodup_len; part (2) applies BlockSens.result.2.2.1 (bs ≤ D) to the 2q² disjoint sensitive pairs to bound decision-tree depth.",
+      "importance": "Essential: the measures are pr-129's, and the depth consequence is its bs ≤ D."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The measures are pr-129's (the same wallet's earlier record) and the function is Rubinstein's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical separation; no P-versus-NP consequence is claimed. Measures are stated as bounds: the exact sensitivity and block sensitivity of the family are not computed, only s ≤ √n and bs ≥ n/2. The best known separations (bs ≈ (2/3)s², Ambainis–Sun) and Huang's upper bound bs ≤ s⁴ are not formalized. Variable layout is fixed to consecutive pairs; the general sensitivity bound needs the Good disjointness conditions as hypotheses."
+}

@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Every Boolean function of n variables has a circuit with at most 24·2ⁿ/n gates, so Shannon's 2ⁿ/(4n) bound is tight up to a constant factor",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "720",
+      "awardBudget": "900",
+      "initialPaid": "720",
+      "impactReserve": "180",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-102-6b353c2e9a37-8d90174531b5"
       ],
       "report": "reports/pr-137-e6d2ef41d24b-3cffcc3f2a71.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49036031096",
-      "updatedAt": "2026-12-12T23:03:06.828Z",
+      "updatedAt": "2026-12-12T23:03:12.290Z",
       "commentId": 7661366445,
       "needsResume": true
     },

@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Khrapchenko's bound is tight: parity of n = 2^k variables has minimum De Morgan formula size exactly n², and size at most n·2^⌈log₂n⌉ for every n",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-101-c8af4b7dd10c-a84ca89b7532"
+      ],
       "report": "reports/pr-136-5c36eeb1aba9-3ac63095b805.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49034281132",
-      "updatedAt": "2026-12-12T22:31:56.429Z",
+      "updatedAt": "2026-12-12T22:32:01.361Z",
       "commentId": 7661114842,
       "needsResume": true
     },

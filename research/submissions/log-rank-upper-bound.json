@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rank upper bound for deterministic communication: D(f) ≤ rank(M_f) + 1, so log₂ rank ≤ D ≤ rank + 1 on pr-103's model",
+  "claim": "LogRankUpper.result works in pr-103's deterministic protocol model (Prot X Y with run and depth) with its 0/1 matrices M f b over ℚ, for finite X and Y. (1) Every protocol computing f has rank(M f true) + rank(M f false) ≤ 2^depth (pr-103's log-rank lower bound). (2) Some protocol computing f has depth at most rank(M f true) + 1. The proof picks a linearly independent set b of columns spanning the column space, so |b| = rank. Alice announces, column by column, whether her row has a 1 there; then Bob, who knows Alice's row on b, announces f(x, y). Correctness rests on one lemma: two rows that agree on a spanning set of columns agree on every column, by induction over the span, since each column is a linear combination of the basis columns. So log₂ rank(M_f) − 1 ≤ D(f) ≤ rank(M_f) + 1: deterministic complexity lies between the logarithm of the rank and the rank. The log-rank conjecture asks whether the upper end can be made polylogarithmic.",
+  "novelty": "pr-103 proves the log-rank lower bound and lists the log-rank conjecture as not addressed. No credited record gives any protocol bounded in terms of rank, so the track had only the lower half of the rank–complexity relation. This record proves the classical upper bound D(f) ≤ rank + 1 on pr-103's exact model, with a protocol built from a column basis, and pairs it with pr-103's lower bound. This frames the log-rank conjecture precisely on the track's definitions. The argument is classical (folklore, see Kushilevitz–Nisan; Lovász–Saks 1988 for the conjecture) and no priority is claimed; the contribution is the kernel-checked formalization.",
+  "prior_art": [
+    {
+      "reference": "K. Mehlhorn, E. M. Schmidt, Las Vegas is better than determinism in VLSI and distributed computing, STOC 1982, https://doi.org/10.1145/800070.802208",
+      "relationship": "Source of the log-rank lower bound formalized in pr-103 and imported here."
+    },
+    {
+      "reference": "L. Lovász, M. Saks, Lattices, Möbius functions and communication complexity, FOCS 1988, https://doi.org/10.1109/sfcs.1988.21924",
+      "relationship": "Formulates the log-rank conjecture that this sandwich frames."
+    },
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Standard presentation of the rank upper bound D(f) ≤ rank(M_f) + 1 formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Imported formal dependency: Prot, run, depth, M and CommCC.result part (2), the log-rank lower bound, are used. Its limitations list the log-rank conjecture as not addressed."
+    }
+  ],
+  "research_direction": "Rank and communication complexity on the track's protocol model: both halves of the rank relation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook presentation of the rank upper bound formalized here.",
+        "priority_evidence": "Published by Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://doi.org/10.1109/sfcs.1988.21924",
+        "title": "Lattices, mobius functions and communications complexity",
+        "authors": [
+          "László Lovász",
+          "Michael Saks"
+        ],
+        "relationship": "States the log-rank conjecture framed by this sandwich.",
+        "priority_evidence": "Published in the proceedings of FOCS 1988, pages 81–90."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, exact D(EQ)=D(DISJ)=n+1, D(IP)≥n",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the protocol model, the matrices and the imported lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-103 proves only the lower half of the rank relation and no record bounds protocol depth by rank. No search for external proof-assistant formalizations was made. The proof was written against pr-103's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/log-rank-upper-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/log-rank-upper-bound.json --lean (dependency pr-103 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+      "use": "Part (1) is CommCC.result.2.1 (rank(M f true) + rank(M f false) ≤ 2^depth); part (2) builds a protocol in pr-103's Prot for its matrix M f true, using Prot.run/depth lemmas.",
+      "importance": "Essential: the model, matrices and lower half of the sandwich are pr-103's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The model and lower bound are pr-103's; the upper bound is classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical bound; no P-versus-NP consequence is claimed. The upper bound is linear in the rank, exponentially far from the lower bound; the best known upper bounds (O(√rank · log rank), Lovett 2014) and the log-rank conjecture itself are not formalized. Rank is over ℚ of the 1-matrix only; the symmetric bound with the 0-matrix is not stated separately. The protocol comes from an existence proof (a chosen column basis)."
+}

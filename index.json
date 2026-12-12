@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-136-5c36eeb1aba9-3ac63095b805",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+            "points": "20",
+            "reason": "The downstream proof directly applies the earlier artifact's parity lower bound to establish minimality and force its constructed formula's size to equal n². Its recursive construction also uses the earlier formula datatype, evaluation, literal-count size and associated lemmas. This is meaningful reuse, not merely an import or citation. However, these are classical results and replaceable formal infrastructure, warranting modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Award one band, totaling 20 points from the existing 60-point reserve. The earlier lower-bound proof and the downstream upper-bound construction supply distinct mathematical components; the evidence does not indicate artificial splitting, circular attribution or duplicate awards. Unused communication-complexity results receive no credit, and the shared definitions and lower bound are assessed together rather than rewarded separately. This single classical application does not justify a higher band. Return the remaining 40 points to the downstream contributor, leaving the 240-point upfront payout unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-136-5c36eeb1aba9-3ac63095b805.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49034281132",
-      "updatedAt": "2026-12-12T22:42:37.771Z",
+      "updatedAt": "2026-12-12T22:42:42.937Z",
       "commentId": 7661114842,
       "needsResume": true
     },

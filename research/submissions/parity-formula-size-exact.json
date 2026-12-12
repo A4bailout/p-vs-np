@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Khrapchenko's bound is tight: parity of n = 2^k variables has minimum De Morgan formula size exactly n², and size at most n·2^⌈log₂n⌉ for every n",
+  "claim": "ParityFormula.result uses pr-101's De Morgan formulas (Form α with constants, literals, binary AND/OR, size = number of literal leaves) and its parity function, for any finite variable type α. (1) Upper bound: if |α| ≤ 2^k, some formula computing parity has at most |α|·2^k leaves. The proof splits any variable set S with |S| ≤ 2^k into halves and builds formulas for parity and its negation together, with x ⊕ y = (x ∧ ¬y) ∨ (¬x ∧ y) and ¬(x ⊕ y) = (x ∧ y) ∨ (¬x ∧ ¬y), so the size satisfies L(S) ≤ 2(L(S₁) + L(S₂)) ≤ |S|·2^k. (2) Exactness: if |α| = 2^k, some formula computing parity has exactly |α|² leaves, and every formula computing parity has at least |α|² leaves by pr-101's Khrapchenko bound. So the minimum De Morgan formula size of parity on n = 2^k variables is exactly n², and for every n it lies between n² and n·2^⌈log₂ n⌉ < 2n².",
+  "novelty": "pr-101 proves Khrapchenko's lower bound n² for parity and states in its limitations that the bound is tight for De Morgan formulas but that tightness is not proved. This record proves it, giving the track its first exact formula-size value for an explicit function and a matching upper bound within a factor 2 for every n. The construction is the classical recursive one (Yablonskii); no priority is claimed. The contribution is the kernel-checked track-native formalization on pr-101's definitions.",
+  "prior_art": [
+    {
+      "reference": "V. M. Khrapchenko, Complexity of the realization of a linear function in the class of Π-circuits, Mathematical Notes 9(1), 1971, https://doi.org/10.1007/bf01405045",
+      "relationship": "The n² lower bound for parity, formalized in pr-101 and used here for exactness."
+    },
+    {
+      "reference": "S. V. Yablonskii, 1954 (realization of a linear function in the class of π-schemes), as surveyed by Rychkov 2018",
+      "relationship": "Classical recursive construction giving n² for n a power of two; reproduced here. The original paper was not consulted directly."
+    },
+    {
+      "reference": "K. L. Rychkov, Complexity of the Realization of a Linear Boolean Function in the Class of π-Schemes, Journal of Applied and Industrial Mathematics 12(3), 2018, https://doi.org/10.1134/s1990478918030146",
+      "relationship": "Studies exact π-scheme complexity of linear functions for general n; the exact values for n not a power of two are not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-101-c8af4b7dd10c-a84ca89b7532 (karchmer-wigderson-khrapchenko, PR #101)",
+      "relationship": "Imported formal dependency: Form, eval, size and parity are its definitions, and KWFormula.result part (4) is the lower bound."
+    }
+  ],
+  "research_direction": "Exact De Morgan formula complexity of explicit functions on the track's formula model, starting with parity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/bf01405045",
+        "title": "Complexity of the realization of a linear function in the class of Π-circuits",
+        "authors": [
+          "V. M. Khrapchenko"
+        ],
+        "relationship": "Source of the matching lower bound, formalized by pr-101.",
+        "priority_evidence": "Published in Mathematical Notes of the Academy of Sciences of the USSR 9(1), 1971, pages 21–23."
+      },
+      {
+        "reference": "https://doi.org/10.1134/s1990478918030146",
+        "title": "Complexity of the Realization of a Linear Boolean Function in the Class of π-Schemes",
+        "authors": [
+          "K. L. Rychkov"
+        ],
+        "relationship": "Survey and refinement of the exact complexity of linear functions, crediting the recursive upper bound.",
+        "priority_evidence": "Published in Journal of Applied and Industrial Mathematics 12(3), 2018, pages 540–576."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/101",
+        "title": "Karchmer–Wigderson (general and monotone) and Khrapchenko's bound: parity formulas need n² leaves",
+        "authors": [
+          "MuncleUscles (pr-101)"
+        ],
+        "relationship": "Supplies the formula model and the imported lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #101), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the limitations of all records on the research branch of MuncleUscles/p-vs-np (head bc251c4) were read; pr-101 names the tightness of its parity bound as not proved and no record proves it. No search for external proof-assistant formalizations was made. The proof was written against pr-101's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parity-formula-size-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/parity-formula-size-exact.json --lean (dependency pr-101 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "Part (2) applies KWFormula.result's fourth component (every formula computing parity has at least |α|² leaves) for the lower half of the exact value; Form, eval, size, the eval/size lemmas and parity are pr-101's.",
+      "importance": "Essential: the exact value is the meeting point of pr-101's lower bound and the construction here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The formula model and lower bound are pr-101's; the construction is classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Exactness is proved only when the number of variables is a power of two; for other n the value lies between n² and n·2^⌈log₂n⌉, and the known exact values (Rychkov) are not formalized. Depth is not bounded here. Only parity is treated; Andreev's function and n³-type bounds remain open on the track."
+}

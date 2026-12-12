@@ -22,13 +22,29 @@
       "impactReserve": "140",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-134-cd0204223b5e-775749182859",
+        "status": "provisional",
+        "budget": 140,
+        "band_points": 46,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-131-32a1d9e099de-3d52bb5536fe",
+            "points": "46",
+            "reason": "The downstream proof uses the earlier weakening lemma in the base case and to initialize both resolution chains at each induction step. This is concrete, useful reuse, but the lemma is routine infrastructure directly reconstructible from the resolution rule. The downstream theorem also applies the earlier result's lower-bound component, which merely forwards an existing Haken bound; this warrants no separate discovery or duplicate impact credit. The earlier completeness construction and its size bound are not used."
+          }
+        ],
+        "reason": "Award one band (46 points) for demonstrated, replaceable infrastructure use. The downstream subset construction supplies the substantive new formal development; neither the forwarded lower bound nor repeated applications of weakening justify additional bands. The evidence does not establish circular attribution or artificial splitting requiring rejection of this modest award. The remaining 94 reserve points return to the downstream contributor; the upfront payout remains unchanged, with no extra issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-131-32a1d9e099de-3d52bb5536fe"
       ],
       "report": "reports/pr-134-cd0204223b5e-775749182859.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49027034713",
-      "updatedAt": "2026-12-12T21:42:13.744Z",
+      "updatedAt": "2026-12-12T21:42:19.704Z",
       "commentId": 7659983255,
       "needsResume": true
     },

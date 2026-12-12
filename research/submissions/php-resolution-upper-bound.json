@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Haken's bound is tight in the exponent: PHP^{n+1}_n has a dag-like resolution refutation with at most 3(n+2)³·2^(n+1) lines",
+  "claim": "PHPUpper.result works in pr-93's dag-like resolution with weakening (RP, finite line set K) for pr-93's PHP^{n+1}_n with n = m + 1 holes. (1) Some refutation has K.card ≤ 3(m+3)³·2^(m+2) = 3(n+2)³·2^(n+1). For a set S of pigeons and a hole index k, T(S, k) is the clause saying some pigeon of S sits in a hole ≥ k. By induction on k, T(S, k) is derived for every S with |S| = k + 1. For k = 0 it is a weakening of a pigeon axiom. For |S| = k + 2, the clauses T(S \\ {i}, k) give T(S, k + 1) by two resolution chains. The first chain, for each i ∈ S, resolves away the literals x_{r,k} (r ∈ S \\ {i}) against the hole clauses ¬x_{i,k} ∨ ¬x_{r,k}, producing ¬x_{i,k} ∨ T(S, k + 1). The second resolves the literals x_{i,k} of T(S \\ {i₀}, k) against those clauses. For S the set of all n + 1 pigeons, T(S, n) is the empty clause. All lines lie in an explicit set indexed by (subset, pigeon, hole, chain position), giving the size bound. (2) Every refutation has at least 2^⌊n/20⌋ lines (Haken, through pr-131). Hence the minimum dag-like resolution refutation size of PHP^{n+1}_n is 2^Θ(n), between 2^⌊n/20⌋ and 3(n+2)³·2^(n+1).",
+  "novelty": "pr-126 proves Haken's lower bound 2^⌊n/20⌋. pr-131 proves completeness and brackets the minimum refutation size of PHP between 2^⌊n/20⌋ and 3·2^((n+1)n), and its limitations name the known 2^O(n) upper bound as not formalized. This record supplies that construction, so the exponent is determined up to a constant factor: the minimum size is 2^Θ(n). It is the track's first explicit refutation of a standard hard formula whose size matches the order of the lower bound. The construction is classical (cf. Buss–Turán 1988); no priority is claimed. The contribution is the kernel-checked, track-native refutation with explicit constants, reusing pr-131's weakening lemma and lower bound.",
+  "prior_art": [
+    {
+      "reference": "S. R. Buss, G. Turán, Resolution proofs of generalized pigeonhole principles, Theoretical Computer Science 62, 1988, https://doi.org/10.1016/0304-3975(88)90072-2",
+      "relationship": "Upper bounds for resolution refutations of pigeonhole principles; the classical subset-based 2^O(n) construction is formalized here for PHP^{n+1}_n."
+    },
+    {
+      "reference": "A. Haken, The intractability of resolution, Theoretical Computer Science 39, 1985, https://doi.org/10.1016/0304-3975(85)90144-6",
+      "relationship": "The matching lower bound, formalized in pr-126 and imported through pr-131."
+    },
+    {
+      "reference": "Accepted track contribution pr-131-32a1d9e099de-3d52bb5536fe (resolution-completeness-php-window, PR #131)",
+      "relationship": "Imported formal dependency: ResComplete.weaken and ResComplete.result part (3), the lower bound, are used. Its limitations name this construction as not formalized."
+    },
+    {
+      "reference": "Accepted track contributions pr-126 (Haken) and pr-93 (wide-clause lemma, calculus and PHP encoding)",
+      "relationship": "Transitive dependencies through pr-131: RP, L, X, Ax, pigCl and holeCl are pr-93's."
+    }
+  ],
+  "research_direction": "Exact resolution complexity of the pigeonhole principle on the track: matching upper bound to Haken's theorem",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(88)90072-2",
+        "title": "Resolution proofs of generalized pigeonhole principles",
+        "authors": [
+          "Samuel R. Buss",
+          "György Turán"
+        ],
+        "relationship": "Classical upper bounds for pigeonhole resolution refutations; the construction formalized here follows this line.",
+        "priority_evidence": "Published in Theoretical Computer Science 62, 1988, pages 311–317."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/131",
+        "title": "Dag-like resolution is sound and complete with at most 3·2^|E| lines, so PHP^{n+1}_n has a refutation and its minimum size lies in [2^⌊n/20⌋, 3·2^((n+1)n)]",
+        "authors": [
+          "filipmm (pr-131)"
+        ],
+        "relationship": "Supplies the imported weakening lemma and lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #131), 2026-12-12."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the records on the research branch of MuncleUscles/p-vs-np were read; pr-131 names the 2^O(n) PHP upper bound as not formalized and no record gives an explicit refutation of PHP. No search for external proof-assistant formalizations was made. The proof was written against pr-93's, pr-126's and pr-131's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/php-resolution-upper-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/php-resolution-upper-bound.json --lean (dependency pr-131, with pr-126 and pr-93, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-131-32a1d9e099de-3d52bb5536fe",
+      "use": "Part (2) applies ResComplete.result.2.2 (m+1) K hK for the 2^⌊n/20⌋ lower bound; ResComplete.weaken provides every weakening step of the construction (the k = 0 base and the first line of each chain). RP, L, X, Ax, pigCl and holeCl come from pr-93 through pr-131.",
+      "importance": "Essential: the lower half of 2^Θ(n) and the weakening steps are pr-131's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The calculus is pr-93's; the lower bound and weakening lemma come from pr-126 and pr-131 (the latter two by the same wallet). The construction is classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical construction; no P-versus-NP consequence is claimed. Constants are not optimized (the lower bound has exponent n/20, the upper bound n + O(log n)), and the result is for n ≥ 1 holes. Size is the number of distinct lines K.card. Tree-like size, regular resolution, the weak pigeonhole principle and other calculi are not treated. The line set is an explicit superset of the lines used, not a minimal refutation."
+}

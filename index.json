@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Odd-charge Tseitin formulas on K_(3κ+2) and the hypercube have refutations: pr-82's resolution is complete, giving explicit size windows for pr-83 and pr-85",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -25,7 +25,7 @@
       ],
       "report": "reports/pr-135-583c95324d8d-00193a609089.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49029911908",
-      "updatedAt": "2026-12-12T22:02:54.259Z",
+      "updatedAt": "2026-12-12T22:03:00.598Z",
       "commentId": 7660469260,
       "needsResume": true
     },

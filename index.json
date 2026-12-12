@@ -22,13 +22,29 @@
       "impactReserve": "180",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-137-e6d2ef41d24b-3cffcc3f2a71",
+        "status": "provisional",
+        "budget": 180,
+        "band_points": 60,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-102-6b353c2e9a37-8d90174531b5",
+            "points": "60",
+            "reason": "The downstream construction substantively reuses the exact circuit representation and evaluation semantics: its compiler targets Circ, vals_compile uses vals_succ to establish semantic correctness, and eval_compile transfers the constructed program's behavior to those circuits. The earlier Shannon bound also supplies the matching lower bound. This is useful but replaceable classical infrastructure, not discovery credit; repeating the lower bound in the downstream conjunction does not warrant an additional award."
+          }
+        ],
+        "reason": "Award one band, paying 60 points from the existing 180-point reserve. The evidence demonstrates concrete semantic integration, not merely citation or import. The earlier counting result is independently meaningful, and no artificial splitting or circular attribution is demonstrated. Its classical, replaceable role does not justify a higher band. The remaining 120 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-102-6b353c2e9a37-8d90174531b5"
       ],
       "report": "reports/pr-137-e6d2ef41d24b-3cffcc3f2a71.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49036031096",
-      "updatedAt": "2026-12-12T23:04:40.599Z",
+      "updatedAt": "2026-12-12T23:04:46.265Z",
       "commentId": 7661366445,
       "needsResume": true
     },

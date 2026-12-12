@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Rank upper bound for deterministic communication: D(f) ≤ rank(M_f) + 1, so log₂ rank ≤ D ≤ rank + 1 on pr-103's model",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-103-5ae3b3c97a12-3f724b34f141"
+      ],
       "report": "reports/pr-139-b99fd102d32d-7b65575004a9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49041278731",
-      "updatedAt": "2026-12-12T23:46:47.760Z",
+      "updatedAt": "2026-12-12T23:46:52.834Z",
       "commentId": 7662137524,
       "needsResume": true
     },

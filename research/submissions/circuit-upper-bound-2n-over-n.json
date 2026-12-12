@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Every Boolean function of n variables has a circuit with at most 24·2ⁿ/n gates, so Shannon's 2ⁿ/(4n) bound is tight up to a constant factor",
+  "claim": "Lupanov.result works in pr-102's circuit model: Circ n s has s gates, each applying any of the 16 binary Boolean operations to two of the n + s wires, with uncomputed wires reading false. The theorem proves three things. (1) For n ≥ 8 some function needs more than 2ⁿ/(4n) gates (Shannon, pr-102). (2) For 1 ≤ n and k ≤ n, every f : (Fin n → Bool) → Bool has a circuit with at most 6·2^(2^k) + 3·2^(n−k) gates. The construction first builds a table holding a wire for every function of the first k inputs, stage by stage. Each function of j + 1 inputs is (x_j ∧ g₁) ∨ (¬x_j ∧ g₀) from two functions of j inputs, three gates each, so the whole table costs at most 6·2^(2^k) gates. A multiplexer tree over the other n − k inputs, with three gates per node and table wires at the leaves, then selects the restriction of f, costing 3·(2^(n−k) − 1) gates. The circuit is written as a straight-line program and compiled into pr-102's format by a general correctness lemma. (3) Choosing k with 2^k ≈ n − log₂ n, every function of n ≥ 1 variables has a circuit with s gates where s·n ≤ 24·2ⁿ. Hence the circuit complexity of the hardest n-variable function is Θ(2ⁿ/n), between 2ⁿ/(4n) and 24·2ⁿ/n.",
+  "novelty": "pr-102 proves Shannon's counting lower bound 2ⁿ/(4n) and lists the matching upper bound (Lupanov) as not formalized. No credited record gives a circuit construction for arbitrary functions; the only explicit circuits on the track are pr-102's parity chain. This record proves the O(2ⁿ/n) upper bound with an explicit constant on pr-102's exact model, so the worst-case circuit complexity is pinned to Θ(2ⁿ/n). It also adds a reusable straight-line-program layer with a compilation theorem into pr-102's circuits. The construction is classical (Muller 1956; Lupanov's sharper (1 + o(1))·2ⁿ/n is not claimed) and no priority is claimed. The contribution is the kernel-checked formalization.",
+  "prior_art": [
+    {
+      "reference": "D. E. Muller, Complexity in Electronic Switching Circuits, IRE Transactions on Electronic Computers EC-5(1), 1956, https://doi.org/10.1109/tec.1956.5219786",
+      "relationship": "Source of the O(2ⁿ/n) upper bound for all Boolean functions via a table of small functions and a multiplexer, formalized here with an explicit constant."
+    },
+    {
+      "reference": "O. B. Lupanov, 1958 (circuit synthesis with (1 + o(1))·2ⁿ/n gates)",
+      "relationship": "Sharper asymptotic upper bound; not formalized here, only the constant-factor version."
+    },
+    {
+      "reference": "C. E. Shannon, The Synthesis of Two-Terminal Switching Circuits, Bell System Technical Journal 28(1), 1949, https://doi.org/10.1002/j.1538-7305.1949.tb03624.x",
+      "relationship": "The counting lower bound, formalized in pr-102 and imported here."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102)",
+      "relationship": "Imported formal dependency: Op, Circ, vals, eval, vals_succ and Circuits.result part (3), Shannon's bound, are used. Its limitations name Lupanov's upper bound as not formalized."
+    }
+  ],
+  "research_direction": "Circuit complexity on the track's circuit model: matching upper bound to Shannon's counting argument",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/tec.1956.5219786",
+        "title": "Complexity in Electronic Switching Circuits",
+        "authors": [
+          "David E. Muller"
+        ],
+        "relationship": "Source of the table-plus-multiplexer construction formalized here.",
+        "priority_evidence": "Published in IRE Transactions on Electronic Computers EC-5(1), 1956, pages 15–19."
+      },
+      {
+        "reference": "https://doi.org/10.1002/j.1538-7305.1949.tb03624.x",
+        "title": "The Synthesis of Two-Terminal Switching Circuits",
+        "authors": [
+          "Claude E. Shannon"
+        ],
+        "relationship": "Source of the matching counting lower bound, formalized by pr-102.",
+        "priority_evidence": "Published in Bell System Technical Journal 28(1), 1949, pages 59–98."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/102",
+        "title": "Boolean circuits and Shannon's counting bound",
+        "authors": [
+          "MuncleUscles (pr-102)"
+        ],
+        "relationship": "Supplies the circuit model and the imported lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #102), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 the records on the research branch of MuncleUscles/p-vs-np were read; pr-102 names the Lupanov upper bound as not formalized and no record constructs circuits for arbitrary functions. No search for external proof-assistant formalizations was made. The proof was written against pr-102's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/circuit-upper-bound-2n-over-n.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/circuit-upper-bound-2n-over-n.json --lean (dependency pr-102 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-102-6b353c2e9a37-8d90174531b5",
+      "use": "The circuits are pr-102's Circ with its vals/eval semantics; the compilation lemma unfolds vals with vals_succ. Part (1) is Circuits.result.2.2.1 (Shannon's 2ⁿ/(4n) lower bound).",
+      "importance": "Essential: the model and the matching lower bound are pr-102's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The circuit model and lower bound are pr-102's; the construction is classical (Muller 1956). No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical construction; no P-versus-NP consequence is claimed, and no explicit function is shown to need large circuits. The constant 24 is not optimized, and Lupanov's (1 + o(1))·2ⁿ/n is not formalized. The gap between the constants 1/4 and 24 remains. Depth is not bounded. The circuits come from an existence proof (classical choice for the table's function enumeration)."
+}

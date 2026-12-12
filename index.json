@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-133-44bd669a95a3-82272e3ecf59",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-129-c2166c4b1474-07cc99703dd0",
+            "points": "20",
+            "reason": "Concrete proof-body reuse goes beyond an import: the sensitivity proof applies nodup_len to bound sensitive variables in a hit block, the separation constructs disjoint sensitive pairs using flip and Blocks, and the final depth bound applies BlockSens.result.2.2.1 to that family. This is useful, replaceable infrastructure implementing classical mathematics, warranting modest impact credit rather than discovery credit or a higher band."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The downstream contribution supplies a distinct separating construction and sensitivity argument, rather than merely restating the earlier inequalities; the evidence does not establish artificial splitting, circular attribution, or duplicate awards. The earlier artifact's remaining inequality chain is not credited merely because it is bundled with the used theorem. Its demonstrated role is standard infrastructure, so no additional bands are justified. The remaining 40 reserve points return to the downstream contributor; the upfront payout stays unchanged, with no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-129-c2166c4b1474-07cc99703dd0"
       ],
       "report": "reports/pr-133-44bd669a95a3-82272e3ecf59.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49024844130",
-      "updatedAt": "2026-12-12T21:08:08.791Z",
+      "updatedAt": "2026-12-12T21:08:14.618Z",
       "commentId": 7659636972,
       "needsResume": true
     },

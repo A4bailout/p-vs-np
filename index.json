@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Haken's bound is tight in the exponent: PHP^{n+1}_n has a dag-like resolution refutation with at most 3(n+2)³·2^(n+1) lines",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-134-cd0204223b5e-775749182859.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49027034713",
-      "updatedAt": "2026-12-12T21:38:53.806Z",
+      "updatedAt": "2026-12-12T21:38:58.923Z",
       "commentId": 7659983255,
       "needsResume": true
     },

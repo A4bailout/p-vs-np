@@ -1,0 +1,69 @@
+{
+  "title": "Every read-once formula is evasive: decision-tree depth equals the number of variables, so C₀·C₁ ≥ n",
+  "claim": "ReadOnceEvasive.result works on pr-70/pr-99's decision trees (DTree, evalT, depthT) and their inputs Nat → Bool. A formula is built from variables, NOT and binary AND/OR gates (Fm); it is read-once when its list of leaf variables has no duplicates. (1) For every read-once F, any 0-certificate size c0 and 1-certificate size c1 of evalF F satisfy |vars F| ≤ c0·c1 (pr-99's D ≤ C₀·C₁ combined with (2)). (2) Every decision tree computing a read-once F has depth at least |vars F|. (3) Some tree computing F has depth exactly |vars F|. The lower bound is an explicit adversary. It propagates a partial assignment to a status (fixed or open) for every subformula and keeps an invariant: no gate has one input fixed to its controlling value while the other is still open. Under the invariant, a read-once formula with an unassigned variable is open, and an open formula takes both values on the subcube (the disjoint variable sets of a gate's inputs let assignments be glued). Each query can be answered keeping the invariant, so the evaluation path of the resulting input queries every variable.",
+  "novelty": "#132 (and-or-quadratic-separation) proves AND-of-ORs is evasive and lists in its limitations that the general evasiveness of other read-once formulas is not formalized. This record proves it for every read-once formula of any depth, with negations and mixed AND/OR gates, on the track's exact decision-tree model. The adversary is a new structural invariant rather than #132's block-specific potential argument. With pr-99 it yields C₀(F)·C₁(F) ≥ n for all read-once F. The theorem is folklore in decision-tree complexity; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "H. Buhrman, R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288 (2002), https://doi.org/10.1016/S0304-3975(01)00144-X",
+      "relationship": "Survey covering evasiveness and the decision-tree measures used here."
+    },
+    {
+      "reference": "R. Heiman, I. Newman, A. Wigderson, On read-once threshold formulae and their randomized decision tree complexity, Theoretical Computer Science 107 (1993), https://doi.org/10.1016/0304-3975(93)90254-Q",
+      "relationship": "Studies decision-tree complexity of read-once formulas; the deterministic evasiveness formalized here is the classical baseline."
+    },
+    {
+      "reference": "Accepted track contribution pr-99-f8538ea6d43d-1905bbde485f (certificate-decision-tree, PR #99)",
+      "relationship": "Imported formal dependency: CertGlobal, queryList and CertDT.result part (1) (D ≤ C₀·C₁) are used; pr-70's DTree model comes through it."
+    },
+    {
+      "reference": "Accepted track contribution and-or-quadratic-separation (PR #132)",
+      "relationship": "Proves the AND-of-ORs instance and names the general read-once case as not formalized; not imported."
+    }
+  ],
+  "research_direction": "Decision-tree complexity on the track's model: evasiveness of all read-once formulas",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(01)00144-X",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Background on evasiveness and certificate complexity.",
+        "priority_evidence": "Published in Theoretical Computer Science 288, 2002."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/99",
+        "title": "Decision-tree depth is at most C₀·C₁",
+        "authors": [
+          "MuncleUscles (pr-99)"
+        ],
+        "relationship": "Supplies the decision-tree and certificate definitions and the D ≤ C₀·C₁ theorem used in part (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #99), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; #132 names general read-once evasiveness as not formalized and no record proves it. No search for external proof-assistant formalizations was made. The proof was written against pr-99/pr-70's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "dependencies": [
+    {
+      "id": "pr-99-f8538ea6d43d-1905bbde485f",
+      "use": "Part (1) applies CertDT.result.1 (a tree of depth ≤ C₀·C₁ computing f) and bounds its depth below by part (2); the model DTree/evalT/depthT and certificates are pr-99/pr-70's, and part (3) uses pr-99's queryList.",
+      "importance": "Essential: the decision-tree model and the certificate bound come from pr-99."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. No third-party code was copied. The model is pr-70/pr-99's; the theorem is folklore."
+  },
+  "limitations": "Gates are binary (unbounded fan-in AND/OR is covered by nesting). Variables are natural numbers; n is the number of leaves, which equals the number of distinct variables by read-onceness. Randomized decision-tree complexity of read-once formulas (Saks–Wigderson, Heiman–Newman–Wigderson) and the Rivest–Vuillemin theorem for monotone graph properties are not formalized. No P-versus-NP consequence is claimed.",
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/read-once-formulas-evasive.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/read-once-formulas-evasive.json --lean (dependencies fetched by exact bundle hash)."
+  }
+}

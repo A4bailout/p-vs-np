@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Torus Tseitin tree-like size is 2^Θ(n): separator search gives refutations with fewer than 2^(12n+5) nodes, matching pr-88's 2^(⌊n/3⌋−5) bound",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-88-3d8e0f70de0a-6144ba9626ea"
+      ],
       "report": "reports/pr-158-3906a5f31547-29398cf5afaa.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49138094576",
-      "updatedAt": "2026-12-13T17:29:20.044Z",
+      "updatedAt": "2026-12-13T17:29:26.166Z",
       "commentId": 7676506859,
       "needsResume": true
     },

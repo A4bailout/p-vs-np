@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Harper's exact edge-isoperimetric inequality on the hypercube, tight on subcubes, with Tseitin resolution width n/2 on Q_d",
+  "claim": "HarperCube.result works on pr-85's hypercube Q_d, d = N1 m = m+1 (vertices Vx m = Fin d → Bool, edges Ex m, incidence hnb m), with pr-71's edge boundary bd, Tseitin CNF TAx and resolution with weakening Res, and pr-57's Holds. Let hh be h(0) = h(1) = 0, h(n) = h(⌊n/2⌋) + h(⌈n/2⌉) + ⌊n/2⌋. (1) For d = e+3, n = 2^d and every charge χ: if the number of charged vertices is odd, no assignment satisfies TAx (hnb (e+2)) χ (this restates pr-85); and for every w < 2^(e+2) = n/2 there is no Res (TAx (hnb (e+2)) χ) w [], so every refutation has a derived clause with at least n/2 literals. (2) Exact Harper: for every m and S ⊆ Vx m, d·|S| ≤ |bd S| + 2h(|S|), equivalently S spans at most h(|S|) edges (that edge form is not stated). (3) For k ≤ d the k-subcube sub m k (coordinates ≥ k fixed to false) has 2^k vertices and |bd (sub m k)| + 2h(2^k) = d·2^k. (4) h(a) + h(b) + min(a, b) ≤ h(a+b); 2h(2^k) = k·2^k; t ≤ 2^k ⇒ 2h(t) ≤ k·t. (5) h(k) = Σ_{i<k} popcount(i), with pc the binary digit sum. Method: (2) by induction on d, splitting S on one coordinate with pr-85's ce_succ and sum_cons; the halves S₀, S₁ are joined by at least ||S₁| − |S₀|| cut edges (pr-85's sum_le3, pA, pB), and the superadditivity in (4), proved by strong induction with a parity split from h(2m) = 2h(m) + m and h(2m+1) = h(m) + h(m+1) + m, closes the step; pr-85's sz_mem and ce_bd pass from its cut count ce to bd. (3) bounds the subcube's boundary by its (d−k)·2^k outgoing edges and meets (2). (1): (2) with h(2^(d−2) + t) = h(2^(d−2)) + h(t) + t gives |bd S| ≥ n/2 whenever n/4 ≤ |S| < n/2; pr-71's Ben-Sasson–Wigderson theorem (TseitinWidth.result part 3) with K = n/4, with connectivity of smaller sets from pr-85's weak isoperimetry (conn_arith, card_cube, hinj, hinc3), gives the width bound.",
+  "novelty": "pr-85's limitations state: \"Only the weak isoperimetric inequality min(|S|, |Sᶜ|) ≤ |∂S| is proved, not Harper's exact form.\" This record proves Harper's exact form on pr-85's own definitions, with the extremal function h in recursive and popcount form and equality on every subcube, so the inequality cannot be improved at |S| = 2^k. It then raises the hypercube Tseitin width bound. pr-85's formal statement already allows any K with 3K ≤ 2^d, i.e. width about ⌊n/3⌋ (its record names the n/4 instance); here the bound is n/2, so the gain is ⌊n/3⌋ → n/2. n/2 is the limit of the boundary-expansion method on Q_d, since a half-cube has boundary exactly n/2. The true minimum width lies between n/2 and roughly the hypercube cutwidth ⌊2n/3⌋ + d (upper side via PR #87's sweep bound, not formalized for Q_d here). The unsatisfiability half of conjunct (1) restates pr-85. Harper's inequality, its binary-digit-sum form and subcube extremality are classical (Harper 1964, Lindsey 1964, Bernstein 1967, Hart 1976). This is a formalization; no discovery or priority is claimed. The new content is the kernel-checked exact inequality on the track's model and its use in pr-71's width theorem.",
+  "prior_art": [
+    {
+      "reference": "L. H. Harper, Optimal assignments of numbers to vertices, J. SIAM 12(1) (1964) 131–135, https://doi.org/10.1137/0112012",
+      "relationship": "The exact edge-isoperimetric inequality of the hypercube formalized here."
+    },
+    {
+      "reference": "J. H. Lindsey II, Assignment of numbers to vertices, Amer. Math. Monthly 71(5) (1964), https://doi.org/10.2307/2312587",
+      "relationship": "Independent proof that initial segments maximize induced edges in products of chains, including the hypercube."
+    },
+    {
+      "reference": "A. J. Bernstein, Maximally connected arrays on the n-cube, SIAM J. Appl. Math. 15(6) (1967) 1485–1489, https://doi.org/10.1137/0115129",
+      "relationship": "Another proof of the maximum number of edges spanned by k vertices of Q_d."
+    },
+    {
+      "reference": "S. Hart, A note on the edges of the n-cube, Discrete Math. 14(2) (1976) 157–163, https://doi.org/10.1016/0012-365X(76)90058-3",
+      "relationship": "The extremal function as a binary digit sum and its recursive properties, formalized in conjuncts (4) and (5)."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2) (2001) 149–169, https://doi.org/10.1145/375827.375835",
+      "relationship": "Width lower bound from boundary expansion, applied through pr-71 with K = n/4."
+    },
+    {
+      "reference": "Accepted track contribution pr-85-da8ed4324705-be63be8d54d0 (tseitin-hypercube-size, PR #85)",
+      "relationship": "Imported formal dependency: the hypercube model, coordinate-splitting lemmas and weak isoperimetry. Its limitations name Harper's exact form as not proved."
+    },
+    {
+      "reference": "Accepted track contribution pr-71-72adb3fd5e4f-f59f75a4b7c1 (tseitin-resolution-width, PR #71), on pr-57's CNF semantics",
+      "relationship": "Used through pr-85's closure, not declared: TseitinWidth.result part (3), Res, TAx, bd, mem_bd and tax_local; pr-57's Holds states unsatisfiability."
+    },
+    {
+      "reference": "Accepted track contribution PR #87 (tseitin-cutwidth-complete-upper)",
+      "relationship": "Cutwidth sweep upper bound on refutation width; context for the upper side on Q_d, not used or instantiated here."
+    }
+  ],
+  "research_direction": "Formal Tseitin lower bounds: exact hypercube isoperimetry and the n/2 width limit of boundary expansion",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0112012",
+        "title": "Optimal assignments of numbers to vertices",
+        "authors": [
+          "L. H. Harper"
+        ],
+        "relationship": "Source of the exact edge-isoperimetric inequality formalized here.",
+        "priority_evidence": "Published in J. SIAM 12(1), 1964. Independent proofs: J. H. Lindsey II, Amer. Math. Monthly 71(5), 1964 (doi 10.2307/2312587); A. J. Bernstein, SIAM J. Appl. Math. 15(6), 1967 (doi 10.1137/0115129)."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0012-365X(76)90058-3",
+        "title": "A note on the edges of the n-cube",
+        "authors": [
+          "Sergiu Hart"
+        ],
+        "relationship": "Source of the binary-digit-sum form of the extremal function.",
+        "priority_evidence": "Published in Discrete Mathematics 14(2), 1976."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/85",
+        "title": "Tseitin formulas on the hypercube: edge isoperimetry, resolution width ≥ n/4, and a 2^Ω(n/log n) dag-like resolution size lower bound",
+        "authors": [
+          "acastellana (pr-85)"
+        ],
+        "relationship": "Supplies the hypercube model, the splitting lemmas and weak isoperimetry.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #85)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/71",
+        "title": "Resolution width lower bounds for Tseitin formulas from boundary expansion, with a k² bound on complete graphs",
+        "authors": [
+          "acastellana (pr-71)"
+        ],
+        "relationship": "Supplies the Tseitin CNF, boundary and Ben-Sasson–Wigderson width theorem, reached through pr-85's closure.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #71)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-85's limitations name Harper's exact form as not proved and no record proves it. No search for external proof-assistant formalizations was made. The proof was written against pr-85's exact source and compiled in the pinned Lean 4.36 image with the dependency closure assembled as the verifier does."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/harper-edge-isoperimetry.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/harper-edge-isoperimetry.json --lean (dependency pr-85 fetched by exact bundle hash, with its closure pr-84, pr-82, pr-71, pr-57)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-85-da8ed4324705-be63be8d54d0",
+      "use": "Supplies Vx, Ex, N1, hnb, sz and ce, and the lemmas ce_succ, sum_cons, sum_le3, pA, pB (Harper induction), ce_bd and sz_mem (from ce to bd), conn_arith, card_cube, hinj, hinc3 and TseitinHypercube.result part (1), its weak isoperimetry (connectivity in the width proof); part (2)'s odd-charge unsatisfiability is restated in conjunct (1). pr-71, reached through pr-85's closure and not declared, supplies TseitinWidth.result part (3), the Ben-Sasson–Wigderson width theorem applied with K = n/4, and Res, TAx, bd, mem_bd, tax_local.",
+      "importance": "Essential: the hypercube model, the coordinate-splitting lemmas and the connectivity input are pr-85's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The mathematics is Harper's, Lindsey's, Bernstein's, Hart's and Ben-Sasson–Wigderson's; the model and lemmas are pr-85's and pr-71's (@acastellana), built on pr-57. No third-party code was copied."
+  },
+  "limitations": "Sharpness is shown only at |S| = 2^k (subcubes); extremal sets of other sizes are not formalized. The edge form d|S| = |∂S| + 2|E(S)| is not formalized, so 'S spans at most h(|S|) edges' is not stated. No real logarithms: the log-free lemma harper_log, |S| ≤ 2^k ⇒ (d − k)|S| ≤ |∂S|, is in the source but not in result. The width part covers d ≥ 3 only; n/2 is the limit of boundary expansion and no matching upper bound on Q_d is formalized. pr-85's size bound is not re-derived from the new width. pr-71 is used through pr-85's closure without being declared. This bundle has closure depth 4 (pr-85, pr-84, pr-71, pr-57), the verifier's limit, so no future bundle can declare it as a dependency. Compiled locally in the pinned Lean image; the official verifier check has not yet run. No P-versus-NP consequence is claimed."
+}

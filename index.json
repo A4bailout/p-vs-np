@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-152-99aa9e60485c-8fba2aed7ef1",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-100-f00890bc0bec-518c92bf74e1",
+            "points": "20",
+            "reason": "The downstream proof applies the earlier sensitivity theorem to the full coordinate set after proving the top Fourier coefficient equals 2. This supplies an input with k² ≤ sens², which combines with the downstream upper bound sens ≤ k to establish exact attainment. Its sensitivity, bit-flip and integer Fourier definitions also support the concrete proofs. This is meaningful mathematical integration, but replaceable: exact sensitivity can instead be demonstrated directly using an input with one zero in each block. The reused mathematics is known infrastructure, not a new discovery."
+          }
+        ],
+        "reason": "Award one band, paying 20 points from the existing 60-point reserve. The evidence establishes substantive use, but the readily available direct witness and classical nature of the construction do not justify a higher band. The downstream Fourier computation and upper-bound analysis remain its own contribution; there is no demonstrated circular attribution or artificial splitting warranting rejection. No duplicate allocation is made for the definitions and theorem within the same artifact. The remaining 40 reserve points return to the downstream contributor, with the 240-point upfront payout unchanged and no additional issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-100-f00890bc0bec-518c92bf74e1"
       ],
       "report": "reports/pr-152-99aa9e60485c-8fba2aed7ef1.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49116951245",
-      "updatedAt": "2026-12-13T14:22:40.610Z",
+      "updatedAt": "2026-12-13T14:22:46.839Z",
       "commentId": 7673372421,
       "needsResume": true
     },

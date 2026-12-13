@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rivest–Vuillemin: if f on p^k variables is invariant under a transitive set of permutations and f(0) ≠ f(1), every decision tree for f has depth ≥ p^k",
+  "claim": "RV.result works on pr-70's decision-tree model (DTree, evalT, depthT) and its OR function anyFrom. sS h V β is the signed sum of h over the subcube whose free variables are the list V and which agrees with β elsewhere; an input has sign (−1)^(number of variables of V set to true). WeaklySym n f means: for each i < n there is a permutation σ of Nat (with inverse τ) fixing every j ≥ n, with σ 0 = i and f(x∘σ) = f(x) for all x. IsPrime p is 2 ≤ p with only divisors 1 and p. For every prime p and every k: (1) some tree computes anyFrom x 0 (p^k) with depth exactly p^k (pr-70's tree), and every tree computing it has depth ≥ p^k. This is a non-vacuity witness for (3), weaker than pr-70, which proves D(OR_n) = n for all n. (2) Balance lemma: for every φ : Bool → Int, every tree t, every duplicate-free list V and every base point β, if depthT t < |V| then sS (φ ∘ evalT t) V β = 0. (3) Rivest–Vuillemin: if WeaklySym (p^k) f and f(all false) ≠ f(x) where x j = (j < p^k), then every tree computing f has depth ≥ p^k. (4) The same conclusion holds when f is invariant under the cyclic shift of x 0, …, x (p^k − 1). Method: (2) by induction on trees, since a leaf subcube keeps a free variable and its signed sum cancels. With φ = indicator, Σ_w c_w = 0, where c_w is the signed count of weight-w inputs with f = 1. Double counting pairs (input of weight w with f = 1, coordinate set to 1) using only transitivity gives w·c_w = n·d_w, so p ∣ c_w for 0 < w < n. Then c_0 + c_n ≡ 0 (mod p), but |c_0 + c_n| = 1 when f(0) ≠ f(1). All counting is in core Lean with no imports.",
+  "novelty": "pr-132 (and-or-quadratic-separation, PR #132) says in its limitations: \"Only read-once AND-of-ORs is treated; the general evasiveness of other read-once formulas and the Rivest–Vuillemin theorem are not formalized.\" The read-once half is covered by our separate PR #151 (read-once formulas evasive, on pr-99). This record covers the Rivest–Vuillemin half. No credited decision-tree record (pr-70, pr-99, pr-129, pr-132, pr-133) uses a counting or divisibility (algebraic) evasiveness argument; they use adversary or certificate arguments. pr-100 has Fourier coefficients but does not connect them to depth. The balance lemma (2) is new on the track: every signed (top-Fourier-type) sum of a depth-D tree over more than D free variables vanishes, the signed-sum form of deg ≤ D. It is stated for any base point and any φ, so it is reusable. The theorem is Rivest and Vuillemin's (1976); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "R. L. Rivest, J. Vuillemin, On recognizing graph properties from adjacency matrices, Theoretical Computer Science 3(3) (1976) 371–384, https://doi.org/10.1016/0304-3975(76)90053-0",
+      "relationship": "Source of the theorem formalized here (weakly symmetric functions on a prime-power number of variables with f(0) ≠ f(1) are evasive). The double-counting proof used is a form of their orbit argument."
+    },
+    {
+      "reference": "J. Kahn, M. Saks, D. Sturtevant, A topological approach to evasiveness, Combinatorica 4(4) (1984) 297–306, https://doi.org/10.1007/BF02579140",
+      "relationship": "Proves evasiveness of monotone graph properties on a prime-power number of vertices; not formalized here."
+    },
+    {
+      "reference": "H. Buhrman, R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288 (2002), https://doi.org/10.1016/S0304-3975(01)00144-X",
+      "relationship": "Survey covering evasiveness and the decision-tree measures used here."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (decision-tree-complexity, PR #70)",
+      "relationship": "Imported formal dependency: DTree, evalT, depthT, anyFrom and exact_decision_tree_complexity are used."
+    },
+    {
+      "reference": "Accepted track contribution pr-132-f1ffae1aeb7a-cadfcf213f23 (and-or-quadratic-separation, PR #132)",
+      "relationship": "Source of the gap: its limitations name the Rivest–Vuillemin theorem as not formalized. Not imported."
+    }
+  ],
+  "research_direction": "Evasiveness on the track's decision-tree model by algebraic counting: Rivest–Vuillemin for transitive symmetry on p^k variables",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(76)90053-0",
+        "title": "On recognizing graph properties from adjacency matrices",
+        "authors": [
+          "Ronald L. Rivest",
+          "Jean Vuillemin"
+        ],
+        "relationship": "Source of the theorem formalized here.",
+        "priority_evidence": "Published in Theoretical Computer Science 3(3), 1976."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/70",
+        "title": "Exact decision-tree complexity of OR and parity",
+        "authors": [
+          "MuncleUscles (pr-70)"
+        ],
+        "relationship": "Supplies the decision-tree model, the OR function and the optimal OR tree used in part (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #70), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-132 names the Rivest–Vuillemin theorem as not formalized and no record proves it. No search for external proof-assistant formalizations was made. The proof was written against pr-70's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rivest-vuillemin-weakly-symmetric-evasive.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rivest-vuillemin-weakly-symmetric-evasive.json --lean (dependency pr-70 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-70-2c32e5cd026a-e3bacd5c12a6",
+      "use": "Part (1) cites exact_decision_tree_complexity for the depth-p^k tree computing OR, as the non-vacuity witness for (3). All parts are stated and proved on pr-70's DTree, evalT and depthT; part (1) uses its anyFrom.",
+      "importance": "Essential: the decision-tree model and the OR witness are pr-70's; the counting argument is new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Rivest and Vuillemin's; the model is pr-70's. No third-party code was copied."
+  },
+  "limitations": "Only the prime-power case n = p^k with f(0) ≠ f(1) is proved; the conclusion is depth ≥ p^k. Graph-property consequences (Aanderaa–Karp–Rosenberg, the v²/4 bound for monotone graph properties) and the Kahn–Saks–Sturtevant topological method are not formalized. Weak symmetry is stated through a family of permutations σ with σ 0 = i for each i < n, not through a formal group. f may depend on variables ≥ n; the bound still holds, as Rivest–Vuillemin for the restriction. Part (1) is a non-vacuity witness and is weaker than pr-70. The official full verifier check (pnp check --lean) has not yet been run; the source compiles in the pinned Lean image with only propext, Classical.choice and Quot.sound. No P-versus-NP consequence is claimed."
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Spira balancing on pr-101's De Morgan formulas: leaf size L gives depth O(log L) and KW cost ≤ 4·log₂(L+1)+4, also monotone",
+  "claim": "Spira.result works on pr-101's De Morgan formulas Form (size counts literal leaves; constants have size 0, depth counts gates), protocols Prot and games SolvesKW, SolvesMKW, for every finite, inhabited α with decidable equality. (1) A restatement of pr-101's converse combined with (5): a protocol of depth d solving the KW game (resp. monotone KW game) of f yields a formula (resp. monotone formula) for f of size ≤ 2^d. (2) If a formula F computes f, some protocol π with 2^depth(π) ≤ 16·(size F + 1)^4, i.e. depth ≤ 4·log₂(L+1)+4, solves the KW game of f; if F is monotone, the same π solves the monotone KW game. The proof applies (4) and then pr-101's KWFormula.result. (3) Spira balancing: if 2^k·size F ≤ 3^k (size ≤ (3/2)^k), some F' computing the same function has depth ≤ 2k+2, and F' is monotone if F is. (4) Every F has an equivalent F' with 2^depth(F') ≤ 16·(size F + 1)^4, monotone if F is. (5) The standard lemma size F ≤ 2^depth F. The substance is (2), (3) and (4). Method: one-hole contexts with plug and size additivity; a separator lemma (walk into the larger child) giving a subformula G with t < 2·size G and size G ≤ t; a depth-preserving De Morgan dual computing ¬G; the identity F ≡ (G ∧ F[G:=1]) ∨ (¬G ∧ F[G:=0]), and for monotone F the negation-free F ≡ (G ∧ F[G:=1]) ∨ F[G:=0]; literal-free formulas are constant, so size-0 constants cost nothing; induction on the size threshold. Consequence: for the minimum formula size L of f, log₂ L ≤ KW(f) ≤ 4·log₂(L+1)+4, so log formula size, formula depth and KW cost agree up to constant factors, also in the monotone setting.",
+  "novelty": "pr-101's limitations say: \"The correspondence is for deterministic protocols and depth only. Size versus protocol leaf count, the KRW conjecture, Andreev's function and the n³ shrinkage bounds (Håstad, Tal) are not formalized.\" pr-101's correspondence is for depth only; this record connects formula size to it, so log₂ L ≤ KW ≤ 4·log₂(L+1)+4, monotone too. The leaf-count version (minimum formula size equals minimum number of protocol leaves) is still NOT formalized here, and that gap is not claimed closed. No credited record has one-hole contexts, substitution or any size-to-depth transformation; open PR #141 (Barrington, its own formula type) goes from depth to branching programs and is complementary. Combining this result with pr-136's parity formula-size bound would bound the depth of parity formulas; that is not proved here. Spira's theorem (1971) and its monotone form (Wegener 1983) are classical and no priority is claimed; the contribution is the kernel-checked formalization on pr-101's exact model, linked to its KW theorem.",
+  "prior_art": [
+    {
+      "reference": "P. M. Spira, On time-hardware complexity tradeoffs for Boolean functions, Proc. 4th Hawaii International Symposium on System Sciences (1971) 525–527 (as cited in I. Wegener, The Complexity of Boolean Functions, Wiley-Teubner 1987, ISBN 0-471-91555-6, Ch. 7, Theorem 1.1)",
+      "relationship": "Source of the balancing theorem D(f) = Θ(log L(f)) for complete bases; parts (3) and (4) formalize it. Wegener's Ch. 7 §1 gives the textbook proof via a separating subformula."
+    },
+    {
+      "reference": "I. Wegener, Relating monotone formula size and monotone depth of Boolean functions, Information Processing Letters 16(1) (1983) 41–42, https://doi.org/10.1016/0020-0190(83)90011-x",
+      "relationship": "Monotone version of Spira's theorem; the monotone conjuncts of (3) and (4) formalize it."
+    },
+    {
+      "reference": "R. P. Brent, The parallel evaluation of general arithmetic expressions, J. ACM 21(2) (1974) 201–206, https://doi.org/10.1145/321812.321815",
+      "relationship": "Analogous balancing for arithmetic expressions; its sharper constants are not attempted here."
+    },
+    {
+      "reference": "M. Karchmer, A. Wigderson, Monotone circuits for connectivity require super-logarithmic depth, SIAM J. Discrete Math. 3(2) (1990) 255–265, https://doi.org/10.1137/0403021",
+      "relationship": "The depth/KW correspondence formalized in pr-101 and imported here; combined with balancing it yields part (1)."
+    },
+    {
+      "reference": "S. Jukna, Boolean Function Complexity: Advances and Frontiers, Springer 2012, https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "Textbook reference for De Morgan formula complexity and Karchmer–Wigderson games."
+    },
+    {
+      "reference": "Accepted track contribution pr-101-c8af4b7dd10c-a84ca89b7532 (karchmer-wigderson-khrapchenko, PR #101)",
+      "relationship": "Imported formal dependency: Form, Prot, SolvesKW, SolvesMKW and KWFormula.result parts (1)–(2) are used. Its limitations say the correspondence is for depth only."
+    }
+  ],
+  "research_direction": "De Morgan formula size versus depth and KW communication: Spira balancing on pr-101's model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0020-0190(83)90011-x",
+        "title": "Relating monotone formula size and monotone depth of boolean functions",
+        "authors": [
+          "Ingo Wegener"
+        ],
+        "relationship": "Monotone balancing formalized in the monotone conjuncts; the same textbook argument (Wegener 1987, Ch. 7) covers Spira's non-monotone case.",
+        "priority_evidence": "Published in Information Processing Letters 16(1), 1983, pages 41–42."
+      },
+      {
+        "reference": "https://doi.org/10.1145/321812.321815",
+        "title": "The Parallel Evaluation of General Arithmetic Expressions",
+        "authors": [
+          "Richard P. Brent"
+        ],
+        "relationship": "Related balancing technique for expressions.",
+        "priority_evidence": "Published in Journal of the ACM 21(2), 1974, pages 201–206."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0403021",
+        "title": "Monotone Circuits for Connectivity Require Super-Logarithmic Depth",
+        "authors": [
+          "Mauricio Karchmer",
+          "Avi Wigderson"
+        ],
+        "relationship": "The depth/KW correspondence (via pr-101) composed with balancing in part (1).",
+        "priority_evidence": "Published in SIAM J. Discrete Math. 3(2), 1990, pages 255–265."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/101",
+        "title": "Karchmer–Wigderson: formula depth equals KW communication (also monotone), with Khrapchenko's bound giving parity formula size ≥ n²",
+        "authors": [
+          "MuncleUscles (pr-101)"
+        ],
+        "relationship": "Supplies the formula and protocol model and the imported KW theorem.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #101), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-101 relates formula depth to KW only, and no record relates formula size to depth or has contexts or substitution. Spira's 1971 paper has no DOI; its citation was checked against the bibliography of Wegener's book. No search for external proof-assistant formalizations was made. The proof was written against pr-101's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/spira-formula-balancing.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/spira-formula-balancing.json --lean (dependency pr-101 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "Part (1) applies the converse directions of KWFormula.result.1 and .2.1 and then (5); part (2) applies their forward directions to the balanced formula from (4). All statements use pr-101's Form, eval, size, depth, Mono, Prot, SolvesKW and SolvesMKW.",
+      "importance": "Essential: the formula and protocol model and the depth/KW correspondence that balancing connects to formula size are pr-101's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The balancing theorem is Spira's (monotone form Wegener's); the model and KW theorem are pr-101's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Constants are not optimal: depth ≤ 2k+2 for size ≤ (3/2)^k is about 2·log_{3/2} L ≈ 3.42·log₂ L, and Brent- or Khrapchenko-type sharper constants are not attempted. Only depth of the balanced formula is bounded; its size is not. The leaf-count form of the KW correspondence (minimum formula size equals minimum protocol leaves) is not formalized, so pr-101's size-versus-leaf-count gap remains open. Depth bounds for specific functions (e.g. parity via pr-136) are not derived. Only deterministic protocols are treated. The official verifier check has not yet run on this exact artifact; it compiled locally in the pinned Lean image against pr-101's exact source."
+}

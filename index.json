@@ -15,15 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Randomized evaluation of AND-OR trees: expected queries ≤ (8/3)(7/4)^h on every input, below the deterministic depth 2^h for h ≥ 8",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "The finalized registration transaction failed execution.",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-160-610650a2de4a-0b5c24c7ca79.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49145174209",
-      "updatedAt": "2026-12-13T18:23:44.679Z",
+      "updatedAt": "2026-12-13T18:23:48.381Z",
       "commentId": 7677543850,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-159-63bee4c1b829-bee78e786ce9",

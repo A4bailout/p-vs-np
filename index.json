@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-139-b99fd102d32d-7b65575004a9",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+            "points": "40",
+            "reason": "The downstream upper-bound construction substantively uses the earlier protocol constructors, run/depth semantics and lemmas, and rational indicator matrix: it builds a column-basis protocol and proves its correctness and depth in that exact framework. This is useful, replaceable infrastructure for classical mathematics, not discovery credit. The imported lower bound completes the sandwich but merely restates an earlier result, so it does not justify additional bands."
+          }
+        ],
+        "reason": "Award one band (40 points) for demonstrated infrastructure reuse. The new upper-bound proof provides meaningful use beyond citation or repackaging, but the evidence does not establish impact beyond known, replaceable infrastructure. No circular attribution or artificial splitting is demonstrated; the model, matrix and lower-bound uses are assessed together, not rewarded separately. Return the remaining 80 reserve points to the downstream contributor, leaving the upfront payout and fixed total budget unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-103-5ae3b3c97a12-3f724b34f141"
       ],
       "report": "reports/pr-139-b99fd102d32d-7b65575004a9.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49041278731",
-      "updatedAt": "2026-12-13T00:01:02.123Z",
+      "updatedAt": "2026-12-13T00:01:09.735Z",
       "commentId": 7662137524,
       "needsResume": true
     },

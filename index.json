@@ -22,14 +22,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-156-9ec45ad7fea5-ffb08a84f9a5",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-130-4f782c88d5f5-2480299f9bbf",
+            "points": "40",
+            "reason": "The downstream proof applies this artifact's distributional IP error bound to the positive-weight seed selected by its new averaging argument, deriving the randomized IP bound and its error-1/4 specialization. This is meaningful theorem-level reuse, not merely an import or citation: replacing it requires supplying a distributional lower-bound proof. However, the reused discrepancy argument is classical infrastructure, so one band is warranted without discovery credit or an exceptional-impact premium."
+          },
+          {
+            "band": 1,
+            "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+            "points": "40",
+            "reason": "Beyond adopting its protocol definitions, the downstream proof uses this artifact's Hadamard orthogonality identity at an off-diagonal entry to establish that exactly half the parity seeds collide on unequal inputs, supporting the exact 2^{-k} fingerprint error calculation. Its deterministic EQ lower bound also supplies the lower-bound side of the separation. These are concrete mathematical uses, but classical and replaceable by standard parity-pairing and fooling-set arguments, meriting modest infrastructure credit."
+          }
+        ],
+        "reason": "Award two bands total, paying 80 points from the existing 120-point reserve. The earlier artifacts provide distinct reusable components: the distributional IP inequality and the direct fingerprint-counting/EQ-separation ingredients. Their dependency chain is not circular, and the evidence does not establish artificial splitting. No separate credit is added for repeated applications, helper lemmas, copied theorem conclusions, or pr-103's indirect contribution through pr-130. The demonstrated reuse supports modest infrastructure awards, not higher bands merely because formal dependency was verified. The remaining 40 points return to the downstream contributor; the existing 480-point upfront payout is unchanged, the total budget remains 600, and no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-130-4f782c88d5f5-2480299f9bbf",
         "pr-103-5ae3b3c97a12-3f724b34f141"
       ],
       "report": "reports/pr-156-9ec45ad7fea5-ffb08a84f9a5.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49130345689",
-      "updatedAt": "2026-12-13T16:32:25.070Z",
+      "updatedAt": "2026-12-13T16:32:31.088Z",
       "commentId": 7675377692,
       "needsResume": true
     },

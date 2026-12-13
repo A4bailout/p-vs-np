@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Nisan–Smolensky on pr-100's model: decision-tree depth D(f) ≤ bs(f)·deg(f)², hence with Huang D(f) ≤ bs(f)·s(f)⁴",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-100-f00890bc0bec-518c92bf74e1"
+      ],
       "report": "reports/pr-154-8d6e283f9826-3820b8b0d134.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49124242378",
-      "updatedAt": "2026-12-13T15:13:57.336Z",
+      "updatedAt": "2026-12-13T15:14:02.916Z",
       "commentId": 7674475079,
       "needsResume": true
     },

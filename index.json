@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-164-1a0f4365fede-0a95d06a6d3e",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-85-da8ed4324705-be63be8d54d0",
+            "points": "40",
+            "reason": "The downstream Harper induction substantively reuses ce_succ and sum_cons to split cube cuts and vertex counts, sum_le3 with pA/pB to bound matching cut edges, and ce_bd with sz_mem to transfer the inequality to the established boundary model. Its width proof also uses the earlier weak isoperimetry through conn_arith, card_cube, hinj and hinc3. This is useful, verified reuse of known, replaceable infrastructure. The downstream contribution supplies the new extremal-function arguments and exact inequality, so stronger impact credit is not warranted."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve; return the remaining 80 points to the downstream contributor without changing the 480-point upfront payout. The substantive reuse is not citation-only, but the restated unsatisfiability claim earns no separate credit. No artificial splitting or circular attribution is demonstrated. Upstream theorems reached through the dependency closure receive no separate or recursive allocation. This is infrastructure impact, not mathematical discovery credit."
+      },
       "dependencies": [
         "pr-85-da8ed4324705-be63be8d54d0"
       ],
       "report": "reports/pr-164-1a0f4365fede-0a95d06a6d3e.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49151625676",
-      "updatedAt": "2026-12-13T19:48:11.967Z",
+      "updatedAt": "2026-12-13T19:48:18.367Z",
       "commentId": 7678517070,
       "needsResume": true
     },

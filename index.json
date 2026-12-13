@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-155-ad3b33cd615a-0b2fcb56f606",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-70-2c32e5cd026a-e3bacd5c12a6",
+            "points": "40",
+            "reason": "The downstream balance proof inducts on the earlier DTree constructors and unfolds evalT and depthT in its leaf and node cases; that balance lemma then supports the Rivest–Vuillemin lower bound. The downstream result also extracts the explicit optimal OR-tree witness from exact_decision_tree_complexity. This is concrete, useful reuse, but the model and witness are readily replaceable known infrastructure. The earlier agreement lemma, adversary lower-bound arguments and parity results do not substantively drive the new counting/divisibility proof. The weaker prime-power OR instance warrants no separate or additional credit."
+          }
+        ],
+        "reason": "Award one band, paying 40 points from the existing 120-point reserve. The evidence supports infrastructure impact, not discovery credit or a higher band. The downstream counting argument is a distinct extension, with no demonstrated circular attribution; its repeated OR instance is not counted as additional impact. The remaining 80 reserve points return to the downstream contributor, leaving the 480-point upfront payout and fixed 600-point total budget unchanged. No recursive propagation occurs."
+      },
       "dependencies": [
         "pr-70-2c32e5cd026a-e3bacd5c12a6"
       ],
       "report": "reports/pr-155-ad3b33cd615a-0b2fcb56f606.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49127512178",
-      "updatedAt": "2026-12-13T15:52:35.336Z",
+      "updatedAt": "2026-12-13T15:52:42.344Z",
       "commentId": 7674961425,
       "needsResume": true
     },

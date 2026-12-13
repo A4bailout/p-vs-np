@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Huang's sensitivity bound is tight: OR of k ANDs of k bits has full degree k² and sensitivity exactly k",
+  "claim": "HuangTight.result works on pr-100's definitions (sens, and the unnormalized Fourier coefficient coefZ) for any finite linearly ordered ι with a bijection e : ι ≃ Fin k × Fin k, which splits the coordinates into k blocks of k. Let orAnd e be the OR over blocks of the AND of each block. (1) For k ≥ 1, some input has sens (orAnd e) x = k exactly, while |ι| = k². (2) For k ≥ 1, coefZ (orAnd e) univ = 2 ≠ 0, so the function has full degree k². (3) Every input has sensitivity at most k. Part (2) writes (−1)^f = −1 + 2·∏_b [block b not all ones] and factors both sums blockwise: the constant contributes nothing and the product gives 2·(−1)^{k(k+1)} = 2. Part (3) injects the sensitive coordinates into Fin k: by position within the unique all-ones block when f = 1, and by block index when f = 0, since each sensitive coordinate is then the only 0 of its block. Part (1) combines (3) with pr-100's sensitivity theorem at S = univ. So pr-100's bound |S| ≤ s² holds with equality: s = √deg.",
+  "novelty": "pr-100 proves the sensitivity theorem s(f) ≥ √|S| for every nonzero Fourier coefficient. Its limitations say the √n bound's tightness is not formalized. This record shows the bound is exactly attained on pr-100's own definitions. It gives an explicit family with degree k² and sensitivity k, so the exponent 2 in deg ≤ s² cannot be improved. The example (OR of ANDs, Nisan–Szegedy 1994) is classical; no priority is claimed. The new content is the kernel-checked Fourier computation and sensitivity analysis on the track's model, matched against pr-100's theorem.",
+  "prior_art": [
+    {
+      "reference": "H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Annals of Mathematics 190 (2019), https://doi.org/10.4007/annals.2019.190.3.6",
+      "relationship": "The theorem pr-100 formalizes; this record shows its degree form is tight."
+    },
+    {
+      "reference": "N. Nisan, M. Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4 (1994), https://doi.org/10.1007/BF01263419",
+      "relationship": "Classical source of the OR-of-ANDs example separating degree and sensitivity quadratically."
+    },
+    {
+      "reference": "F. Chung, Z. Füredi, R. Graham, P. Seymour, On induced subgraphs of the cube, J. Combin. Theory Ser. A 49 (1988), https://doi.org/10.1016/0097-3165(88)90034-9",
+      "relationship": "Tightness of the induced-subgraph form of Huang's theorem; that graph construction is not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "Imported formal dependency: sens, coefZ and HuangSens.result part (2) are used. Its limitations name the tightness as not formalized."
+    }
+  ],
+  "research_direction": "Sensitivity versus degree on the track's Fourier model: tightness of Huang's bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01263419",
+        "title": "On the degree of Boolean functions as real polynomials",
+        "authors": [
+          "Noam Nisan",
+          "Mario Szegedy"
+        ],
+        "relationship": "Source of the OR-of-ANDs example formalized here.",
+        "priority_evidence": "Published in Computational Complexity 4, 1994."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/100",
+        "title": "Huang's sensitivity theorem",
+        "authors": [
+          "MuncleUscles (pr-100)"
+        ],
+        "relationship": "Supplies the definitions and the matching lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #100), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-100's limitations name tightness of the √n bound as not formalized and no record gives a function attaining it. No search for external proof-assistant formalizations was made. The proof was written against pr-100's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/huang-sensitivity-tight.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/huang-sensitivity-tight.json --lean (dependency pr-100 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-100-f00890bc0bec-518c92bf74e1",
+      "use": "Part (1) applies HuangSens.result.2 at S = univ to obtain an input with k² ≤ sens², then matches it with the upper bound; parts (2) and (3) are stated in pr-100's coefZ and sens.",
+      "importance": "Essential: the definitions and the lower bound whose tightness is shown are pr-100's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The example is Nisan–Szegedy's; the model and lower bound are pr-100's. No third-party code was copied."
+  },
+  "limitations": "Tightness is shown for the sensitivity-versus-degree form (pr-100 part 2) only. The Chung–Füredi–Graham–Seymour induced-subgraph construction showing tightness of part (1) is not formalized. Only n = k² is covered. Other measures (block sensitivity, certificate complexity) of this function are not stated. No P-versus-NP consequence is claimed."
+}

@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Every read-once formula is evasive: decision-tree depth equals the number of variables, so C₀·C₁ ≥ n",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-151-d93f9cadb399-4ed910ed0746.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49114871079",
-      "updatedAt": "2026-12-13T13:36:19.159Z",
+      "updatedAt": "2026-12-13T13:36:24.497Z",
       "commentId": 7673068930,
       "needsResume": true
     },

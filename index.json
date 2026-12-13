@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Krichevskii's bound on pr-101's De Morgan formulas: negations allowed, only positive leaves count, so L(Th₂ⁿ) = g(n); non-monotone KW corollary",
-      "status": "provisional",
+      "status": "approved",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -24,7 +24,7 @@
       ],
       "report": "reports/pr-157-0066451534f6-cd89292579d3.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49134086097",
-      "updatedAt": "2026-12-13T17:01:54.997Z",
+      "updatedAt": "2026-12-13T17:02:01.757Z",
       "commentId": 7676005491,
       "needsResume": true
     },

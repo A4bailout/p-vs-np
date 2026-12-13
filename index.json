@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-154-8d6e283f9826-3820b8b0d134",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-100-f00890bc0bec-518c92bf74e1",
+            "points": "26",
+            "reason": "The downstream proof applies the earlier sensitivity theorem to each nonzero Fourier coefficient to establish DegLE f (s^2), then derives the decision-tree depth bound b*s^4. It also builds its restriction and maxonomial arguments directly on the earlier coefZ model and flip lemmas. This is meaningful mathematical reuse, not merely an import or citation. The reused mathematics is classical and replaceable by an equivalent formal development, so modest infrastructure credit is appropriate, with no discovery credit."
+          }
+        ],
+        "reason": "Award one band, paying 26 points from the existing 80-point reserve. The demonstrated reuse supports the sensitivity-to-depth consequence, while the downstream contribution supplies the restriction, hitting-set and degree-to-depth arguments. The evidence does not indicate circular attribution, artificial splitting or duplicate awards. No stronger allocation is justified merely by verified use or the available reserve. The remaining 54 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-100-f00890bc0bec-518c92bf74e1"
       ],
       "report": "reports/pr-154-8d6e283f9826-3820b8b0d134.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49124242378",
-      "updatedAt": "2026-12-13T15:26:01.344Z",
+      "updatedAt": "2026-12-13T15:26:07.579Z",
       "commentId": 7674475079,
       "needsResume": true
     },

@@ -1,0 +1,104 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Krichevskii's bound on pr-101's De Morgan formulas: negations allowed, only positive leaves count, so L(Th₂ⁿ) = g(n); non-monotone KW corollary",
+  "claim": "KrichevskiiDM.result works on pr-101's De Morgan formulas (KWFormula.Form with literals x_i and ¬x_i, eval, size = literal leaves, Prot, SolvesKW) and uses pr-105's e (unit vector e_u), e2 (weight-two vector e_u+e_v), Th2 and g(n) = n(⌊log₂n⌋+2) − 2^(⌊log₂n⌋+1). Let psize F be the number of positive (unnegated) leaves of F. It proves three things. (1) For all n, t and every formula F on Fin n that rejects every e_u and accepts every e2 u v with u ≠ v: n(t+2) ≤ psize F + 2^(t+1). Negated leaves cost nothing. (2) For every n, pr-105's monotone formula computes Th2 with size exactly g(n), and every formula F with F.eval = Th2, negations allowed, has g(n) ≤ size F. So the De Morgan formula size of Th₂ⁿ equals its monotone size. (3) For n > 0, every protocol π solving the non-monotone KW game of Th₂ⁿ (SolvesKW for {Th2 = true}, {Th2 = false}) has g(n) ≤ 2^depth π. Proof of (1): a cover lemma, by induction on G, parameterised by a set Y of variables whose unit vectors G rejects. It gives disjoint bicliques covering every pair u ≠ v in Y with G(e_u+e_v) = 1, of total weight Σ(|A|+|B|) at most the number of positive leaves of G labelled in Y. At G = F ∧ H it splits Y by whether F rejects e_w and adds one biclique of variables with a positive leaf in the opposite subformula. A sensitivity lemma (key, flip_v) shows that if G(e_u) = 0 and G(e_u+e_v) = 1 then G has a positive leaf x_v, since raising x_v can switch G on only through one. The cover becomes the monotone formula ⋁(⋁A ∧ ⋁B) of size equal to its weight, and pr-105's HanselTh2.result.1 applies. (2) takes t = ⌊log₂n⌋ and psize ≤ size. (3) turns π into a formula of depth ≤ depth π by pr-101's KWFormula.result.1 and uses size ≤ 2^depth.",
+  "novelty": "pr-105's limitations state: \"Non-monotone formulas (where Krichevskii's lemma also gives n log n) and thresholds k ≥ 3 are not treated.\" This record closes that named gap on pr-101's model. The mathematics is classical and no priority is claimed. The n log n bound is due to Hansel (1964) for monotone formulas and Krichevskii (1964) for the complete basis {∧, ∨, ¬}, as Wegener (1987, Ch. 8 §1) records. The exact value for all n follows from that reduction to biclique covers and the Bollobás–Scott (2007) minimum cover weight, which equals g(n). Open PR #106 records that identification for pr-105. This record contributes three things. (a) A formalization on pr-101's De Morgan model, with no monotonicity assumption, of the general-formula bound and of L(Th₂ⁿ) = g(n). (b) A new cover invariant that charges each biclique only to positive leaves labelled in Y. pr-105's representation lemma (rep) works only for Mono formulas. It cannot absorb negated leaves, since the leaf ¬x_i accepts n−1 unit vectors. (c) The psize strengthening: only positive leaves are counted, and negated leaves are free. The non-monotone KW corollary (3) uses pr-101's general KW theorem, where pr-105 used only the monotone one. No credited record or open PR treats Th₂ for non-monotone formulas. #108, #110, #117 and #118 are about monotone size or depth.",
+  "prior_art": [
+    {
+      "reference": "R. E. Krichevskii, Complexity of contact circuits realizing a function of logical algebra, Dokl. Akad. Nauk SSSR 151(4) (1963) 803–806, https://www.mathnet.ru/eng/dan28382; English transl. Soviet Physics Doklady 8 (1964) 770–772",
+      "relationship": "Original n log n lower bound for Th₂ over the complete basis {∧, ∨, ¬}. Part (1) formalizes a bound of this kind on pr-101's model."
+    },
+    {
+      "reference": "G. Hansel, Nombre minimal de contacts de fermeture nécessaires pour réaliser une fonction booléenne symétrique de n variables, C. R. Acad. Sci. Paris 258 (1964) 6037–6040",
+      "relationship": "Biclique-covering lemma for the monotone case, credited in pr-105 and used here through HanselTh2.result.1."
+    },
+    {
+      "reference": "I. Wegener, The Complexity of Boolean Functions, Wiley-Teubner 1987, Ch. 8 §1 (p. 236), https://eccc.weizmann.ac.il/resources/pdf/cobf.pdf",
+      "relationship": "Textbook source for the attribution: the n log n bound for Th₂ is Hansel's for the monotone basis and Krichevskii's for the complete basis {∧, ∨, ¬}."
+    },
+    {
+      "reference": "B. Bollobás, A. Scott, On separating systems, European J. Combin. 28(4) (2007) 1068–1071, https://doi.org/10.1016/j.ejc.2006.04.003",
+      "relationship": "Exact minimum weight of a biclique cover of K_n, nk + 2ℓ for n = 2^k + ℓ (Theorem 3, as restated in arXiv:2304.11691). This equals g(n), so the exact formula size of part (2) follows from known results."
+    },
+    {
+      "reference": "Open PR #106, https://github.com/MuncleUscles/p-vs-np/pull/106 (Prior-art note for PR #105: the exact Th₂ value follows from Bollobás–Scott (2007))",
+      "relationship": "Related context: identifies pr-105's g(n) with the Bollobás–Scott value h(n,2). Not a dependency."
+    },
+    {
+      "reference": "Accepted track contribution pr-105-c1bc62661f56-b94d97dd390b (monotone-threshold2-exact, PR #105)",
+      "relationship": "Imported dependency: e, e2, Th2, g, biclique covers (Cov, cost), orL and HanselTh2.result. Its limitations name the non-monotone case as not treated."
+    },
+    {
+      "reference": "Accepted track contribution pr-101-c8af4b7dd10c-a84ca89b7532 (karchmer-wigderson-khrapchenko, PR #101)",
+      "relationship": "Imported dependency: the De Morgan Form model, Prot, SolvesKW and the Karchmer–Wigderson theorem result.1."
+    }
+  ],
+  "research_direction": "Formula lower bounds on the track's De Morgan model: removing the monotonicity assumption from the exact threshold-two bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.mathnet.ru/eng/dan28382",
+        "title": "Complexity of contact circuits realizing a function of logical algebra",
+        "authors": [
+          "R. E. Krichevskii"
+        ],
+        "relationship": "Source of the n log n bound for general (non-monotone) formulas formalized in part (1).",
+        "priority_evidence": "Dokl. Akad. Nauk SSSR 151(4) (1963) 803–806; English translation Soviet Physics Doklady 8 (1964) 770–772, per Wegener's bibliography."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/resources/pdf/cobf.pdf",
+        "title": "The Complexity of Boolean Functions",
+        "authors": [
+          "Ingo Wegener"
+        ],
+        "relationship": "Attributes the bound to Hansel (monotone) and Krichevskii (complete basis).",
+        "priority_evidence": "Wiley-Teubner 1987, Ch. 8 §1, p. 236."
+      },
+      {
+        "reference": "https://doi.org/10.1016/j.ejc.2006.04.003",
+        "title": "On separating systems",
+        "authors": [
+          "Béla Bollobás",
+          "Alex Scott"
+        ],
+        "relationship": "Exact biclique-cover weight equal to g(n), so the exact value in part (2) is known.",
+        "priority_evidence": "European Journal of Combinatorics 28(4) (2007) 1068–1071."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/105",
+        "title": "Exact monotone formula size of Th₂ for every n",
+        "authors": [
+          "MuncleUscles (pr-105)"
+        ],
+        "relationship": "Supplies Th2, g, the cover-to-bound theorem and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #105), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read. pr-105's limitations name non-monotone formulas as not treated, and no credited record or open PR covers them. #106 is a prior-art note on the monotone exact value. The cover invariant was designed so that pr-105's theorem applies unchanged to the cover's monotone formula. The proof was written against the exact sources of pr-101 and pr-105 and compiled in the pinned Lean 4.36 image. No search for external proof-assistant formalizations was made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/krichevskii-nonmonotone-th2.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/krichevskii-nonmonotone-th2.json --lean (dependencies pr-105 and pr-101 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-105-c1bc62661f56-b94d97dd390b",
+      "use": "Conjunct (1) applies HanselTh2.result.1 to the monotone formula bf C built from the cover, after bf_mono, bf_e and bf_e2 check its hypotheses. Conjunct (2) takes the optimal monotone formula from HanselTh2.result.2.1. e, e2, Th2, Th2_e, Th2_e2, g, Cov, cost, orL and size_le are pr-105's.",
+      "importance": "High: the Hansel/Kraft bound that closes the argument is pr-105's. Replacing it would mean re-proving Hansel's lemma and the integer tangent bound."
+    },
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "Conjunct (3) turns a KW protocol into a formula of no greater depth via KWFormula.result.1 (KW ↔ formula depth). Form, eval, size, Prot and SolvesKW are the De Morgan model of all three conjuncts.",
+      "importance": "Medium: it supplies the model and the KW equivalence for (3). Conjuncts (1) and (2) use only its definitions."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The n log n bound is Krichevskii's and Hansel's, and the exact cover value is Bollobás–Scott's. The model and KW theorem are pr-101's, and Th2, g and the Hansel bound are pr-105's. No third-party code was copied."
+  },
+  "limitations": "Neither the general-formula n log n bound nor exactness for all n is new: both follow from Krichevskii and Hansel (1964) with Bollobás–Scott (2007), see PR #106. The contribution is the formalization and the positive-leaf cover invariant. Thresholds k ≥ 3 are not treated. The argument was not compared line by line with Krichevskii's original paper, which was not consulted. It is unknown whether he states the positive-leaf form. The official full kernel check has not yet run. The source was compiled locally with both dependencies in the pinned image only. The KW corollary gives only depth ≥ log₂ g(n), about log₂ n + log₂ log₂ n, and needs n > 0. No P-versus-NP consequence is claimed."
+}

@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-150-035b870bf1ba-428e48e5922d",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-102-6b353c2e9a37-8d90174531b5",
+            "points": "52",
+            "reason": "The downstream proof body (ShannonSharp.result) uses pr-102's exact circuit model and definitions extensively: Circ n s, eval, vals, vals_succ, vals_input, and card_circ are imported and referenced in the proof. Part (1) of the main conjunction is literally Circuits.result.2.2.1 (the 2^n/(4n) bound). The factorial-saving counting argument (count_sharp, card_Am) is built directly on pr-102's exact circuit count (16(n+s)^2)^s·(n+s), and the encoding/decoding machinery (gate, enc, decode) constructs relabelled circuits in pr-102's Circ n m type and evaluates them with pr-102's eval. This is well beyond routine infrastructure: the downstream result's sharp counting inequality and the explicit 2^n/n threshold rest entirely on pr-102's model and base count. The use is substantive and not replaceable by a generic circuit-counting import — the precise definitions (gate functions gf, wire semantics with not-yet-computed reads as false, output wire) are exactly pr-102's and are relied upon in the rank-based decoding proof."
+          }
+        ],
+        "reason": "Only pr-102 is in eligible evidence_refs. The downstream result's proof body independently verified to use pr-102's circuit model (Circ, eval, vals, vals_succ, vals_input, card_circ) as essential infrastructure: the 2^n/(4n) bound is taken verbatim as Circuits.result.2.2.1, the factorial-saving count (card_Am, count_sharp) is built on pr-102's exact circuit count, and the relabelled-circuit construction (enc, decode) operates within pr-102's Circ n m type using pr-102's eval. This is meaningful, non-trivial mathematical reuse of a specific formal artifact, not citation-only or replaceable by standard Mathlib. The mathematics itself (Shannon's bound with factorial refinement) is classical and earns no discovery credit, but as reusable infrastructure for downstream formal work it merits a substantive band. No other eligible IDs exist; pr-137 and pr-145 appear in the verdict's evidence_refs but are not in allowed_evidence_refs, so they cannot be allocated. Budget: 1 band × 26 = 26 paid from the 80 reserve; 54 unallocated returns to the downstream contributor."
+      },
       "dependencies": [
         "pr-102-6b353c2e9a37-8d90174531b5"
       ],
       "report": "reports/pr-150-035b870bf1ba-428e48e5922d.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49113212884",
-      "updatedAt": "2026-12-13T13:23:42.556Z",
+      "updatedAt": "2026-12-13T13:23:48.006Z",
       "commentId": 7672774951,
       "needsResume": true
     },

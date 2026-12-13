@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Huang's sensitivity bound is tight: OR of k ANDs of k bits has full degree k² and sensitivity exactly k",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-152-99aa9e60485c-8fba2aed7ef1.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49116951245",
-      "updatedAt": "2026-12-13T14:13:16.255Z",
+      "updatedAt": "2026-12-13T14:13:21.772Z",
       "commentId": 7673372421,
       "needsResume": true
     },

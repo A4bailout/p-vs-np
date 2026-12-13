@@ -22,13 +22,29 @@
       "impactReserve": "80",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-162-46bc36f2a258-d8dd5d7faf2c",
+        "status": "provisional",
+        "budget": 80,
+        "band_points": 26,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-73-82eca91abeb3-7c0d2823813c",
+            "points": "52",
+            "reason": "Substantive mathematical reuse beyond routine infrastructure. The downstream SymConv.result directly applies pr-73's SymSep.result.2.2.1 (the middle-window lower bound) in theorem lb_list, applying it to the indexed family i ↦ T[i] to obtain part (1) of the dichotomy. Part (2) is stated and proved on pr-73's exact definitions (wt, ind, wt_ind, wt_le), with pr-57's Lits/Holds from pr-73's closure. This is not a mere citation: the lower bound theorem is instantiated on a specific clause family and the converse construction is built on the same weight function and CNF semantics, producing a kernel-checked two-sided dichotomy. The use is essential and well-supported by the proof body."
+          }
+        ],
+        "reason": "Only pr-73 is eligible for impact allocation from pr-162's downstream result. pr-57 appears only transitively via pr-73's closure and is not in the eligible list. pr-73's SymSep.result.2.2.1 is directly applied in lb_list, and its weight definitions (wt, ind, wt_ind, wt_le) underpin the entire converse construction. This is well-supported substantive reuse beyond routine infrastructure, warranting band2. The global three-band ceiling is respected. Unallocated reserve returns to the downstream contributor."
+      },
       "dependencies": [
         "pr-73-82eca91abeb3-7c0d2823813c"
       ],
       "report": "reports/pr-162-46bc36f2a258-d8dd5d7faf2c.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49149076300",
-      "updatedAt": "2026-12-13T19:13:16.074Z",
+      "updatedAt": "2026-12-13T19:13:22.408Z",
       "commentId": 7678137314,
       "needsResume": true
     },

@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Sharp Shannon bound: some n-variable function needs more than 2ⁿ/n gates (and 2ⁿ/(n − log₂n + 10)), via a factorial-saving circuit count",
+  "claim": "ShannonSharp.result works on pr-102's circuit model (Circ n s, eval). (1) pr-102's bound: for n ≥ 8 some f has no circuit of at most 2ⁿ/(4n) gates. (2) Factorial-saving count: for n ≥ 1, the number of functions computed by circuits with at most s gates, times s!, is at most (s + 1)·(16(n + s)²)^s·(n + s). (3) If 3n ≤ s, 2^L·s ≤ 2ⁿ and 2n + 2 + s·(n + 8 − L) < 2ⁿ, some f has no circuit of at most s gates. (4) If 2^L ≤ n and L ≥ 9, some f has no circuit with t gates whenever t·(n + 10 − L) ≤ 2ⁿ, i.e. it needs more than 2ⁿ/(n − log₂n + 10) gates. (5) For n ≥ 1024 some f has no circuit of at most 2ⁿ/n gates. For (2), a function whose circuit computes m distinct gate functions gets one m-gate circuit in pr-102's Circ n m for each injective labelling of those functions: gate i copies the first gate computing the i-th function, and reads of wires not yet computed become the constant false. Strong induction on first-occurrence rank shows the relabelled circuit determines both the labelling and the function, so each function owns at least m! distinct circuits. An ℕ bound s^s ≤ 8^s·s! then gives (3)–(5).",
+  "novelty": "pr-102's count has no symmetry saving and gives 2ⁿ/(4n); its limitations leave the constant 1/4 unoptimized. #137's limitations name the gap between the constants 1/4 and 24 as remaining. This record proves the sharp leading constant 1 on pr-102's exact model with a new counting argument: canonical relabelling, rank-based uniqueness and an explicit m! count. It also gets the second-order form 2ⁿ/(n − log₂n + O(1)). Together with the pending sharp Lupanov upper bound (1 + O(log n/n))·2ⁿ/n, the hardest function's circuit size is pinned at (1 ± o(1))·2ⁿ/n. The bound is classical (Shannon 1949 with the standard factorial refinement); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "C. E. Shannon, The synthesis of two-terminal switching circuits, Bell System Technical Journal 28 (1949), https://doi.org/10.1002/j.1538-7305.1949.tb03624.x",
+      "relationship": "Original counting lower bound."
+    },
+    {
+      "reference": "S. Jukna, Boolean Function Complexity: Advances and Frontiers, Springer 2012, https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "Textbook presentation of the sharp counting bound with the factorial saving."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102)",
+      "relationship": "Imported formal dependency: Circ, eval, vals lemmas, card_circ and Circuits.result (part 1) are used."
+    },
+    {
+      "reference": "Accepted track contribution circuit-upper-bound-2n-over-n (PR #137)",
+      "relationship": "Upper bound 24·2ⁿ/n; names the constant gap 1/4 vs 24. Not imported."
+    }
+  ],
+  "research_direction": "Circuit complexity of the hardest Boolean function on the track's model: the sharp lower constant",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/j.1538-7305.1949.tb03624.x",
+        "title": "The Synthesis of Two-Terminal Switching Circuits",
+        "authors": [
+          "Claude E. Shannon"
+        ],
+        "relationship": "Original counting argument refined here.",
+        "priority_evidence": "Published in the Bell System Technical Journal 28, 1949."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/102",
+        "title": "Boolean circuits and Shannon's counting bound",
+        "authors": [
+          "MuncleUscles (pr-102)"
+        ],
+        "relationship": "Supplies the circuit model, circuit count and the 2ⁿ/(4n) bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #102), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-102 and #137 leave the constant 1/4 unoptimized and no record proves a sharper circuit lower bound. No search for external proof-assistant formalizations was made. The proof was written against pr-102's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/shannon-sharp-lower-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/shannon-sharp-lower-bound.json --lean (dependency pr-102 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-102-6b353c2e9a37-8d90174531b5",
+      "use": "Part (1) is Circuits.result.2.2.1; the relabelled circuits are pr-102's Circ n m, evaluated with vals_succ/vals_input, and the count uses card_circ.",
+      "importance": "Essential: the circuit model and the base count are pr-102's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The bound is Shannon's with the standard factorial refinement; the model is pr-102's. No third-party code was copied."
+  },
+  "limitations": "Thresholds are explicit but not optimized (n ≥ 1024 for 2ⁿ/n; L ≥ 9 and additive constant 10 for the refined form). Non-constructive: no explicit hard function is given. n = 0 is excluded from the count. The matching upper bound is in a separate pending record. No P-versus-NP consequence is claimed."
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Nisan–Smolensky on pr-100's model: decision-tree depth D(f) ≤ bs(f)·deg(f)², hence with Huang D(f) ≤ bs(f)·s(f)⁴",
+  "claim": "NisanSmol.result works on pr-100's sens and integer Fourier coefficients coefZ, for every finite linearly ordered ι and f : (ι → Bool) → Bool. It defines locally decision trees DT ι (leaf, or node i t0 t1 querying x i) with eval and depth; bflip B x, which flips block B; BS f b: no input has more than b pairwise disjoint blocks B with f (bflip B x) ≠ f x; and DegLE f d: every S with coefZ f S ≠ 0 has |S| ≤ d. (1) If BS f b and sens f x ≤ s for every x, some tree computing f on every input has depth ≤ b·s⁴. (2) If BS f b and DegLE f d, some tree computing f has 2·depth ≤ b·d·(d+1), so depth ≤ b·d² (Nisan–Smolensky). (3) Maxonomial lemma: if DegLE f d, |M| = d ≥ 1 and coefZ f M ≠ 0, then for every input y some B ⊆ M has f (bflip B y) ≠ f y. Method: a restriction formula coefZ (f|x_i=c) S = coefZ f S + (−1)^c·coefZ f (S ∪ {i}) for i ∉ S, and 0 for i ∈ S, so fixing coordinates outside a top set keeps its coefficient and (3) follows. A greedy maximal family of pairwise disjoint maxonomials then has at most b members, giving a hitting set of at most b·d coordinates. Querying it lowers the degree by one while keeping BS, and induction on degree sums b·(d + … + 1). Part (1) feeds pr-100's deg ≤ s² into (2).",
+  "novelty": "pr-100's limitations say \"Polynomial relations with block sensitivity, certificate complexity and decision-tree depth (bs ≤ s⁴, D ≤ bs³) are not formalized\". No credited record bounds decision-tree depth by Fourier degree, and no credited record uses pr-100's sensitivity or coefZ to bound depth. pr-129 proves D ≤ C₁·bs₀ and D ≤ bs³ through certificates on pr-70's ℕ-indexed trees, a different argument on a different model. This record formalizes the classical Nisan–Smolensky degree-to-depth argument (maxonomial hitting sets) on pr-100's own Fourier coefficients, so pr-100's sensitivity now reaches a decision-tree depth bound, D ≤ bs·s⁴. That is not D ≤ poly(s): block sensitivity remains a parameter, and Nisan–Szegedy's bs ≤ 2·deg² is not formalized. The mathematics is classical (Nisan–Smolensky, unpublished, via Buhrman–de Wolf; Midrijanis 2004 gives the stronger D ≤ bs·deg) and no priority is claimed; the contribution is the kernel-checked formalization.",
+  "prior_art": [
+    {
+      "reference": "H. Buhrman, R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288 (2002), https://doi.org/10.1016/S0304-3975(01)00144-X",
+      "relationship": "Publishes Nisan and Smolensky's unpublished proof (Lemmas 5–6, Theorem 12: D(f) ≤ deg(f)²·bs(f) ≤ 2·deg(f)⁴); the argument formalized here."
+    },
+    {
+      "reference": "R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf, Quantum lower bounds by polynomials, J. ACM 48 (2001), https://doi.org/10.1145/502090.502097",
+      "relationship": "Polynomial method (exact quantum query complexity ≥ deg/2), through which degree-to-depth bounds give deterministic-versus-quantum query relations; source of D ≤ C₁·bs formalized in pr-129."
+    },
+    {
+      "reference": "G. Midrijanis, Exact quantum query complexity for total Boolean functions, arXiv:quant-ph/0403168 (2004), https://arxiv.org/abs/quant-ph/0403168",
+      "relationship": "Stronger known bound: the same maxonomial algorithm, counted by rounds, gives D(f) ≤ deg(f)·bs(f), hence D ≤ 2·deg³. Not formalized here; this record proves the classical Nisan–Smolensky bound."
+    },
+    {
+      "reference": "N. Nisan, M. Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4 (1994), https://doi.org/10.1007/BF01263419",
+      "relationship": "bs(f) ≤ 2·deg(f)², which would remove bs from (1) and give D ≤ poly(s); not formalized."
+    },
+    {
+      "reference": "H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Annals of Mathematics 190 (2019), https://doi.org/10.4007/annals.2019.190.3.6",
+      "relationship": "The theorem pr-100 formalizes; its deg ≤ s² is the input to part (1)."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "Imported formal dependency: sens, coefZ, sgZ, flip and HuangSens.result part (2) are used. Its limitations name the polynomial relations with block sensitivity and depth as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-129-c2166c4b1474-07cc99703dd0 (block-sensitivity-chain, PR #129)",
+      "relationship": "Proves D ≤ C₁·bs₀ and D ≤ bs³ on pr-70's ℕ-indexed DTree with its own BS; not imported, and its definitions are not connected to this record's."
+    }
+  ],
+  "research_direction": "Sensitivity, Fourier degree and decision-tree depth on pr-100's model: the Nisan–Smolensky degree-to-depth bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(01)00144-X",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Source of the Nisan–Smolensky proof (maxonomial lemma, hitting set, induction on degree) formalized here.",
+        "priority_evidence": "Published in Theoretical Computer Science 288(1), 21–43, 2002; credits Nisan and Smolensky (unpublished)."
+      },
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/0403168",
+        "title": "Exact quantum query complexity for total Boolean functions",
+        "authors": [
+          "Gatis Midrijanis"
+        ],
+        "relationship": "Known sharper analysis (D ≤ deg·bs) of the same method; cited as prior art, not formalized.",
+        "priority_evidence": "arXiv preprint, March 2004."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/100",
+        "title": "Huang's sensitivity theorem",
+        "authors": [
+          "MuncleUscles (pr-100)"
+        ],
+        "relationship": "Supplies sens, coefZ and the bound deg ≤ s² used in part (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #100), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-100's limitations name the relations with block sensitivity and depth as not formalized, and no record bounds depth by Fourier degree. No search for external proof-assistant formalizations was made. The proof was written against pr-100's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nisan-smolensky-depth-bs-degree.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/nisan-smolensky-depth-bs-degree.json --lean (dependency pr-100 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-100-f00890bc0bec-518c92bf74e1",
+      "use": "Part (1) applies HuangSens.result.2 to every S with coefZ f S ≠ 0 to get DegLE f (s²), then uses part (2). DegLE, the restriction formula and part (3) are stated in pr-100's coefZ and sgZ; its flip and lemmas flip_flip, flip_self, flip_ne drive the sign-cancellation sums.",
+      "importance": "Essential: the Fourier coefficients, sensitivity and deg ≤ s² are pr-100's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The argument is Nisan and Smolensky's as presented by Buhrman–de Wolf; the Fourier model and deg ≤ s² are pr-100's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical bound; no P-versus-NP consequence is claimed. Part (1) is not D ≤ poly(s): bs remains a parameter, because Nisan–Szegedy's bs ≤ 2·deg² is not formalized; with it, pr-100 would give D ≤ poly(s). DT, bflip and BS are local definitions on finite linearly ordered ι, not pr-70/pr-129's ℕ-indexed DTree and BS. No bridge to pr-129 is proved, so pr-129's gap \"Pr-100's sensitivity on finite coordinate types is not connected to the definitions here.\" is not closed. Midrijanis's sharper D ≤ bs·deg and D ≤ C₁·deg (Buhrman–de Wolf Theorem 14) are not formalized. Degree and block sensitivity are bounds (DegLE, BS), not minimized functions, and the tree comes from an existence proof. The official verifier check has not yet run on the submitted artifact."
+}

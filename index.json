@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Sharp Shannon bound: some n-variable function needs more than 2ⁿ/n gates (and 2ⁿ/(n − log₂n + 10)), via a factorial-saving circuit count",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-150-035b870bf1ba-428e48e5922d.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49113212884",
-      "updatedAt": "2026-12-13T13:15:14.901Z",
+      "updatedAt": "2026-12-13T13:15:20.691Z",
       "commentId": 7672774951,
       "needsResume": true
     },

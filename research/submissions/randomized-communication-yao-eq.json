@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Public-coin randomized communication: Yao's easy direction gives R_{1/4}(IP) ≥ n − 2; a depth-3 fingerprint protocol does EQ against D(EQ) = n + 1",
+  "claim": "YaoRand.result works in pr-103's protocol model (Prot X Y with run and depth, IP and EQ on n-bit strings) with pr-130's error count. A public-coin protocol is a finite seed type R, rational weights w : R → ℚ and a deterministic protocol P r for each seed. RComputes w P f ε says w ≥ 0, Σ_r w r > 0, and on every input (x, y) the erring seeds weigh at most ε·Σ_r w r. RDepthLe w P d says every seed of positive weight has depth ≤ d. The theorem proves four things. (1) If a public-coin protocol computes IP with error ε ≤ 1/2 and depth ≤ d, then (1 − 2ε)²·2ⁿ ≤ 2^d. (2) For n ≥ 1: (a) every deterministic protocol computing EQ exactly has depth ≥ n + 1 (pr-103); (b) some public-coin protocol with uniform weights over the seeds Fin 2 → Fin n → Bool (two random parity vectors) computes EQ with error 1/4, and every seed's protocol has depth exactly 3; (c) every public-coin protocol computing IP with error 1/4 and depth ≤ d has n ≤ d + 2. (3) Yao's easy direction: for finite X, Y, any f, any input weights μ ≥ 0, and any public-coin protocol computing f with error ε, some seed r with w r > 0 has Σ_{x,y} μ(x,y)·[P r errs on (x,y)] ≤ ε·Σ_{x,y} μ(x,y). (4) For all n and k there is a uniform public-coin protocol over Fin k → Fin n → Bool whose seeds all have depth k + 1, with no erring seeds on equal inputs, with exactly a 2^{-k} fraction of erring seeds on each unequal pair, and which computes EQ with error 2^{-k}. Alice sends the k parities IP(r_j, x) and Bob outputs whether they all match his. Part (3) is an averaging argument: swapping sums, the w-average of the seeds' μ-errors is at most ε·Σμ, so some positive-weight seed is at most the average. Part (1) applies (3) with μ = 1 and feeds the chosen seed's error count into pr-130's bound (4ⁿ − 2·err π)² ≤ 2^depth·8ⁿ. In part (4), the count of seeds r with IP(r, x) = IP(r, y) for x ≠ y is 2^{n−1}, read off from the (x, y) entry of pr-103's identity H·H = 2ⁿI. The k seeds are independent, so the error fraction is 2^{-k}.",
+  "novelty": "pr-130 bounds deterministic protocols under the uniform distribution. Its novelty says: \"By the easy direction of Yao's principle this also bounds public-coin randomized protocols, although that step is not formalized\". Its limitations say: \"randomized protocols and Yao's minimax principle are not formalized\". pr-103's limitations say: \"Randomized and nondeterministic complexity, discrepancy, and the log-rank conjecture are not addressed\". pr-128's limitations say: \"Randomized complexity, the log-rank conjecture, and relations to pr-101's Karchmer–Wigderson games are not addressed.\" No credited record defines randomized protocols, proves an averaging (Yao) argument, or gives a randomized upper bound. This record adds public-coin protocols on pr-103's exact model, proves Yao's easy direction for arbitrary finite functions and input weights, and closes pr-130's stated gap: R_{1/4}(IP) ≥ n − 2. The most substantive new part is the EQ separation on the track: a constant-depth fingerprint protocol with exactly computed error, against pr-103's D(EQ) = n + 1, while IP stays hard. The error count is not a new combinatorial argument; it is pr-103's Hadamard orthogonality H·H = 2ⁿI at an off-diagonal entry. All of this is classical (Yao 1977 and 1979; Kushilevitz–Nisan), and no priority is claimed. The contribution is the kernel-checked formalization on the track's definitions.",
+  "prior_art": [
+    {
+      "reference": "A. C.-C. Yao, Probabilistic computations: Toward a unified measure of complexity, FOCS 1977, 222–227, https://doi.org/10.1109/SFCS.1977.24",
+      "relationship": "Source of Yao's principle relating randomized algorithms to distributional complexity; only its easy direction is formalized in part (3)."
+    },
+    {
+      "reference": "A. C.-C. Yao, Some complexity questions related to distributive computing, STOC 1979, 209–213, https://doi.org/10.1145/800135.804414",
+      "relationship": "Introduces the two-party communication model, including randomized communication complexity."
+    },
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Standard presentation of public-coin protocols, Yao's principle in communication, and the randomized equality protocol followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-130-4f782c88d5f5-2480299f9bbf (ip-discrepancy-distributional, PR #130)",
+      "relationship": "Imported formal dependency: IPDisc.result part (2), err, sgn, H_apply and H_symm are used. Its novelty and limitations name the randomized step as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Imported formal dependency: Prot, run, depth, IP, EQ, H, H_mul_H and CommCC.result's EQ lower bound are used."
+    },
+    {
+      "reference": "Accepted track contribution pr-128 (auy-nondeterministic-communication, PR #128)",
+      "relationship": "Not imported. Nondeterministic covers on the same model; its limitations list randomized complexity as not addressed."
+    }
+  ],
+  "research_direction": "Randomized communication complexity on the track's protocol model: Yao's easy direction, a randomized IP lower bound, and the EQ separation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1977.24",
+        "title": "Probabilistic computations: Toward a unified measure of complexity",
+        "authors": [
+          "Andrew Chi-Chih Yao"
+        ],
+        "relationship": "Source of Yao's principle; the easy direction is formalized here for communication protocols.",
+        "priority_evidence": "Published in the proceedings of the 18th FOCS (1977), pages 222–227."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook presentation of public-coin protocols, Yao's principle and the randomized equality protocol followed here.",
+        "priority_evidence": "Published by Cambridge University Press, 1997 (ISBN 9780521560672)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/130",
+        "title": "Inner product is hard on average: Lindsey's lemma, (4ⁿ − 2·errors)² ≤ 2^depth·8ⁿ for every protocol, so error ≤ 1/4 needs n − 2 bits",
+        "authors": [
+          "MuncleUscles (pr-130)"
+        ],
+        "relationship": "Supplies the distributional bound that the randomized IP bound reduces to.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #130), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, exact D(EQ)=D(DISJ)=n+1, D(IP)≥n",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the protocol model, IP, EQ, the Hadamard identity and the deterministic EQ lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np and its open pull requests were read. pr-130's novelty and limitations name the randomized (Yao) step as not formalized, pr-103 and pr-128 list randomized complexity as not addressed, and no record or open PR defines randomized protocols. No search for external proof-assistant formalizations was made. The proof was written against the exact sources of pr-130 and pr-103 and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/randomized-communication-yao-eq.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/randomized-communication-yao-eq.json --lean (dependencies pr-130 and pr-103 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-130-4f782c88d5f5-2480299f9bbf",
+      "use": "Parts (1) and (2c) apply IPDisc.result.2.1 n, the distributional bound (4ⁿ − 2·err π)² ≤ 2^depth·8ⁿ, to the seed chosen by Yao's easy direction; pr-130's err, sgn, H_apply and H_symm are also used, the latter two in the fingerprint error count.",
+      "importance": "Essential: the randomized IP lower bound is pr-130's distributional bound transferred through Yao's easy direction."
+    },
+    {
+      "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+      "use": "Part (2a) is CommCC.result.2.2.2.1 n hn (every exact EQ protocol has depth ≥ n + 1). All statements use pr-103's Prot, run, depth, IP and EQ, and the fingerprint error count in parts (2b) and (4) is the off-diagonal entry of pr-103's H_mul_H (H·H = 2ⁿI).",
+      "importance": "Essential: the protocol model, the deterministic EQ bound in the separation, and the Hadamard identity behind the error count are pr-103's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Yao's principle and the fingerprint protocol are classical; the model, Hadamard identity and EQ bound are pr-103's, and the distributional IP bound is pr-130's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Seed weights are rational and finitely supported, so continuous or irrational distributions are not covered. Only public-coin protocols are modeled: private coins, the O(log n) private-coin EQ protocol and Newman's theorem are not formalized. Only the easy direction of Yao's principle is proved, not the minimax theorem or its converse. Error is two-sided and worst-case over inputs with ε ≤ 1/2; depth is the maximum over positive-weight seeds, not an expectation. The IP bound is stated only through pr-130's uniform-distribution bound, and constants are not optimized. No randomized lower bound for EQ or disjointness is proved. The record has passed the pinned isolated Lean check locally; the official worker check has not yet run."
+}

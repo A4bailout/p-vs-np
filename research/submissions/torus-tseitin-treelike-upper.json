@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Torus Tseitin tree-like size is 2^Θ(n): separator search gives refutations with fewer than 2^(12n+5) nodes, matching pr-88's 2^(⌊n/3⌋−5) bound",
+  "claim": "TorusSearch.result uses pr-88's tree-like size measure TR Ax C s (a tree-like derivation of C from Ax with s nodes, axiom leaves counted with multiplicity, in pr-71's resolution with weakening), pr-71's Tseitin CNF TAx nb χ with vertex constraints Ok and incidence Inc, pr-57's list clauses, and pr-84's n×n torus tnb n. (1) Torus, n ≥ 2, every charge χ with odd total charge: if 3(d+5) ≤ n, every refutation TR (TAx (tnb n) χ) [] s has 2^d < s (pr-88's bound, TreeSize.result part 3, restated); and some tree-like refutation has s < 2^(12n+5). So torus tree-like size is 2^Θ(n). (2) Separator search, any graph: for an incidence nb : V → Fin (k+1) → E (E with decidable equality), charge χ, regions reg : ι → V → Prop and costs c, suppose every region either has at most one vertex and cost at least k+1, or is covered by regions i1, i2 with a list Q containing every edge incident to a vertex of reg i1 and a vertex of reg i2, where c i1, c i2 < c i and |Q| + c(i_j) ≤ c i. Then every region whose vertex constraints are unsatisfiable yields a tree-like refutation of TAx nb χ with fewer than 2^(c i + 1) nodes. Proof. G h K β states that on a decision-tree path that has queried the edges K with answers β, a TR derivation of a clause falsified by the path exists with fewer than 2^(h+1) nodes. Querying one edge (g_split) joins the two branches by one resolution step; batch queries a list Q at cost |Q|, skipping known edges. This converts adaptive batch-query trees into pr-88 TR derivations; pr-88's own dtree only handles the full non-adaptive tree over all of E. The gluing step sep_step: once all edges joining R1 and R2 are queried, unsatisfiability of R1 ∪ R2 passes to R1 or R2, since two partial solutions agree on the queried edges and glue; no boundary-parity bookkeeping is needed. The search recurses by strong induction on cost down to a single vertex and queries its edges (4 on the torus); the path then falsifies one of its Tseitin clauses. On the torus, regions are rectangles [a,a+p)×[b,b+q) of cost 6(p+q)+4. The adaptive tree halves the longer side, querying the at most 2×(shorter side) edges between the halves (the second line covers the wrap-around edges when the rectangle spans a whole cycle). The whole torus costs 12n+4; its unsatisfiability under odd charge is pr-84's TseitinTorus.result part 2.",
+  "novelty": "pr-88 (PR #88) states in its limitations: \"The torus gap is between 2^(n/3) and 2^(2n²), and no 2^O(n) or 2^O(n log n) tree-like upper bound is formalized.\" This record closes that gap up to the constant in the exponent: a tree-like refutation with fewer than 2^(12n+5) nodes in pr-88's own TR measure, stated next to pr-88's 2^(⌊n/3⌋−5) lower bound. PR #86's width-4n torus refutations are dag-like and give no tree-like size bound. New relative to credited records: the converter from adaptive batch-query decision trees to TR derivations (pr-88 only converts the full non-adaptive tree), the separator gluing step, the general region-search lemma (2) for Tseitin formulas on any bounded-degree graph, and the torus rectangle-halving strategy. The divide-and-conquer separator upper bound is folklore (tree-like size is at most exponential in decision-tree depth, and Galesi–Talebanfard–Torán characterize Tseitin resolution depth by a cops-robber game). No priority is claimed; the contribution is the kernel-checked formalization on the track's definitions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-88-3d8e0f70de0a-6144ba9626ea (tree-resolution-size-width, PR #88), by @acastellana",
+      "relationship": "Imported formal dependency: TR and the torus tree-like lower bound (TreeSize.result part 3). Its limitations name the missing 2^O(n) torus upper bound."
+    },
+    {
+      "reference": "Accepted track contribution pr-84-2a6c916b850b-c7e4c08d5b43 (tseitin-torus-width, PR #84), by @acastellana",
+      "relationship": "In pr-88's closure: tnb and odd-charge unsatisfiability of the torus (TseitinTorus.result part 2), used in the proof."
+    },
+    {
+      "reference": "Accepted track contributions pr-71-72adb3fd5e4f-f59f75a4b7c1 (PR #71, @acastellana) and pr-57-05a2520b66c9-e4ebd77f6bef (PR #57, @instasamer)",
+      "relationship": "In the closure: TAx, Ok, Inc, tax_iff (pr-71) and list clauses with the canonical parity CNF (pr-57) are used."
+    },
+    {
+      "reference": "Accepted track contribution PR #86 (resolution-sweep-upper-bound), by @acastellana",
+      "relationship": "Context: width-4n dag-like torus refutations. Not imported; gives no tree-like size bound."
+    },
+    {
+      "reference": "N. Galesi, N. Talebanfard, J. Torán, Cops-Robber games and the resolution of Tseitin formulas, ACM Trans. Comput. Theory 12 (2020), https://doi.org/10.1145/3378667; SAT 2018, LNCS, https://doi.org/10.1007/978-3-319-94144-8_19",
+      "relationship": "Characterizes Tseitin resolution depth by a cops-robber game; separator search is the folklore upper-bound strategy of this kind."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2), 2001, https://doi.org/10.1145/375827.375835",
+      "relationship": "Tree-like size–width relation behind pr-88's lower bound, matched here."
+    },
+    {
+      "reference": "A. Urquhart, Hard examples for resolution, J. ACM 34 (1987), https://doi.org/10.1145/7531.8928",
+      "relationship": "Resolution complexity of Tseitin formulas."
+    }
+  ],
+  "research_direction": "Tree-like resolution size of bounded-degree Tseitin formulas: matching upper bounds by separator search",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/3378667",
+        "title": "Cops-Robber Games and the Resolution of Tseitin Formulas",
+        "authors": [
+          "Nicola Galesi",
+          "Navid Talebanfard",
+          "Jacobo Torán"
+        ],
+        "relationship": "Game characterization of Tseitin resolution depth; context for the folklore separator upper bound formalized here.",
+        "priority_evidence": "Published in ACM Transactions on Computation Theory 12, 2020 (SAT 2018 conference version)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/88",
+        "title": "Tree-like resolution size–width",
+        "authors": [
+          "acastellana (pr-88)"
+        ],
+        "relationship": "Supplies TR, the torus lower bound and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #88), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/84",
+        "title": "Tseitin formulas on the n×n torus and odd-charge unsatisfiability",
+        "authors": [
+          "acastellana (pr-84)"
+        ],
+        "relationship": "Supplies the torus and its odd-charge unsatisfiability.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #84)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-88's limitations name the missing 2^O(n) torus tree-like upper bound, and the only torus upper bounds on the track (PR #86) are dag-like width bounds. No search for external proof-assistant formalizations was made. The proof was written against the exact closure sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/torus-tseitin-treelike-upper.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/torus-tseitin-treelike-upper.json --lean (dependency pr-88 and its closure pr-84, pr-71, pr-57 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-88-3d8e0f70de0a-6144ba9626ea",
+      "use": "Conjunct (1) restates pr-88's torus lower bound (TreeSize.result.2.2.1) next to the new upper bound, both in pr-88's TR size measure; the converter targets TR and uses its restriction rst. The proof also uses pr-84's odd-charge unsatisfiability (TseitinTorus.result.2.1) from the closure.",
+      "importance": "Essential: the size measure and the lower bound whose tightness is shown are pr-88's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. TR and the lower bound are pr-88's; the torus and its unsatisfiability pr-84's; the Tseitin setting pr-71's; list clauses pr-57's. The separator upper bound is folklore. No third-party code was copied."
+  },
+  "limitations": "The exponent constant is 12 (2^(12n+5)) against pr-88's 1/3, so only the order 2^Θ(n) is matched, not the constant. Only the torus is instantiated; lemma (2) is general but no other graph family is worked out. Odd total charge and n ≥ 2 only. The bundle sits at closure depth 4, the maximum, so no future bundle can import it; lemma (2) is reusable only by restating it. Width is not addressed (a separate measure). Tree-like size counts axiom leaves with multiplicity, as in pr-88. The official worker check has not yet run; the bundle passed the pinned verifier locally. No P-versus-NP consequence is claimed."
+}

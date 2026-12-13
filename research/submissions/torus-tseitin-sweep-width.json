@@ -1,0 +1,73 @@
+{
+  "title": "Torus Tseitin formulas have width-(2n+6) resolution refutations, via a 2n+2 row-major cut bound",
+  "claim": "TorusSweep.result works on pr-71's resolution and Tseitin encoding (Res, TAx, bd) with pr-84's n×n torus (tnb). (1) For n ≥ 2 and every charge χ with odd total, the torus Tseitin formula has a resolution refutation of width 2n + 6, and none of width w with 3(w + 1) ≤ n (pr-84's lower bound). (2) The row-major order tord n i = (i / n mod n, i mod n) lists every torus vertex exactly once among the first n² indices, and for every t ≤ n² the edge boundary of its first t vertices has at most 2n + 2 edges: at most n ordinary vertical edges, n wrap-around vertical edges, one horizontal edge and one wrap-around horizontal edge. The width bound applies pr-87's theorem (width ≤ prefix boundary + degree + 1) to this order, with odd-charge unsatisfiability from pr-84. So the torus resolution width lies between ⌊n/3⌋ and 2n + 6.",
+  "novelty": "PR #86 (resolution-sweep-upper-bound) gives width-4n torus refutations by row blocks and says the constant is crude: vertex-by-vertex blocks should give about 2n + O(1), not formalized. PR #87 (tseitin-cutwidth-complete-upper) lists the torus vertex sweep (about 2n + O(1)) as open on the track. This record proves it: the new content is the cut bound 2n + 2 for the row-major order on the torus, which is in no credited record, fed into pr-87's general theorem. It halves the credited upper bound and narrows the torus width gap from a factor 12 to about 6.",
+  "prior_art": [
+    {
+      "reference": "M. Alekhnovich, A. Razborov, Satisfiability, branch-width and Tseitin tautologies, Computational Complexity 20 (2011), https://doi.org/10.1007/s00037-011-0033-1",
+      "relationship": "Relates Tseitin refutation complexity to graph width parameters; the cutwidth-style upper bound used here is classical."
+    },
+    {
+      "reference": "Accepted track contribution pr-87-49108d909fc5-fee5c09757f4 (tseitin-cutwidth-complete-upper, PR #87)",
+      "relationship": "Imported formal dependency: TseitinCut.result part (1), width at most prefix boundary + degree + 1, is applied. Its limitations name the torus vertex sweep as open."
+    },
+    {
+      "reference": "Accepted track contribution pr-84-2a6c916b850b-c7e4c08d5b43 (tseitin-torus-width, PR #84)",
+      "relationship": "Imported formal dependency: the torus graph tnb, odd-charge unsatisfiability and the ⌊n/3⌋ width lower bound."
+    },
+    {
+      "reference": "Accepted track contribution resolution-sweep-upper-bound (PR #86)",
+      "relationship": "Width-4n torus refutations; names the 2n + O(1) vertex sweep as not formalized. Not imported."
+    }
+  ],
+  "research_direction": "Resolution width of torus Tseitin formulas: tightening the credited upper bound",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/87",
+        "title": "Tseitin refutations of width cutwidth + degree",
+        "authors": [
+          "MuncleUscles (pr-87)"
+        ],
+        "relationship": "Supplies the general sweep theorem applied here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #87), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/84",
+        "title": "Tseitin formulas on the n×n torus: width lower bound",
+        "authors": [
+          "MuncleUscles (pr-84)"
+        ],
+        "relationship": "Supplies the torus graph and the lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #84), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; PRs #86 and #87 name the 2n + O(1) torus sweep as open and no record proves it. The proof was written against pr-87's and pr-84's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "dependencies": [
+    {
+      "id": "pr-87-49108d909fc5-fee5c09757f4",
+      "use": "Part (1) applies TseitinCut.result.1 to the row-major order with the boundary bound of part (2).",
+      "importance": "Essential: turns the cut bound into a refutation width bound."
+    },
+    {
+      "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+      "use": "tnb defines the torus; TseitinTorus.result.2.1 gives odd-charge unsatisfiability (needed by pr-87's theorem) and the ⌊n/3⌋ lower bound in part (1).",
+      "importance": "Essential: the instance and the matching lower bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. No third-party code was copied. The sweep theorem is pr-87's and the torus model pr-84's."
+  },
+  "limitations": "Width only: the size of the refutations is not bounded. The additive constant 6 is not optimized, and the gap to the ⌊n/3⌋ lower bound (a factor of about 6) remains. The hypercube and other graphs are not treated. The instantiation of pr-87 is short; the contribution is the torus cut bound. No P-versus-NP consequence is claimed.",
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/torus-tseitin-sweep-width.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/torus-tseitin-sweep-width.json --lean (dependencies fetched by exact bundle hash)."
+  }
+}

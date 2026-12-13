@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Converse of pr-73's symmetric CNF dichotomy: g constant on [a, n−a] has a retained CNF with ≤ (2a+1)·n^(2a) clauses for n ≥ 1",
+  "claim": "SymConv.result works on credited pr-57's list-CNF semantics (Lits, Holds) and pr-73's weight wt, for symmetric functions x ↦ g(wt x) on x : Fin n → Bool with an arbitrary value table g : ℕ → Bool. A retained CNF is a list T of list clauses over Fin n only (no auxiliary variables) with g(wt x) = true ↔ every clause of T holds at x. (1) For all n, g, a, s, t with a ≤ s ≤ t, t + a ≤ n and g s ≠ g t, every retained CNF has at least C(n, a) clauses. This is pr-73's SymSep.result.2.2.1 (stated for finite indexed clause families), applied to the family i ↦ T[i] over Fin T.length. (2) For all n, g, a such that g s = g t whenever a ≤ s ≤ t and t + a ≤ n (g constant on the window [a, n−a]), some retained CNF T has T.length ≤ C(n,a)·C(n−a,a) + 2·Σ_{j<a} C(n,j), and T.length ≤ (2a+1)·n^(2a) when n ≥ 1. The CNF is explicit. If g a = false, it has one clause per pair (S, R) of disjoint a-sets: the negative literals of S and the positive literals of R, falsified exactly when S is all-true and R all-false. For each j < a, it has one clause per point of weight j if g j = false, and one per point of weight n − j if g(n − j) = false, each falsified at exactly that point. Soundness: a point of weight w with g w = false lies either outside the window, where its own point clause fails, or inside it, where w ≥ a and n − w ≥ a give an a-subset S of its true inputs and a disjoint a-subset R of its false inputs, so the pair clause (S, R) fails. Completeness: a pair clause fails only at points with at least a trues and a falses, i.e. inside the window, where g = g a = false; a point clause fails only at its own false point. The polynomial form uses C(n,a)·C(n−a,a) ≤ n^(2a) and C(n,j) ≤ n^j ≤ n^(2a) for j < a.",
+  "novelty": "pr-73's limitations name this gap: \"The converse half of the dichotomy (a function constant on [a, n−a] has a retained CNF of size at most (2a+2)·n^(2a), via one clause per pair of a small true set and a small false set per false block) is folklore and is not formalized here.\" pr-73 has only fooling-set lower bounds on the retained side and an auxiliary-variable counter as its upper bound. This record gives a new retained-variable upper-bound construction on pr-73's exact model and states it together with pr-73's lower bound as one theorem, so both halves of the middle-window dichotomy are kernel-checked. The proved polynomial form is (2a+1)·n^(2a) for n ≥ 1. The form (2a+2)·n^(2a) stated in pr-73 fails at n = 0: for a ≥ 1 and g 0 = false the window is empty, one clause is needed, and the bound is 0. The exact binomial bound C(n,a)·C(n−a,a) + 2·Σ_{j<a} C(n,j) covers that case. The construction is folklore and no priority is claimed; the contribution is the formalization.",
+  "prior_art": [
+    {
+      "reference": "Y. Crama, P. L. Hammer, Boolean Functions: Theory, Algorithms, and Applications, Cambridge University Press 2011, https://doi.org/10.1017/CBO9780511852008",
+      "relationship": "Standard monograph on CNF and DNF representations of Boolean functions; background for the folklore construction, which is not attributed to a specific result there."
+    },
+    {
+      "reference": "C. Sinz, Towards an optimal CNF encoding of Boolean cardinality constraints, CP 2005, LNCS 3709, pp. 827–831, https://doi.org/10.1007/11564751_73",
+      "relationship": "Classical CNF encodings of cardinality (threshold) constraints with and without auxiliary variables; thresholds are a special case of the symmetric functions treated here."
+    },
+    {
+      "reference": "Accepted track contribution pr-73-82eca91abeb3-7c0d2823813c (symmetric-counter-separation, PR #73), by @acastellana",
+      "relationship": "Imported formal dependency: SymSep.result.2.2.1 is part (1); wt, ind, wt_ind and wt_le are used. Its limitations name the converse as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets), by @instasamer",
+      "relationship": "In pr-73's dependency closure; its Lits and Holds are the CNF semantics of the statement. Not declared directly."
+    },
+    {
+      "reference": "Open PR MuncleUscles/p-vs-np#62 (exact CNF size of lo ≤ #true ≤ hi), by @yeagdogg, inactive since 2026-11-29",
+      "relationship": "Interval functions are a special case of the 'true in the middle' branch, where #62's exact count is stronger than ours. It does not cover arbitrary g or the pair clauses. Nothing from it was used."
+    }
+  ],
+  "research_direction": "Retained-variable CNF size of symmetric functions: both halves of pr-73's middle-window dichotomy",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/CBO9780511852008",
+        "title": "Boolean Functions: Theory, Algorithms, and Applications",
+        "authors": [
+          "Yves Crama",
+          "Peter L. Hammer"
+        ],
+        "relationship": "Standard reference on CNF representations of Boolean functions.",
+        "priority_evidence": "Published by Cambridge University Press, 2011."
+      },
+      {
+        "reference": "https://doi.org/10.1007/11564751_73",
+        "title": "Towards an Optimal CNF Encoding of Boolean Cardinality Constraints",
+        "authors": [
+          "Carsten Sinz"
+        ],
+        "relationship": "Classical CNF encodings of the threshold special case.",
+        "priority_evidence": "Published in CP 2005, LNCS 3709, Springer, 2005."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/73",
+        "title": "Symmetric functions: an O(n²) width-3 auxiliary-variable CNF for every one, versus C(n,k) retained clauses at each boundary layer k",
+        "authors": [
+          "acastellana (pr-73)"
+        ],
+        "relationship": "Supplies the weight, the middle-window lower bound and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #73), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np and open PR #62 were read; pr-73's limitations name the converse as not formalized, and no record or open PR gives a retained-variable CNF for an arbitrary symmetric function constant on the middle window. No search for external proof-assistant formalizations was made. The proof was written against pr-73's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/symmetric-cnf-dichotomy-converse.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/symmetric-cnf-dichotomy-converse.json --lean (dependency pr-73 and its closure pr-66, pr-57 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-73-82eca91abeb3-7c0d2823813c",
+      "use": "SymSep.result.2.2.1 (middle-window lower bound) is applied in lb_list to the indexed family i ↦ T[i] to give part (1); part (2) is stated and proved on pr-73's wt, ind, wt_ind and wt_le, with pr-57's Lits and Holds from pr-73's closure.",
+      "importance": "Essential: part (1) is pr-73's theorem, and part (2) is its converse on pr-73's definitions."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The construction is folklore; the weight and lower bound are pr-73's (@acastellana) and the CNF semantics pr-57's (@instasamer). No third-party code was copied."
+  },
+  "limitations": "Clause count only: no bound on literals or width (pair clauses have 2a literals, point clauses n). Not tight: let a* be the least a whose window [a, n−a] is constant. Part (1) at a* − 1 gives at least C(n, a*−1) clauses and part (2) at most (2a*+1)·n^(2a*), so the minimum retained CNF size lies between these and the exponents (roughly a* versus 2a*) do not match. The dichotomy is polynomial versus superpolynomial (bounded versus growing a*); that asymptotic reading over families of n is not itself a Lean statement. For interval functions the outer-layer point clauses are much weaker than open PR #62's wide-clause encoding, whose exact count is not re-proved. No auxiliary variables and no lower bound beyond pr-73's. Nothing is claimed about resolution, circuits or P versus NP. The official --lean check has not been run; the bundle compiled locally in the pinned Lean 4.36 image, assembled like the verifier, with only deprecation and unused-variable warnings."
+}

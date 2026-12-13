@@ -22,14 +22,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-157-0066451534f6-cd89292579d3",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-105-c1bc62661f56-b94d97dd390b",
+            "points": "40",
+            "reason": "The downstream proof applies the earlier monotone lower-bound theorem to the formula constructed from its positive-leaf biclique cover, closing the main inequality. It also directly reuses the matching optimal monotone construction for exactness. These are substantive proof steps, not imports or citations alone. Replacement would require another formal Hansel/Kraft bound and matching construction, but the mathematics is classical, warranting modest infrastructure impact rather than discovery credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+            "points": "40",
+            "reason": "Beyond using the formula and protocol definitions, the downstream proof directly applies the general Karchmer–Wigderson equivalence to extract a formula of bounded depth from a non-monotone protocol, then applies its formula-size bound to obtain the protocol corollary. This is useful mathematical infrastructure, although the correspondence is classical and the corollary is a standard application. No separate credit is assigned for indirect reuse through the other dependency."
+          }
+        ],
+        "reason": "Award two bands totaling 80 points from the existing 120-point reserve. The evidence establishes distinct direct mathematical uses, with no demonstrated circular attribution or artificial splitting: the positive-leaf cover argument adds a genuine non-monotone extension rather than merely restating the earlier monotone result. Classical, replaceable infrastructure supports band1 awards, not higher discovery-based impact. The remaining 40 points return to the downstream contributor; the 480-point upfront payout remains unchanged, the total budget stays 600, and no recursive propagation occurs."
+      },
       "dependencies": [
         "pr-105-c1bc62661f56-b94d97dd390b",
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-157-0066451534f6-cd89292579d3.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49134086097",
-      "updatedAt": "2026-12-13T17:07:38.905Z",
+      "updatedAt": "2026-12-13T17:07:47.343Z",
       "commentId": 7676005491,
       "needsResume": true
     },

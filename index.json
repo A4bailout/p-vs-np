@@ -15,15 +15,20 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Lupanov's sharp circuit bound: every n-variable function has a circuit of (1 + O(log n / n))·2ⁿ/n gates",
-      "status": "approved",
-      "points": "0",
+      "status": "credited",
+      "points": "240",
+      "awardBudget": "300",
+      "initialPaid": "240",
+      "impactReserve": "60",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-137-e6d2ef41d24b-3cffcc3f2a71"
       ],
       "report": "reports/pr-145-0456459648fd-c61b8d13ed0d.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49108699151",
-      "updatedAt": "2026-12-13T12:36:18.837Z",
+      "updatedAt": "2026-12-13T12:36:24.443Z",
       "commentId": 7672066030,
       "needsResume": true
     },

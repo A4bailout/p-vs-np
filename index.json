@@ -22,13 +22,29 @@
       "impactReserve": "60",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-145-0456459648fd-c61b8d13ed0d",
+        "status": "provisional",
+        "budget": 60,
+        "band_points": 20,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-137-e6d2ef41d24b-3cffcc3f2a71",
+            "points": "20",
+            "reason": "pr-145's proof body uses pr-137's straight-line-program layer in nearly every step, and this use was independently verified. It uses Gt, init, step, run, runFrom, WF, runFrom_append, runFrom_lt, run_append_lt, WF_append, compile, eval_compile and log2_exists. The minterm stages, OR chains, strip builders and the final assembly all rely on these lemmas, and the final circuit comes from pr-137's compile and eval_compile. This is real reuse and not citation-only. It is still known infrastructure: the layer is engineering for a classical construction, and a downstream author could rewrite it with moderate effort. pr-145's own construction is a different argument (strips and subset ORs, not a table plus multiplexer tree), so pr-137's mathematics is not reused beyond the compilation layer. Part (1) of pr-145 only re-exports pr-137's Lupanov.result.1, which earns nothing. Band 1 fits modest infrastructure impact and not band 2."
+          }
+        ],
+        "reason": "Only pr-137 is eligible. Its gate-list layer and compiler are used throughout pr-145's proof, which is useful and necessary reuse of known infrastructure. The classical mathematics is not new and the layer could be rebuilt, so the award is band 1. No band is spent beyond that. The re-exported lower bound earns nothing. Wallet and account structure played no role."
+      },
       "dependencies": [
         "pr-137-e6d2ef41d24b-3cffcc3f2a71"
       ],
       "report": "reports/pr-145-0456459648fd-c61b8d13ed0d.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49108699151",
-      "updatedAt": "2026-12-13T12:39:41.846Z",
+      "updatedAt": "2026-12-13T12:39:47.644Z",
       "commentId": 7672066030,
       "needsResume": true
     },

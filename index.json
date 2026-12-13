@@ -15,13 +15,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Spira balancing on pr-101's De Morgan formulas: leaf size L gives depth O(log L) and KW cost ≤ 4·log₂(L+1)+4, also monotone",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-101-c8af4b7dd10c-a84ca89b7532"
+      ],
       "report": "reports/pr-161-a14db19d32d4-f17f099e750b.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49146967603",
-      "updatedAt": "2026-12-13T18:36:30.453Z",
+      "updatedAt": "2026-12-13T18:36:35.761Z",
       "commentId": 7677811772,
       "needsResume": true
     },

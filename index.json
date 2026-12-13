@@ -15,13 +15,16 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Public-coin randomized communication: Yao's easy direction gives R_{1/4}(IP) ≥ n − 2; a depth-3 fingerprint protocol does EQ against D(EQ) = n + 1",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-130-4f782c88d5f5-2480299f9bbf",
+        "pr-103-5ae3b3c97a12-3f724b34f141"
+      ],
       "report": "reports/pr-156-9ec45ad7fea5-ffb08a84f9a5.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49130345689",
-      "updatedAt": "2026-12-13T16:20:33.585Z",
+      "updatedAt": "2026-12-13T16:20:39.146Z",
       "commentId": 7675377692,
       "needsResume": true
     },

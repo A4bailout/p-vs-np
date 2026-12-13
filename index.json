@@ -22,14 +22,36 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-153-76efdf1e3103-8318f1a02d18",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-87-49108d909fc5-fee5c09757f4",
+            "points": "40",
+            "reason": "The downstream proof directly applies the general vertex-sweep theorem to its row-major ordering, converting the new 2n+2 prefix-boundary estimate and four incidence slots into a width-2n+6 refutation. This is meaningful theorem reuse, not an import or citation alone. However, the sweep principle is classical, replaceable infrastructure; the earlier record also acknowledges re-proving an existing sweep engine. Its use merits modest infrastructure impact, not discovery credit."
+          },
+          {
+            "band": 1,
+            "id": "pr-84-2a6c916b850b-c7e4c08d5b43",
+            "points": "40",
+            "reason": "The downstream cut analysis uses the exact torus incidence definition, and its upper-bound proof invokes the odd-charge unsatisfiability theorem to satisfy the sweep theorem's hypothesis. These are substantive uses independent of the lower bound merely repeated in the final sandwich statement. The torus model and parity argument are known, replaceable infrastructure, warranting one modest band rather than discovery credit or separate awards for each component."
+          }
+        ],
+        "reason": "Award two bands total: 80 points from the existing 120-point reserve. The remaining 40 points return to the downstream contributor; the 480-point upfront payout remains unchanged. The downstream contribution supplies the new row-major cut estimate, while the earlier artifacts supply useful classical infrastructure. The evidence does not justify stronger bands. The demonstrated uses are distinct, with no demonstrated artificial splitting or circular attribution; overlapping dependency paths and the repeated lower bound receive no additional credit. No recursive propagation occurs, and identity arrangements play no role."
+      },
       "dependencies": [
         "pr-87-49108d909fc5-fee5c09757f4",
         "pr-84-2a6c916b850b-c7e4c08d5b43"
       ],
       "report": "reports/pr-153-76efdf1e3103-8318f1a02d18.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49120692480",
-      "updatedAt": "2026-12-13T14:54:31.972Z",
+      "updatedAt": "2026-12-13T14:54:38.067Z",
       "commentId": 7673954959,
       "needsResume": true
     },

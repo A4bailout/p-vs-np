@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Lupanov's sharp circuit bound: every n-variable function has a circuit of (1 + O(log n / n))·2ⁿ/n gates",
+  "claim": "LupanovSharp.result works on pr-102's circuit model (Circ, eval), using pr-137's straight-line programs and compiler. (1) For n ≥ 8 some f has no circuit of at most 2ⁿ/(4n) gates (pr-137's Lupanov.result.1, from pr-102). (2) Strip construction: for k ≤ n and any strip width s + 1, every f has a circuit with at most 2^(k+1) + 2^(n−k+1) + 1 + p·(2^(s+1)·(s+5) + 2^(n−k)) gates, where p·(s+1) ≤ 2^k + s. The first k inputs index rows and the rest columns. Both sets of minterms are built (under 2^(k+1) and 2^(n−k+1) gates), and the 2^k rows are cut into p strips of at most s+1 rows. For each strip S and each subset T of S, the circuit computes [row ∈ T] ∧ [column's pattern of f on S equals T] with two OR chains and an AND, then ORs all of these. Each column has exactly one pattern per strip, so a strip costs at most 2^(s+1)·(s+5) + 2^(n−k) gates. (3) If 2^L ≤ n < 2^(L+1) and 5L + 3 ≤ n, taking k = 3L and s + 1 = n − 5L gives a circuit with g gates where g·(n − 5L)·n ≤ (n + 16)·2ⁿ, i.e. g ≤ (1 + O(log n / n))·2ⁿ/n.",
+  "novelty": "pr-137's limitations state that its constant is 24 and that Lupanov's (1 + o(1))·2ⁿ/n is not formalized. This record formalizes it. It is a different argument from pr-137's (a table of all functions on k inputs plus a multiplexer tree): Lupanov's strip decomposition, which shares row-subset ORs across all columns with the same pattern. It closes the upper constant from 24 to 1 + O(log n / n) on the track's model, so the circuit complexity of the hardest function is pinned between 2ⁿ/(4n) and (1 + o(1))·2ⁿ/n. The theorem is Lupanov's (1958); no priority is claimed. The contribution is the kernel-checked formalization, with explicit, non-asymptotic constants.",
+  "prior_art": [
+    {
+      "reference": "O. B. Lupanov, A method of circuit synthesis, Izvestiya VUZ Radiofizika 1 (1958), 120–140",
+      "relationship": "Original source of the (1 + o(1))·2ⁿ/n upper bound formalized here."
+    },
+    {
+      "reference": "S. Jukna, Boolean Function Complexity: Advances and Frontiers, Springer 2012, https://doi.org/10.1007/978-3-642-24508-4",
+      "relationship": "Textbook presentation of Lupanov's strip construction followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-137-e6d2ef41d24b-3cffcc3f2a71 (circuit-upper-bound-2n-over-n, PR #137)",
+      "relationship": "Imported formal dependency: its straight-line programs, compiler and Lupanov.result part (1) are used. Its limitations name this sharp bound as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102)",
+      "relationship": "Circuit model and Shannon lower bound, imported through pr-137."
+    }
+  ],
+  "research_direction": "Circuit complexity of the hardest Boolean function on the track's model: the sharp upper constant",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-24508-4",
+        "title": "Boolean Function Complexity: Advances and Frontiers",
+        "authors": [
+          "Stasys Jukna"
+        ],
+        "relationship": "Presentation of Lupanov's construction followed in this formalization.",
+        "priority_evidence": "Published by Springer, 2012."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/137",
+        "title": "Circuit upper bound O(2ⁿ/n)",
+        "authors": [
+          "filipmm (pr-137)"
+        ],
+        "relationship": "Supplies the gate-list layer, the compiler to pr-102's circuits and the imported lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #137), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-13 the records on the research branch of MuncleUscles/p-vs-np were read; pr-137 lists Lupanov's sharp bound as not formalized and no other record bounds circuit size below a constant factor times 2ⁿ/n. No search for external proof-assistant formalizations was made. The proof was written against pr-137's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lupanov-sharp-circuit-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/lupanov-sharp-circuit-bound.json --lean (dependency pr-137, and through it pr-102, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-137-e6d2ef41d24b-3cffcc3f2a71",
+      "use": "Part (1) is Lupanov.result.1; the construction uses pr-137's Gt/run/WF gate lists, run_append_lt, runFrom lemmas, compile and eval_compile to turn the gate list into a pr-102 circuit.",
+      "importance": "Essential: the model, compiler and lower bound come through pr-137."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Lupanov's; the model is pr-102's and the gate-list layer pr-137's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical theorem; no P-versus-NP consequence is claimed, and no explicit function is shown to need large circuits. The lower bound keeps the factor 1/4, so the constants are 1/4 and 1 + O(log n / n), not matching. The error term is O(log n / n) with explicit constants, valid for 5L + 3 ≤ n (n ≥ 23), and is not optimized. Depth is not bounded. The circuits come from an existence proof."
+}

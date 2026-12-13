@@ -15,7 +15,7 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Converse of pr-73's symmetric CNF dichotomy: g constant on [a, n−a] has a retained CNF with ≤ (2a+1)·n^(2a) clauses for n ≥ 1",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -23,7 +23,7 @@
       ],
       "report": "reports/pr-162-46bc36f2a258-d8dd5d7faf2c.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49149076300",
-      "updatedAt": "2026-12-13T19:04:22.058Z",
+      "updatedAt": "2026-12-13T19:04:27.079Z",
       "commentId": 7678137314,
       "needsResume": true
     },

@@ -22,13 +22,29 @@
       "impactReserve": "120",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-151-d93f9cadb399-4ed910ed0746",
+        "status": "provisional",
+        "budget": 120,
+        "band_points": 40,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-99-f8538ea6d43d-1905bbde485f",
+            "points": "40",
+            "reason": "Substantive proof reuse is demonstrated: the downstream proof applies the earlier certificate-to-tree bound to obtain a computing tree of depth at most c0*c1, then combines it with read-once evasiveness to prove the certificate-product lower bound. It also uses the earlier query-list construction for the matching upper bound. These are useful, replaceable formalizations of known mathematics, warranting modest infrastructure impact rather than discovery credit."
+          }
+        ],
+        "reason": "Award one band, totaling 40 points from the existing 120-point reserve. The reused artifacts discharge concrete proof obligations, not merely imports or citations. The evidence does not establish artificial splitting, circular attribution, or duplicate awards; nor does it justify impact beyond known infrastructure. The remaining 80 points return to the downstream contributor, with the upfront payout unchanged and no recursive propagation."
+      },
       "dependencies": [
         "pr-99-f8538ea6d43d-1905bbde485f"
       ],
       "report": "reports/pr-151-d93f9cadb399-4ed910ed0746.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49114871079",
-      "updatedAt": "2026-12-13T13:44:37.244Z",
+      "updatedAt": "2026-12-13T13:44:45.058Z",
       "commentId": 7673068930,
       "needsResume": true
     },

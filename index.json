@@ -22,13 +22,29 @@
       "impactReserve": "100",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-161-a14db19d32d4-f17f099e750b",
+        "status": "provisional",
+        "budget": 100,
+        "band_points": 33,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 1,
+            "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+            "points": "33",
+            "reason": "Substantive proof-body reuse is demonstrated: the downstream proof applies both directions of the earlier ordinary and monotone depth/KW correspondences. The forward directions convert balanced formulas into protocols satisfying 2^depth ≤ 16(size+1)^4; the converse directions, combined with size ≤ 2^depth, yield formula-size bounds from protocols. Its exact formula model also supports the balancing construction. This earns modest infrastructure impact, not discovery credit: the reused mathematics is classical and replaceable by another formalization of the standard correspondence. The balancing argument is new downstream work, and the earlier Khrapchenko and parity results are not used."
+          }
+        ],
+        "reason": "Award one band for concrete, useful reuse of known infrastructure. The evidence supports neither unusually strong impact nor additional awards for separate directions, monotone variants, or model definitions. The dependency is noncircular, and the downstream contexts, separator, and balancing induction establish a distinct contribution rather than an artificial restatement. Allocate 33 points from the existing 100-point reserve; return 67 points to the downstream contributor. The upfront payout remains unchanged, with no extra issuance or recursive propagation."
+      },
       "dependencies": [
         "pr-101-c8af4b7dd10c-a84ca89b7532"
       ],
       "report": "reports/pr-161-a14db19d32d4-f17f099e750b.json",
       "run": "https://github.com/MuncleUscles/p-vs-np/actions/runs/49146967603",
-      "updatedAt": "2026-12-13T18:48:22.457Z",
+      "updatedAt": "2026-12-13T18:48:28.775Z",
       "commentId": 7677811772,
       "needsResume": true
     },

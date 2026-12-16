@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Submodular greedy maximization: exact factor 1-(1-1/k)^k, the 1-1/e bound, and a tight example",
+  "research_direction": "Approximation algorithms and submodular maximization: the greedy guarantee at the 1-1/e threshold",
+  "claim": "SubmodularGreedy.result formalizes the Nemhauser-Wolsey-Fisher greedy guarantee with its exact finite factor and a matching tight example. For a monotone submodular set function f on a finite ground set (submodularity in diminishing-returns form), with 1 <= k at most the size of the ground set, the artifact defines the greedy algorithm itself (greedySet: start from the empty set, repeatedly add an element of maximum marginal gain) and proves that after k steps the greedy set has exactly k elements and the remaining gap to any comparison set O with at most k elements satisfies f O - f (greedySet f k) <= (1 - 1/k)^k * (f O - f empty). For normalized f this gives (1 - (1 - 1/k)^k) * f O <= f (greedySet f k) and the classical (1 - exp (-1)) * f O <= f (greedySet f k). The proof is the gap-contraction argument: submodularity bounds the gain of adding O \\ S to the current greedy set S by the sum of individual marginals at S, greedy maximality bounds each summand by the next greedy gain, so the gap contracts by 1 - 1/k per step. The finite factor is best possible for the greedy rule: on Fin k + Fin k the function tightF k S = 1 - (1 - 1/k)^l * (1 - r/k), with l and r the numbers of chosen left and right elements, is proved monotone, submodular and normalized; choosing the left elements one by one is a legal greedy run (every marginal at those sets is equal, so ties are broken against greedy) reaching exactly 1 - (1 - 1/k)^k, while the k right elements reach 1. Maximum coverage is the special case of a coverage function, so this is the guarantee side of the classical 1 - 1/e approximation threshold.",
+  "novelty": "First submodular, greedy-algorithm or approximation-guarantee result on this track: no credited submission in the research tree and no open PR treats submodular maximization, greedy approximation, maximum coverage or the 1 - 1/e threshold (checked 2026-12-16 against the credited research tree, all 22 open PRs, and code search for submodular, greedy, coverage and approximation, all zero hits on the track). The contribution is the formalization as one reusable statement: the greedy algorithm defined in the artifact, the exact finite factor (not only the exp (-1) corollary), the normalized 1 - 1/e form, and a tight example showing the finite factor cannot be improved for the greedy rule. No priority for the greedy guarantee itself is claimed.",
+  "limitations": "Classical result (Nemhauser, Wolsey and Fisher 1978), formalized here for monotone submodular functions on a finite ground set under a cardinality constraint, with submodularity stated in diminishing-returns form. The tight example shows optimality of the finite factor for the greedy rule with adversarial tie-breaking; it is not a hardness result, and no statement about P versus NP, maximum-coverage inapproximability, matroid or knapsack constraints, or non-monotone maximization is proved. The greedy choice among tied maximizers is by classical choice in the definition; the guarantee holds for every such choice, and tightness is stated for a legal greedy run. Runtime is not formalized: the artifact proves the approximation guarantee of the k-step greedy rule, not a complexity bound.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/BF01588971",
+      "relationship": "States and proves the greedy guarantee with the exact factor 1 - (1 - 1/k)^k and its 1 - 1/e form; classical prior art, formalized here, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1145/285055.285059",
+      "relationship": "Hardness context for coverage-type approximation thresholds under complexity assumptions; cited as context only, not proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01588971",
+        "title": "An analysis of approximations for maximizing submodular set functions - I",
+        "authors": [
+          "George L. Nemhauser",
+          "Laurence A. Wolsey",
+          "Marshall L. Fisher"
+        ],
+        "relationship": "Origin of the greedy guarantee and exact factor.",
+        "priority_evidence": "1978 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited research tree and all open PRs on the p-vs-np track on 2026-12-16, found no submodular, greedy or approximation-guarantee ground, checked the tight example numerically (exhaustive monotonicity and submodularity for k <= 4, exact greedy-run values for k = 1..8) and the guarantee on 200 random coverage functions, and formalized the gap-contraction induction and the tight example directly. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/submodular-greedy-exact-factor-tightness.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/submodular-greedy-exact-factor-tightness.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The greedy guarantee is attributed above; no priority for it is claimed."
+  }
+}

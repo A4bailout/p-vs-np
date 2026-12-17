@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rivest–Vuillemin's quadratic bound on pr-155: every nontrivial monotone graph property on n = 2^J vertices needs decision-tree depth ≥ n²/4",
+  "claim": "AKR.result works on pr-70's decision-tree model (DTree, evalT, depthT) and uses pr-155's IsPermOn, WeaklySym and its RV.result part (3), the Rivest–Vuillemin theorem. A graph on vertices 0, …, n−1 is an assignment x : Nat → Bool, edge {u, v} with u < v being variable n·u + v; adj n x is its adjacency. Mono n h: if every edge of adj n x is an edge of adj n y, then h (adj n x) = true forces h (adj n y) = true. Inv n h: h is unchanged when the vertices are relabelled by any permutation of 0, …, n−1 (IsPermOn). Part (2), stated with these hypotheses written out: for every J ≥ 1 and n = 2^J, if h is monotone, invariant, false on the empty graph and true on the complete graph, then every tree computing x ↦ h (adj n x) has n·n ≤ 4·depth. So every nontrivial monotone graph property on 2^J vertices has decision-tree complexity at least n²/4, a constant fraction of the n(n−1)/2 variables. Part (1) is pr-155's theorem for p = 2, used by (2). Method: view vertices as J-bit numbers. For a labelling σ of the bit levels, G_σ joins u and v when σ holds at the top bit of u xor v; G_σ is empty for σ = 0 and complete for σ = 1. Swapping bits i and i+1 of every vertex embeds G_σ into G_τ when τ moves a true label from level i to level i+1. So h(G_σ) = 1 for a σ of minimal weight whose labels sit at the top levels. Then dropping the top label gives h = 0. The two graphs differ exactly by the n/2 × n/2 crossing edges between the halves. G_σ without its top label is preserved by xor-translations of each half separately, which act transitively on those 4^(J−1) edges. The restriction to them is weakly symmetric, so pr-155 gives depth ≥ 4^(J−1). The descent is an induction on a weighted count of labels; all bit arithmetic is in core Lean with no imports.",
+  "novelty": "pr-155 (rivest-vuillemin-weakly-symmetric-evasive, PR #155) says in its limitations: \"Graph-property consequences (Aanderaa–Karp–Rosenberg, the v²/4 bound for monotone graph properties) and the Kahn–Saks–Sturtevant topological method are not formalized.\" This record proves the v²/4 bound for every nontrivial monotone graph property on 2^J vertices. No credited record defines graph properties or isomorphism invariance on the decision-tree model. pr-155 only treats functions that are already weakly symmetric on p^k variables. The work here is the reduction from an arbitrary monotone graph property to such a function: bit-level graphs G_σ, the bit-swap embedding, the minimal-weight descent and the transitive xor-translation group on the crossing edges. The restriction lemma for decision trees (fix some variables, rename the others, depth does not grow) is also new on the track and reusable. The quadratic bound is Rivest and Vuillemin's (1976); provenance is formalization, and no priority is claimed for the theorem.",
+  "prior_art": [
+    {
+      "reference": "R. L. Rivest, J. Vuillemin, On recognizing graph properties from adjacency matrices, Theoretical Computer Science 3(3) (1976) 371–384, https://doi.org/10.1016/0304-3975(76)90053-0",
+      "relationship": "Source of the quadratic lower bound for nontrivial monotone graph properties (n²/16 for all n) via weakly symmetric restrictions and their prime-power theorem. This record formalizes the power-of-two case with constant 1/4."
+    },
+    {
+      "reference": "J. Kahn, M. Saks, D. Sturtevant, A topological approach to evasiveness, Combinatorica 4(4) (1984) 297–306, https://doi.org/10.1007/BF02579140",
+      "relationship": "Proves full evasiveness for prime-power n and n²/4 − o(n²) for all n by topology; not formalized here."
+    },
+    {
+      "reference": "C. A. Miller, Evasiveness of graph properties and topological fixed-point theorems, Foundations and Trends in Theoretical Computer Science 7(4) (2013), arXiv:1306.0110",
+      "relationship": "Survey; its Section 5.3 shows the restriction pattern (fixed graph plus a complete bipartite block of free edges) used here in another form."
+    },
+    {
+      "reference": "Accepted track contribution pr-155-ad3b33cd615a-0b2fcb56f606 (rivest-vuillemin-weakly-symmetric-evasive, PR #155)",
+      "relationship": "Imported formal dependency: RV.result (the Rivest–Vuillemin theorem), WeaklySym, IsPermOn, IsPrime and upd are used; its limitations name this gap."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (decision-tree-complexity, PR #70)",
+      "relationship": "Decision-tree model (DTree, evalT, depthT), reached through pr-155's closure."
+    }
+  ],
+  "research_direction": "Evasiveness of graph properties on the decision-tree model: from Rivest–Vuillemin's prime-power theorem to quadratic bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(76)90053-0",
+        "title": "On recognizing graph properties from adjacency matrices",
+        "authors": [
+          "Ronald L. Rivest",
+          "Jean Vuillemin"
+        ],
+        "relationship": "Source of the quadratic lower bound formalized here for n a power of two.",
+        "priority_evidence": "Published in Theoretical Computer Science 3(3), 1976."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/155",
+        "title": "Rivest–Vuillemin: weakly symmetric functions on p^k variables are evasive",
+        "authors": [
+          "filipmm (pr-155)"
+        ],
+        "relationship": "Supplies the prime-power evasiveness theorem applied to the crossing-edge restriction.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #155), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-155 names the v²/4 bound for monotone graph properties as not formalized, and no record defines graph properties. Miller's survey (arXiv:1306.0110, Section 5.3) was read for the classical restriction argument. The bit-level chain and the xor-translation group were worked out for this formalization; whether Rivest–Vuillemin's original proof uses the same chain was not checked. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/aanderaa-karp-rosenberg-power-of-two.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/aanderaa-karp-rosenberg-power-of-two.json --lean (dependency pr-155 and its closure pr-70 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-155-ad3b33cd615a-0b2fcb56f606",
+      "use": "Part (1) is RV.result part (3) for p = 2. Part (2) applies RV.result part (3) to the restriction of the property to the 4^(J−1) crossing edges, after proving WeaklySym for it with xor-translations; IsPermOn states vertex invariance.",
+      "importance": "Essential: the prime-power evasiveness theorem is pr-155's; the graph-property reduction is new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Rivest and Vuillemin's; the decision-tree model is pr-70's and the prime-power theorem pr-155's. No third-party code was copied."
+  },
+  "limitations": "Only n = 2^J vertices is proved. For other n the classical n²/16 bound needs a further reduction from n to a power of two (fixing extra vertices as isolated or universal), which is not formalized. The constant 1/4 is weaker than Kahn–Saks–Sturtevant's evasiveness, depth n(n−1)/2 for prime-power n, which needs topology and is not formalized. Graphs are edge assignments with variable n·u + v for u < v; variables of other forms are ignored by the property but may still be queried by a tree. Monotonicity and invariance are assumed only on graphs of the form adj n x. Directed graphs, bipartite properties (Yao) and randomized complexity are not treated. Part (1) is pr-155's theorem specialised to p = 2. No P-versus-NP consequence is claimed."
+}

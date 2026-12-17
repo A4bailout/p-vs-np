@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Andreev's function on pr-101's formulas: Subbotovskaya shrinkage gives leaf size ≥ n^{5/2}/polylog n (asymptotic), with a KW-depth corollary",
+  "claim": "Andreev.result works on pr-101's De Morgan formulas Form (eval, leaf size size), protocol trees Prot (depth), SolvesKW and parity. For k ≥ 6 the variables are (Fin k → Bool) ⊕ (Fin k × Fin 2^k), so n = 2^k + k·2^k = (k+1)·2^k, and Andreev's function is A(x) = x(inl (j ↦ parity (l ↦ x(inr (j,l))))): the first 2^k variables are a truth table, read at the address whose j-th bit is the parity of block j (blocks of 2^k bits; Andreev uses 2^k/k, which changes only the polylog factor). (1), a corollary of (2) through pr-101's KW theorem: every Prot π of depth ≤ d with SolvesKW π {x | A x = true} {x | A x = false} has 2^(5k) ≤ 128·k⁵·4^d, so the KW game of A needs depth ≥ (5k − 7 − 5·log₂k)/2 = (5/2)·log₂n − O(log log n). (2) Every Form F with F.eval x = A x for all x has 2^(5k) ≤ 128·k⁵·F.size², i.e. F.size ≥ 2^(5k/2)/(8√2·k^(5/2)) = n^(5/2)/O(log⁵ n). The proof of (1) turns π into a formula of depth ≤ d by pr-101's KWFormula.result, uses size ≤ 2^depth and applies (2); it adds no lower-bound argument of its own. Method for (2), all by exact counting in ℕ: restriction with constant propagation; a per-variable normalization after which Subbotovskaya's inequality L(g|x_i=0) + L(g|x_i=1) + 3·occ_i ≤ 2·L holds, so Σ_{i∈T} (L(g|x_i=0) + L(g|x_i=1)) ≤ (2|T| − 3)·L for minimal size L ≥ 2 and free set T; summing over all sequences of N − t single-variable restrictions of the N = k·2^k block variables (no probability) bounds the total minimal size of the restricted functions by ∏(2u − 3)·L against ∏2u sequences, and ∏(2u−3)²·N³ ≤ (∏2u)²·t³ (shrinkage exponent 3/2) at t = 2k²; a descending-factorial (hypergeometric) potential with a union bound over the k blocks shows that sequences leaving some block fully fixed are a small fraction; counting Polish encodings gives a table h on k bits needing size > 2^k/(2k); and substituting one live variable per block maps a formula for any restriction that keeps every block alive back to a formula for h of no larger size. Together C²N³ ≤ 4t³L² with C = 2^k/(2k) + 1.",
+  "novelty": "pr-101's limitations say \"Andreev's function and the n³ shrinkage bounds (Håstad, Tal) are not formalized\"; #136's say \"Only parity is treated; Andreev's function and n³-type bounds remain open on the track.\"; pr-104's say \"Andreev/Håstad-type n³ bounds are not addressed\". This record formalizes Andreev's function with Andreev's original (1987) bound n^{5/2−o(1)}, through Subbotovskaya's shrinkage exponent 3/2, on pr-101's model: partial progress toward the n³ bound pr-101 names. Asymptotically it is the first super-quadratic De Morgan formula lower bound on the ledger: credited bounds stop at n² (pr-101's Khrapchenko bound for parity, #136's exact n² for parity) and n²/log n (pr-104's Nechiporuk bound for element distinctness), and its KW-depth corollary (5/2)·log₂n − O(log log n) asymptotically exceeds the 2·log₂n available from them. No credited record contains a restriction or shrinkage argument; the restriction operator, Subbotovskaya's per-variable inequality, the averaging over restriction sequences, the block-survival potential and the counting of hard tables are all new on the track, and pr-101 is used only for its model, parity and the KW correspondence. The averaging is an exact integer sum over all restriction sequences instead of a probabilistic expectation. The theorems are Subbotovskaya's (1961) and Andreev's (1987); no priority is claimed, and the n³ part of the named gap stays open.",
+  "prior_art": [
+    {
+      "reference": "A. E. Andreev, On a method for obtaining more than quadratic effective lower bounds for the complexity of π-schemes, Vestnik Moskovskogo Universiteta, Ser. 1, Mat. Mekh., 1987, no. 1, 70–73, https://www.mathnet.ru/eng/vmumm3034",
+      "relationship": "Source of Andreev's function and of the n^{5/2−o(1)} formula lower bound formalized here."
+    },
+    {
+      "reference": "B. A. Subbotovskaya, Realization of linear functions by formulas using ∨, &, ⁻, Doklady Akademii Nauk SSSR 136(3) (1961) 553–555, https://www.mathnet.ru/eng/dan24539",
+      "relationship": "Source of the restriction argument with shrinkage exponent 3/2 that the proof formalizes."
+    },
+    {
+      "reference": "J. Håstad, The shrinkage exponent of de Morgan formulas is 2, SIAM Journal on Computing 27(1) (1998) 48–64, https://doi.org/10.1137/S0097539794261556",
+      "relationship": "Shrinkage exponent 2, giving n^{3−o(1)} for Andreev's function; not formalized here."
+    },
+    {
+      "reference": "M. S. Paterson, U. Zwick, Shrinkage of de Morgan formulae under restriction, Random Structures & Algorithms 4(2) (1993) 135–150, https://doi.org/10.1002/rsa.3240040203",
+      "relationship": "Intermediate exponent (5 − √3)/2 ≈ 1.63, after Impagliazzo–Nisan (same issue, 121–133, https://doi.org/10.1002/rsa.3240040202); not formalized here."
+    },
+    {
+      "reference": "A. Tal, Shrinkage of De Morgan formulae by spectral techniques, FOCS 2014, 551–560, https://doi.org/10.1109/FOCS.2014.65",
+      "relationship": "Shrinkage exponent 2 with a smaller logarithmic loss than Håstad's, sharpening the n^{3−o(1)} bound for Andreev's function; not formalized here."
+    },
+    {
+      "reference": "Accepted track contribution pr-101-c8af4b7dd10c-a84ca89b7532 (karchmer-wigderson-khrapchenko, PR #101)",
+      "relationship": "Imported formal dependency: Form, Prot, SolvesKW, parity and KWFormula.result are used. Its limitations name Andreev's function and the n³ shrinkage bounds as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-136-5c36eeb1aba9-3ac63095b805 (parity-formula-size-exact, PR #136)",
+      "relationship": "Not imported. Exact n² for parity; its limitations name Andreev's function and n³-type bounds as open on the track."
+    },
+    {
+      "reference": "Accepted track contribution pr-104-07c26b86390f-ff3b5f9d29b4 (nechiporuk-element-distinctness, PR #104)",
+      "relationship": "Not imported. Nechiporuk's n²/log n for element distinctness; its limitations name Andreev/Håstad-type n³ bounds as not addressed."
+    }
+  ],
+  "research_direction": "De Morgan formula lower bounds on pr-101's model: restrictions, shrinkage and super-quadratic bounds for Andreev's function",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.mathnet.ru/eng/vmumm3034",
+        "title": "On a method for obtaining more than quadratic effective lower bounds for the complexity of π-schemes",
+        "authors": [
+          "A. E. Andreev"
+        ],
+        "relationship": "Source of Andreev's function and the n^{5/2−o(1)} bound formalized here.",
+        "priority_evidence": "Published in Vestnik Moskovskogo Universiteta, Ser. 1, Mat. Mekh., 1987, no. 1, pages 70–73 (received 18 March 1986)."
+      },
+      {
+        "reference": "https://www.mathnet.ru/eng/dan24539",
+        "title": "Realization of linear functions by formulas using ∨, &, ⁻",
+        "authors": [
+          "B. A. Subbotovskaya"
+        ],
+        "relationship": "Source of the per-variable restriction inequality and shrinkage exponent 3/2 formalized here.",
+        "priority_evidence": "Published in Doklady Akademii Nauk SSSR 136(3), 1961, pages 553–555."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/101",
+        "title": "Karchmer–Wigderson (general and monotone) and Khrapchenko's bound: parity formulas need n² leaves",
+        "authors": [
+          "MuncleUscles (pr-101)"
+        ],
+        "relationship": "Supplies the formula and protocol model, parity and the KW correspondence.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #101), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np and the open pull requests were read. pr-101, #136 and pr-104 name Andreev's function or n³-type bounds as not formalized (#161's novelty repeats pr-101's sentence), and no credited record or open PR proves a super-quadratic formula lower bound or uses restrictions or shrinkage. No search for external proof-assistant formalizations was made. The proof was written against pr-101's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/andreev-subbotovskaya-shrinkage.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/andreev-subbotovskaya-shrinkage.json --lean (dependency pr-101 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-101-c8af4b7dd10c-a84ca89b7532",
+      "use": "Conjunct (1) applies KWFormula.result.1 (protocol of depth ≤ d → formula of depth ≤ d) and then conjunct (2); the whole statement is in pr-101's Form, Prot, SolvesKW and parity, and parity_flip is used to read off each block's parity after substitution.",
+      "importance": "Essential: the formula and protocol model, parity and the KW correspondence are pr-101's; the restriction, shrinkage and counting arguments are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorems are Subbotovskaya's and Andreev's; the formula and protocol model, parity and the Karchmer–Wigderson correspondence are pr-101's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results (Subbotovskaya 1961, Andreev 1987); no P-versus-NP consequence is claimed. The shrinkage exponent is Subbotovskaya's 3/2, so the bound is n^{5/2−o(1)}, not Håstad's or Tal's n^{3−o(1)}; the n³ part of pr-101's gap stays open. The polylog factor 128·k⁵ is not optimized; only k ≥ 6 with n = (k+1)·2^k and blocks of 2^k bits (Andreev: 2^k/k) is covered. The gain is asymptotic only: the stated bound beats Khrapchenko's n² on the same n only from k = 61 on (n = 62·2^61 ≈ 1.4·10^20). For k = 6, …, 60 it is weaker; at k = 6 it gives L ≥ 33 while n² = 200,704. The same crossover k = 61 holds against the (k·2^k)² that Khrapchenko gives through the parity subfunction, and the bound exceeds n only from k = 11. Size is pr-101's leaf count (constants free) in the De Morgan basis. Subbotovskaya's inequality and the shrinkage estimate are proof lemmas, not conjuncts of the statement, and are stated as exact sums over restriction sequences, not as probabilities. The KW bound is a depth-only corollary of the size bound via pr-101's correspondence, with the same crossover. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean image against pr-101's exact source."
+}

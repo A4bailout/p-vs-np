@@ -1,0 +1,108 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Nisan–Szegedy bs ≤ 4·deg² on pr-100's model, so D(f) ≤ 4·s(f)⁸ with Huang and #154: decision-tree depth is polynomial in sensitivity",
+  "claim": "NisanSzeg.result works on pr-100's sens and unnormalized integer Fourier coefficients coefZ and on #154's decision trees DT ι (eval, depth), block flip bflip, block-sensitivity bound BS f b (no input has more than b pairwise disjoint blocks B with f (bflip B x) ≠ f x) and degree bound DegLE f d (every S with coefZ f S ≠ 0 has |S| ≤ d), for every finite linearly ordered ι : Type and f : (ι → Bool) → Bool. (1) If sens f x ≤ s for every x, some t : DT ι with t.eval x = f x for all x has depth ≤ 4·s⁸; that is, D(f) ≤ 4·s(f)⁸. (2) If DegLE f d, some such tree has depth ≤ 4·d⁴. (3) If sens f x ≤ s for every x, then BS f (4·s⁴). (4) If DegLE f d, then BS f (4·d²) (Nisan–Szegedy up to the constant). (5) A discrete endpoint Markov inequality: for n > 0 and rational c_0, …, c_n, if |Σ_{m≤n} c_m·(k²/n²)^m| ≤ 1 for k = 0, …, n, then |c_1| ≤ 8n². Method for (4): Fourier inversion for coefZ (Σ_S coefZ f S·χ_S(z) = 2^|ι|·(−1)^(f z)) shows that Φ(u), 2^|ι| times the expectation of (−1)^f when each of b disjoint sensitive blocks of x flips independently with probability u, equals Σ_S coefZ f S·χ_S(x)·∏_j (1 + u·(ε_j(S) − 1)) with ε_j(S) = (−1)^|S ∩ B_j|. Only blocks meeting S give nonconstant factors, so Φ has degree ≤ d in u; it is bounded by 2^|ι| on [0,1] and Φ'(0) = −2b·2^|ι|·(−1)^(f x). Instead of Markov's inequality, (5) uses an exact rule for p'(0) at the nodes (l − n)²/n², l = 0, …, 2n, with weights γ_l = (−1)^(l+n+1)·n²·C(2n,l)/((l − n)²·C(2n,n)); exactness on degree ≤ n follows from Σ_l (−1)^l·C(N,l)·(l + a)^j = 0 for j < N, and Σ|γ_l| ≤ 4n² from Σ 1/k² ≤ 2. Degree 0 is handled separately (f is constant). (3) feeds pr-100's HuangSens.result.2 (deg ≤ s²) into (4). (2) feeds (4) into #154's D ≤ bs·deg², and (1) feeds (3) into #154's D ≤ bs·s⁴.",
+  "novelty": "pr-129's limitations say \"bs ≤ poly(s) (Nisan–Szegedy bs ≤ 2·deg², which with pr-100 would give Huang's bs ≤ s⁴) is not formalized\". pr-100's say \"Polynomial relations with block sensitivity, certificate complexity and decision-tree depth (bs ≤ s⁴, D ≤ bs³) are not formalized\". pr-133's say \"The best known separations (bs ≈ (2/3)s², Ambainis–Sun) and Huang's upper bound bs ≤ s⁴ are not formalized.\" pr-154's say \"Nisan–Szegedy's bs ≤ 2·deg² is not formalized\", and its judge report notes that \"bs stays a free parameter, so it does not give D ≤ poly(s)\". This record proves bs ≤ 4·deg² on pr-100's coefZ and #154's BS, hence bs ≤ 4·s⁴, and so removes that free parameter: D(f) ≤ 4·s(f)⁸ and D(f) ≤ 4·deg(f)⁴ on the track, so decision-tree depth, degree, block sensitivity and sensitivity are polynomially related on pr-100's model. No credited record bounds block sensitivity by degree or sensitivity, or proves a Markov-type polynomial inequality. #154's maxonomial hitting-set argument is used as a dependency, not re-proved. The route is new in form: block flips with probability u give a polynomial in u (Nisan–Szegedy's symmetrization), and the Ehlich–Zeller/Rivlin–Cheney step is replaced by an explicit derivative rule at the quadratic nodes k²/n², checked exactly over ℚ with total weight ≤ 4n², with no Chebyshev polynomials or real analysis. The theorems are Nisan–Szegedy's (1994) and Huang's (2019); no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "N. Nisan, M. Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4 (1994) 301–313, https://doi.org/10.1007/BF01263419",
+      "relationship": "Source of bs(f) ≤ 2·deg(f)² and of the block symmetrization; part (4) formalizes it with constant 4."
+    },
+    {
+      "reference": "H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Annals of Mathematics 190(3) (2019) 949–955, https://doi.org/10.4007/annals.2019.190.3.6",
+      "relationship": "deg ≤ s², formalized in pr-100; with part (4) it gives parts (3) and (1)."
+    },
+    {
+      "reference": "A. Tal, Properties and applications of Boolean function composition, ITCS 2013, 441–454, https://doi.org/10.1145/2422436.2422485",
+      "relationship": "Improves Nisan–Szegedy to bs(f) ≤ deg(f)²; the sharper constant is not formalized here."
+    },
+    {
+      "reference": "H. Ehlich, K. Zeller, Schwankung von Polynomen zwischen Gitterpunkten, Mathematische Zeitschrift 86 (1964) 41–44, https://doi.org/10.1007/BF01111276",
+      "relationship": "With Rivlin–Cheney (SIAM J. Numer. Anal. 3 (1966) 311–320, https://doi.org/10.1137/0703024), the approximation step of Nisan–Szegedy's proof; replaced here by the quadratic-node derivative rule of part (5)."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "Imported formal dependency: sens, coefZ, sgZ and HuangSens.result part (2) are used. Its limitations name bs ≤ s⁴ as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-154-8d6e283f9826-3820b8b0d134 (nisan-smolensky-depth-bs-degree, PR #154)",
+      "relationship": "Imported formal dependency: DT, bflip, BS, DegLE and NisanSmol.result (D ≤ bs·s⁴, D ≤ bs·deg²) are used. Its limitations name bs ≤ 2·deg² as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-129-c2166c4b1474-07cc99703dd0 (block-sensitivity-chain, PR #129)",
+      "relationship": "Not imported. Proves s ≤ bs ≤ C ≤ D and D ≤ bs³ on ℕ-indexed decision trees; its limitations name Nisan–Szegedy's bs ≤ 2·deg² and bs ≤ s⁴ as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-133-44bd669a95a3-82272e3ecf59 (rubinstein-sensitivity-gap, PR #133)",
+      "relationship": "Not imported. Lower-bound side: bs can be quadratic in s; its limitations name Huang's upper bound bs ≤ s⁴ as not formalized."
+    }
+  ],
+  "research_direction": "Boolean-function complexity on pr-100's Fourier model: block sensitivity and depth versus degree and sensitivity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01263419",
+        "title": "On the degree of Boolean functions as real polynomials",
+        "authors": [
+          "Noam Nisan",
+          "Mario Szegedy"
+        ],
+        "relationship": "Source of bs ≤ 2·deg² and the block symmetrization formalized here (constant 4).",
+        "priority_evidence": "Published in Computational Complexity 4(4), 1994, pages 301–313."
+      },
+      {
+        "reference": "https://doi.org/10.4007/annals.2019.190.3.6",
+        "title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
+        "authors": [
+          "Hao Huang"
+        ],
+        "relationship": "deg ≤ s², used through pr-100 to obtain bs ≤ 4·s⁴ and D ≤ 4·s⁸.",
+        "priority_evidence": "Published in Annals of Mathematics 190(3), 2019, pages 949–955."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/100",
+        "title": "Huang's sensitivity theorem",
+        "authors": [
+          "MuncleUscles (pr-100)"
+        ],
+        "relationship": "Supplies the Fourier model, sensitivity and deg ≤ s².",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #100), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/154",
+        "title": "Nisan–Smolensky on pr-100's model: decision-tree depth D(f) ≤ bs(f)·deg(f)²",
+        "authors": [
+          "filipmm (pr-154)"
+        ],
+        "relationship": "Supplies the decision trees, BS, DegLE and the depth bounds in bs.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #154), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np, the pr-154 judge report on the evidence branch and the open pull requests were read. pr-100, pr-129, pr-133 and pr-154 name Nisan–Szegedy's bs ≤ 2·deg² or Huang's bs ≤ s⁴ as not formalized, and no credited record or open PR bounds block sensitivity by degree or sensitivity. No search for external proof-assistant formalizations was made. The proof was written against pr-100's and pr-154's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nisan-szegedy-bs-deg.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/nisan-szegedy-bs-deg.json --lean (dependencies pr-100 and pr-154 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-100-f00890bc0bec-518c92bf74e1",
+      "use": "Parts (1) and (3) apply HuangSens.result.2 to every S with coefZ f S ≠ 0 to get |S| ≤ s², then use part (4). Parts (1) and (3) are stated in pr-100's sens, and the Fourier inversion behind (4) is proved for its coefZ and sgZ.",
+      "importance": "Essential: the Fourier model, sensitivity and deg ≤ s² are pr-100's."
+    },
+    {
+      "id": "pr-154-8d6e283f9826-3820b8b0d134",
+      "use": "NisanSmol.result.1 turns the block-sensitivity bound BS f (4·s⁴) into a decision tree of depth ≤ 4·s⁸ (conjunct 1); result.2.1 gives depth ≤ 4·d⁴ from DegLE (conjunct 2)",
+      "importance": "Essential for parts (1) and (2): the decision trees, BS, DegLE and the degree-to-depth argument are #154's; parts (3)–(5) use only its definitions."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorems are Nisan–Szegedy's and Huang's; the Fourier model and deg ≤ s² are pr-100's, the decision trees and D ≤ bs·deg² are #154's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. The constants are 4·deg², 4·s⁴, 4·s⁸ and 4·d⁴, against the published bs ≤ 2·deg² (Nisan–Szegedy) and bs ≤ deg² (Tal): the derivative rule uses the quadratic nodes k²/n², whose total weight is ≤ 4n², because Chebyshev polynomials and their nodes are not available under the imports pr-100 fixes. The depth bounds inherit #154's D ≤ bs·deg², not Midrijanis's sharper D ≤ bs·deg, so the exponents are not the best known. Part (5) is stated over ℚ and its 8n² is a factor 4 above Markov's 2n² on [0,1]. Degree, block sensitivity and depth appear as bounds (DegLE, BS, a tree of bounded depth), not as minimized functions. No bridge is proved to pr-129's ℕ-indexed BS and decision trees, and pr-129's gap \"Pr-100's sensitivity on finite coordinate types is not connected to the definitions here.\" is not closed. s ≤ 4·deg² is not stated separately. The official verifier check has not yet run on the submitted artifact."
+}

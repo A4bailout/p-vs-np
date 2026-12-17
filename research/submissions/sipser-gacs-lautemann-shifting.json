@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Sipser-Gacs-Lautemann shifting: dense accepting sets are covered by few shifts, sparse ones never are, with both bounds sharp",
+  "research_direction": "Probabilistic complexity and the polynomial hierarchy: the shifting argument behind BPP inside Sigma_2",
+  "claim": "LautemannShifting.result formalizes the combinatorial core of the Sipser-Gacs-Lautemann theorem, in exact counting form. For a finite abelian group G, a shift index type iota and a set A of accepting random strings: (1) if |G| * |A^c|^|iota| < |G|^|iota| then some shift family t : iota -> G meets A from every starting point, i.e. for every x there is i with x + t i in A; (2) if |iota| * |A| < |G| then no shift family does this: for every t some x has x + t i outside A for all i. Both bounds are sharp: at equality in (2) covering already happens for a singleton A = {0} with one shift per group element, and at equality in (1) with one shift, A = G \\ {0} is not covered, so the strict inequality cannot be relaxed. The BPP form is stated over random strings Fin m -> ZMod 2: if the error set satisfies |A^c| * 2^n <= 2^m (error density at most 2^{-n}) and m < n^2, then n shifts cover A from every random string; if instead n * |A| < 2^m, every family of n shifts misses A from some random string. The proof is exact counting, not probability: a shift family fails at x only if every shift lands in the translate of A^c determined by x, giving exactly |A^c|^|iota| bad families per x, while the translates of a sparse A cover at most |iota| * |A| points. This is the gap that yields the Sigma_2 description of BPP: dense accepting sets are exactly the ones a short shift family can cover.",
+  "novelty": "First BPP, polynomial-hierarchy, derandomization or shifting-argument result on this track: no credited submission in the research tree and no open PR treats BPP, Lautemann, Sipser-Gacs, the polynomial hierarchy or derandomization (checked 2026-12-17 against the 83 credited artifacts / 86 submissions in the research tree, all 22 open PRs, and PR search for lautemann, bpp, sipser-gacs, polynomial hierarchy and derandomization, all zero hits). The contribution is the formalization as one reusable exact statement: the dense/sparse dichotomy for every finite abelian group and shift index type, sharpness of both bounds, and the BPP corollary with explicit parameters (error density 2^{-n}, m < n^2 random bits, n shifts). No priority for the shifting argument itself is claimed.",
+  "limitations": "Classical result (Sipser 1983, Gacs, Lautemann 1983; BPP inside Sigma_2 intersect Pi_2 form by Zachos 1988), formalized here only at its combinatorial core. No complexity class, Turing machine, error amplification, or statement about P versus NP is formalized: the artifact proves the shifting dichotomy for an abstract accepting set A, not BPP subset Sigma_2 itself. The group is assumed abelian (the BPP corollary uses XOR shifts on Fin m -> ZMod 2); the dense bound is shown sharp only at one shift, and the sparse bound sharp for a singleton. Runtime and the polynomial bound on the number of random bits are not formalized; m < n^2 is a hypothesis, as in the usual application where m is polynomial in the input length after amplification.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0020-0190(83)90044-3",
+      "relationship": "Lautemann, BPP and the polynomial hierarchy (1983): the shifting argument formalized here; classical prior art, not claimed as discovery."
+    },
+    {
+      "reference": "https://doi.org/10.1145/800061.802061",
+      "relationship": "Sipser, A complexity theoretic approach to randomness (STOC 1983): origin of the shifting idea, with Gacs; context prior art."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0020-0190(88)90047-6",
+      "relationship": "Zachos (1988): BPP inside Sigma_2 intersect Pi_2 form of the result; cited as context, the class inclusion itself is not formalized here."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0020-0190(83)90044-3",
+        "title": "BPP and the polynomial hierarchy",
+        "authors": [
+          "Clemens Lautemann"
+        ],
+        "relationship": "Origin of the shifting argument formalized here.",
+        "priority_evidence": "1983 journal publication."
+      }
+    ],
+    "discovery_basis": "We audited the credited research tree (83 artifacts, 86 submissions) and all 22 open PRs on the p-vs-np track on 2026-12-17, found no BPP, polynomial-hierarchy, derandomization or shifting-argument ground, verified the dense/sparse dichotomy by brute force on ZMod g for g = 2..6, shift counts 0..3 and every subset A, and formalized the exact counting argument directly. No credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sipser-gacs-lautemann-shifting.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sipser-gacs-lautemann-shifting.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The shifting argument is attributed above; no priority for it is claimed."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Private-coin EQ needs depth Ω(log n): every error-1/4 protocol of depth d has n ≤ (d+2)·2^d, closing pr-176's open lower bound",
+  "claim": "PrivLower.result works in pr-103's protocol model (Prot X Y with run and depth, EQ on n-bit strings) with pr-176's private-coin protocols π : Prot (A × X) (B × Y), in which Alice reads only her coins a : A and x and Bob only his coins b : B and y, and pr-176's PComputes π f ε: over uniformly random coin pairs in A × B (finite and nonempty), every input is answered wrongly with probability ≤ ε (pr-156's RComputes with unit weights). It proves three things. (1) For every n: there are b ≤ ⌊log₂ n⌋ + 11 and π : Prot ((Fin b → Bool) × (Fin n → Bool)) (Unit × (Fin n → Bool)) with depth ≤ b + 4 and PComputes π EQ (1/4) (pr-176's PrivNewman.result.1, restated); and for all finite coin types A, B, every π : Prot (A × (Fin n → Bool)) (B × (Fin n → Bool)) with PComputes π EQ (1/4) and depth d satisfies 2^n ≤ (2^(d+1) + 1)^(2^d) and n ≤ (d + 2)·2^d. Hence d ≥ log₂ n − log₂(log₂ n + 2), so private-coin EQ has depth Θ(log n): between log₂ n − log₂ log₂ n − O(1) and ⌊log₂ n⌋ + 15. (2) Few distinct rows: for any types X, Y, finite coin types A, B, f : X → Y → Bool, ε ∈ ℚ and q, c ∈ ℕ, if PComputes π f ε, depth π ≤ c and 2^c ≤ q·(1 − 2ε), then every finite S ⊆ X on which x ↦ f x is injective (pairwise distinct rows) has |S| ≤ (q + 1)^(2^c). (3) Leaf factorization: for every π : Prot (A × X) (B × Y) and coin multiplicities u : A × X → ℕ, v : B × Y → ℕ there are N ≤ 2^depth π and α : Fin N → X → ℕ, β : Fin N → Y → ℕ with α_i(x) ≤ Σ_a u(a, x), β_i(y) ≤ Σ_b v(b, y) and, for all x, y, Σ_{(a,b)} u(a, x)·v(b, y)·[π accepts on (a, x), (b, y)] = Σ_{i<N} α_i(x)·β_i(y). Method: (3) is induction on the protocol tree; at an Alice node u is split by her test, at a Bob node v, and the two lists of leaf factors are appended. For (2), take u = v = 1 and give x the code g(x)_i = ⌊q·α_i(x)/|A|⌋ ∈ {0, …, q} (natural-number division). Equal codes give |α_i(x) − α_i(x')| < |A|/q, so with β_i ≤ |B| and N ≤ 2^c the accepting counts on (x, y) and (x', y) differ by less than 2^c·|A|·|B|/q ≤ (1 − 2ε)·|A|·|B|; but if the rows differ at some y, correctness forces a gap of at least (1 − 2ε)·|A|·|B|. So g is injective on S, and S has at most (q + 1)^N ≤ (q + 1)^(2^c) elements. (1) applies (2) to EQ with ε = 1/4, c = depth π, q = 2^(c+1) and S = all 2^n inputs (EQ's rows are pairwise distinct), then bounds 2^(c+1) + 1 ≤ 2^(c+2).",
+  "novelty": "pr-176's limitations say: \"No Ω(log n) private-coin lower bound for EQ is proved, so the private-coin complexity of EQ is bounded only from above\". pr-156's limitations say: \"No randomized lower bound for EQ or disjointness is proved.\" This record closes pr-176's gap and the EQ half of pr-156's: it proves the first randomized communication lower bound on the track, that every private-coin protocol computing EQ with error 1/4 has depth at least log₂ n − log₂ log₂ n − O(1), which is Ω(log n) and matches pr-176's upper bound ⌊log₂ n⌋ + 15 up to an additive O(log log n). The disjointness half of pr-156's sentence stays open. With pr-156's constant-depth public-coin fingerprint protocol this shows on the track that private coins cost Θ(log n) for EQ where public coins cost O(1), though that comparison is not stated as one theorem. New on the track are the leaf factorization of a private-coin protocol's accepting count into at most 2^depth rank-one terms (3), valid for arbitrary ℕ coin multiplicities, and the rounding lemma (2), which bounds the number of distinct rows of any f computed with error ε < 1/2; neither is in a credited record. pr-103 bounds only deterministic protocols, pr-130 only deterministic protocols under a distribution, and pr-156 and pr-176 give randomized upper bounds and Yao's easy direction. The argument is the classical rounding of leaf probabilities by which randomized complexity is at least logarithmic in deterministic complexity (Kushilevitz–Nisan, Chapter 3), and the Ω(log n) private-coin bound for EQ is folklore going back to Yao (1979); no priority is claimed. The contribution is the kernel-checked formalization on the track's definitions.",
+  "prior_art": [
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Standard presentation of private-coin protocols, the rounding argument showing D(f) is at most exponential in the randomized complexity, and the Ω(log n) private-coin lower bound for EQ; formalized here in the distinct-rows form."
+    },
+    {
+      "reference": "A. C. Yao, Some complexity questions related to distributive computing, Proc. 11th ACM STOC (1979) 209–213, https://doi.org/10.1145/800135.804414",
+      "relationship": "Introduced two-party communication complexity and randomized protocols, the setting of the private-coin EQ question."
+    },
+    {
+      "reference": "Accepted track contribution pr-176-cc2468b6a9b3-ddc18e0ddd7b (private-coin-eq-newman, PR #176)",
+      "relationship": "Imported formal dependency: private-coin protocols, PComputes, pmap and the O(log n) private-coin EQ protocol (PrivNewman.result.1) are pr-176's. Its limitations name the private-coin EQ lower bound as not proved."
+    },
+    {
+      "reference": "Accepted track contribution pr-156-9ec45ad7fea5-ffb08a84f9a5 (randomized-communication-yao-eq, PR #156)",
+      "relationship": "Reached through pr-176: RComputes, rerr and bad define the error; its limitations say no randomized lower bound for EQ or disjointness is proved."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Reached through pr-176 and pr-156: Prot, run, depth, EQ and pow_max_add are pr-103's."
+    }
+  ],
+  "research_direction": "Randomized communication complexity on the track's protocol model: private-coin lower bounds by leaf factorization and rounding",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook source of the rounding argument and the private-coin EQ lower bound formalized here.",
+        "priority_evidence": "Published by Cambridge University Press, 1997 (ISBN 9780521560672)."
+      },
+      {
+        "reference": "https://doi.org/10.1145/800135.804414",
+        "title": "Some complexity questions related to distributive computing (Preliminary Report)",
+        "authors": [
+          "Andrew Chi-Chih Yao"
+        ],
+        "relationship": "Origin of two-party communication complexity and randomized protocols.",
+        "priority_evidence": "Published in Proceedings of the 11th Annual ACM Symposium on Theory of Computing (STOC '79), 1979, pages 209–213."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/176",
+        "title": "Newman's theorem on pr-156's model: 6q²(m+1) seeds suffice, so private-coin EQ has depth ≤ ⌊log₂ n⌋ + 15 against D(EQ) = n + 1",
+        "authors": [
+          "filipmm (pr-176)"
+        ],
+        "relationship": "Supplies the private-coin model, PComputes and the private-coin EQ upper bound; names the lower bound as missing.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #176), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/156",
+        "title": "Public-coin randomized communication: Yao's easy direction gives R_{1/4}(IP) ≥ n − 2; a depth-3 fingerprint protocol does EQ against D(EQ) = n + 1",
+        "authors": [
+          "filipmm (pr-156)"
+        ],
+        "relationship": "Supplies RComputes, rerr and bad through pr-176; names randomized lower bounds for EQ and disjointness as missing.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #156), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np, its evidence index and the open pull requests were read. pr-176's limitations name the Ω(log n) private-coin lower bound for EQ as not proved and pr-156's name randomized lower bounds for EQ and disjointness as not proved. A search of all pull requests for private coins, randomized protocols and equality found only pr-176 and pr-156 (ours) and the open #160 (randomized AND-OR tree evaluation, a query model, unrelated); no record or open PR proves a randomized communication lower bound. No search for external proof-assistant formalizations was made. The proof was written against pr-176's, pr-156's and pr-103's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/private-coin-lower-bound-eq.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/private-coin-lower-bound-eq.json --lean (dependency pr-176 fetched by exact bundle hash, with its dependencies pr-156, pr-130 and pr-103)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-176-cc2468b6a9b3-ddc18e0ddd7b",
+      "use": "Part (1)'s upper half is PrivNewman.result.1 n, taken directly. PComputes is the hypothesis of (1) and (2), and the correctness bounds on accepting counts unfold it through pmap_run and pr-156's rerr and bad; Prot, run, depth, EQ and pow_max_add (the depth bound in the factorization) come from pr-103 through pr-176's closure.",
+      "importance": "Essential: the private-coin model, the error notion and the matching upper bound are pr-176's, and the gap closed is the one it names."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The rounding argument and the private-coin EQ lower bound are classical; the protocol model and EQ are pr-103's, the randomized error notions pr-156's, and private coins and the private-coin EQ protocol pr-176's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. The EQ bound is stated as 2^n ≤ (2^(d+1)+1)^(2^d) and n ≤ (d+2)·2^d, not in logarithmic form; the upper bound ⌊log₂ n⌋ + 15 and the lower bound log₂ n − log₂ log₂ n − O(1) still differ by an additive O(log log n), and constants are not optimized. (1) is for error 1/4 only; (2) holds for any ε but needs q given with 2^c ≤ q(1 − 2ε) rather than a ceiling. (1) and (2) use pr-176's PComputes, so coins are uniform on finite nonempty sets; (3) allows ℕ-valued coin multiplicities, but non-uniform or irrational coin distributions are not covered in (1) or (2). The per-leaf bound β_i ≤ |B| is crude. The deterministic simulation D(f) ≤ 2^c·⌈log₂(q + 1)⌉ + 1 that the rounding gives is not formalized, and no lower bound on D(f) in terms of randomized depth is stated. The randomized lower bound for disjointness remains open on the track. The record has passed the pinned isolated Lean check locally (PrivLower.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run."
+}

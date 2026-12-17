@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Symmetric functions: a width-3 binary-counter CNF with ≤ 8(n+1)(⌊log₂n⌋+2) clauses projects onto every one, improving pr-73's (n+1)(4n+3)",
+  "claim": "SymBin.result is stated on pr-57's list clauses Lits and satisfaction Holds and pr-73's weight wt x (the number of true inputs among n), for symmetric functions x ↦ g (wt x) with an arbitrary value table g : ℕ → Bool. CNFs with auxiliary variables are lists of clauses over Fin n ⊕ (ℕ × ℕ × ℕ), and a CNF T represents g exactly when, for every x : Fin n → Bool, some u : ℕ × ℕ × ℕ → Bool makes every clause of T hold under Sum.elim x u if and only if g (wt x) = true. (1) For every n, g and k with g k = false and g (k − 1) = true or g (k + 1) = true: every list CNF T over the retained variables Fin n with g (wt x) = true ↔ ∀ C ∈ T, Holds x C has at least C(n, k) clauses (pr-73's SymSep.result.2.1, applied to the indexed family i ↦ T[i]); and some auxiliary-variable CNF with at most 8(n+1)(⌊log₂ n⌋+2) clauses (Nat.log2 n), every clause of width at most 3, represents g exactly. (2) For every n, L and g with n < 2^L: some CNF with at most 8(n+1)(L+1) clauses, every clause of width at most 3, whose auxiliary variables (t, i, j) all satisfy t < 3, i ≤ n and j ≤ L (so at most 3(n+1)(L+1) distinct ones), represents g exactly. (3) For every n ≥ 15, 8(n+1)(⌊log₂ n⌋+2) < (n+1)(4n+3), the clause bound of pr-73's unary counter (SymSep.result.1). Method: an L-bit binary register r(i, ·) holds the count of true inputs among the first i. Register bits start at 0 (L unit clauses). Input i is added by a ripple of half adders encoded with Tseitin clauses: k(i,0) = x_i (pr-66's 2-clause eqCls), r(i+1,j) = r(i,j) xor k(i,j) (pr-66's 4-clause xorCls) and k(i,j+1) = r(i,j) ∧ k(i,j) (3 clauses), so 2 + 7L clauses per input. For each count c ≤ n with g c = false a width-3 decoder chain e(c,0), e(c,j) ∧ [r(n,j) = bit j of c] → e(c,j+1), ¬e(c,L) (L + 2 clauses) forbids final register value c. Soundness: the clauses force the half-adder recurrences, and by induction the register after i inputs is the binary prefix count (no carry leaves the register because n < 2^L); injectivity of the binary representation then makes a satisfied decoder chain for c contradict wt x = c. Completeness: the canonical run of the counter and decoder satisfies every clause when g (wt x) = true. Part (1) takes L = ⌊log₂ n⌋ + 1.",
+  "novelty": "pr-73's limitations name this gap: \"The upper bound for the auxiliary side is O(n²) clauses and auxiliary variables, not optimal (sorting networks give O(n log² n)); no auxiliary-variable lower bound is proved.\" This record replaces pr-73's unary counter by an L-bit binary counter. For every value table g it gives an exact width-3 encoding with at most 8(n+1)(⌊log₂n⌋+2) = O(n log n) clauses and O(n log n) auxiliary variables, below pr-73's (n+1)(4n+3) for every n ≥ 15 and asymptotically below the O(n log² n) sorting-network figure that pr-73 quotes. With pr-73's boundary-layer bound this sharpens pr-73's separation to C(n,k) retained clauses versus O(n log n) width-3 auxiliary clauses. No credited record or open PR gives a sub-quadratic auxiliary-variable encoding of symmetric functions: pr-162 (ours) treats the retained side only. The binary register, the half-adder recurrences, the level invariant and the decoder are new on the track; pr-66's clause lemmas are reused. Binary adder and counter encodings of cardinality and pseudo-Boolean constraints are classical (Warners 1998; Sinz 2005; Eén–Sörensson 2006), and the optimal O(n) bound is known, so no priority is claimed. The contribution is the formalization, for arbitrary g, in the track's list-CNF and exact-projection semantics. The auxiliary-variable lower bound named in the same sentence stays open.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-73-82eca91abeb3-7c0d2823813c (symmetric-counter-separation, PR #73), by @acastellana",
+      "relationship": "Imported formal dependency: SymSep.result.2.1 is the retained half of part (1), and wt, wt_le, pc, pc_succ and pc_n are used in the counter invariant. Its limitations name the O(n²) auxiliary bound as not optimal; part (3) compares with its (n+1)(4n+3)."
+    },
+    {
+      "reference": "Accepted track contribution pr-66-053e37c928ba-6648a3ee2966 (parity Tseitin chain and literal separation, PR #66), by @acastellana",
+      "relationship": "In pr-73's dependency closure, not declared directly: its clause lemmas xorCls, eqCls, xorCls_iff, eqCls_iff and holds1–holds3 encode and decode the half-adder and decoder clauses."
+    },
+    {
+      "reference": "Accepted track contribution pr-57-05a2520b66c9-e4ebd77f6bef (subcube fooling sets, PR #57), by @instasamer",
+      "relationship": "In pr-73's dependency closure, not declared directly: its Lits and Holds are the CNF semantics of the statement."
+    },
+    {
+      "reference": "C. Sinz, Towards an optimal CNF encoding of Boolean cardinality constraints, CP 2005, LNCS 3709, pp. 827–831, https://doi.org/10.1007/11564751_73",
+      "relationship": "Classical counter encodings of cardinality constraints: the unary sequential counter (O(n·k) clauses) and a binary parallel counter with O(n) clauses and auxiliary variables, which is asymptotically better than the bound here and is not formalized."
+    },
+    {
+      "reference": "N. Eén, N. Sörensson, Translating pseudo-Boolean constraints into SAT, Journal on Satisfiability, Boolean Modeling and Computation 2 (2006) 1–26, https://doi.org/10.3233/SAT190014",
+      "relationship": "Classical BDD, adder and sorting-network translations of linear 0-1 constraints into clauses; the binary counter here is an adder-based encoding of this kind."
+    },
+    {
+      "reference": "J. P. Warners, A linear-time transformation of linear inequalities into conjunctive normal form, Information Processing Letters 68(2) (1998) 63–69, https://doi.org/10.1016/S0020-0190(98)00144-6",
+      "relationship": "Classical linear-size CNF encoding of linear 0-1 (pseudo-Boolean) inequalities; no priority is claimed for arithmetic in CNF."
+    },
+    {
+      "reference": "O. Bailleux, Y. Boufkhad, Efficient CNF encoding of Boolean cardinality constraints, CP 2003, LNCS 2833, pp. 108–122, https://doi.org/10.1007/978-3-540-45193-8_8",
+      "relationship": "The totalizer, a unary counting tree for cardinality constraints; cited by pr-73 among classical counter encodings."
+    },
+    {
+      "reference": "G. S. Tseitin, On the complexity of derivation in propositional calculus, in Automation of Reasoning 2, Springer 1983, pp. 466–483, https://doi.org/10.1007/978-3-642-81955-1_28",
+      "relationship": "Source of the gate-by-gate clause encoding used for the half adders (xor and and gates)."
+    }
+  ],
+  "research_direction": "Exact formal CNF size measures and auxiliary-variable separations for explicit families.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/73",
+        "title": "Symmetric functions: an O(n²) width-3 auxiliary-variable CNF for every one, versus C(n,k) retained clauses at each boundary layer k",
+        "authors": [
+          "acastellana (pr-73)"
+        ],
+        "relationship": "Supplies the weight, the boundary-layer lower bound, the (n+1)(4n+3) comparison bound and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #73), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1007/11564751_73",
+        "title": "Towards an Optimal CNF Encoding of Boolean Cardinality Constraints",
+        "authors": [
+          "Carsten Sinz"
+        ],
+        "relationship": "Classical sequential and parallel counter encodings of cardinality constraints.",
+        "priority_evidence": "Published in CP 2005, LNCS 3709, Springer, 2005, pages 827–831."
+      },
+      {
+        "reference": "https://doi.org/10.3233/SAT190014",
+        "title": "Translating Pseudo-Boolean Constraints into SAT",
+        "authors": [
+          "Niklas Eén",
+          "Niklas Sörensson"
+        ],
+        "relationship": "Classical adder and sorting-network translations of linear 0-1 constraints into clauses.",
+        "priority_evidence": "Published in Journal on Satisfiability, Boolean Modeling and Computation 2, 2006, pages 1–26."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0020-0190(98)00144-6",
+        "title": "A linear-time transformation of linear inequalities into conjunctive normal form",
+        "authors": [
+          "Joost P. Warners"
+        ],
+        "relationship": "Classical linear-size CNF encoding of linear 0-1 inequalities.",
+        "priority_evidence": "Published in Information Processing Letters 68(2), 1998, pages 63–69."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np and the open pull requests were read. pr-73's limitations name its O(n²) auxiliary bound as not optimal, and no credited record or open PR gives a sub-quadratic auxiliary-variable encoding of symmetric functions (pr-162 is retained-side, open #62 counts retained clauses of intervals, open #68 treats width 2, open #138 the 0-1 principle for comparator networks without CNF sizes). No search for external proof-assistant formalizations was made. The proof was written against pr-73's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/symmetric-linear-aux-cnf.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/symmetric-linear-aux-cnf.json --lean (dependency pr-73 fetched by exact bundle hash, with its closure pr-57 and pr-66)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-73-82eca91abeb3-7c0d2823813c",
+      "use": "SymSep.result.2.1 (boundary-layer lower bound) is applied in sep to the indexed family i ↦ T[i] for the retained half of part (1); wt, wt_le, pc, pc_succ and pc_n give the prefix counts in the counter invariant and the soundness proof; part (3) compares with the bound of SymSep.result.1. pr-66's clause lemmas (xorCls, eqCls and their decoding lemmas) and pr-57's Lits and Holds come from pr-73's closure.",
+      "importance": "Essential: the retained-side bound, the weight and the prefix-count lemmas are pr-73's, and the gap closed is the one it names."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Binary adder and counter CNF encodings are classical; the weight, prefix counts and boundary-layer bound are pr-73's, the xorCls/eqCls clause lemmas pr-66's and the CNF semantics Lits/Holds pr-57's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical-style encoding; no P-versus-NP consequence is claimed. O(n log n) is not optimal: every symmetric function has an O(n)-size circuit (an adder tree computes the ⌊log₂n⌋+1 count bits with O(n) gates, and any function of those bits needs only O(n/log n) more), so Tseitin's encoding gives O(n) width-3 clauses. That optimal O(n) bound is known and is not formalized here. In this record both the ripple counter (2n + 7nL clauses) and the decoder (L + 2 clauses per forbidden count, up to (n+1)(L+2)) cost order n·log n. The constant 8 is not optimized, and conjunct (3) is stated only for n ≥ 15. No auxiliary-variable lower bound is proved, so that half of pr-73's gap stays open. The auxiliary-variable count is stated through the index ranges {0,1,2} × [0,n] × [0,L], not as a cardinality, and some indices in that range are unused. The retained half of part (1) is pr-73's theorem restated for list CNFs, not a new bound. Only clause counts and widths are stated; no unit-propagation or resolution properties are claimed. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, assembled like the verifier, with only deprecation and unused-variable warnings, and SymBin.result depends only on propext, Classical.choice and Quot.sound."
+}

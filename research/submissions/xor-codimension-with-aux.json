@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "XOR systems need exactly the codimension even with auxiliary variables: a minority-closed f with |f| = 2^k needs n − k equations (pr-127's gap)",
+  "claim": "XorCodim.result is stated on pr-127's XOR systems: equations Eqn with satisfaction Sat, the pointwise minority mino, minority closure MC, and encodings Enc, where a list T of equations over Fin n ⊕ W encodes f : (Fin n → Bool) → Bool when f x = true iff some u : W → Bool makes every equation of T hold under Sum.elim x u. One new definition, cnt n A, counts the points x : Fin n → Bool with A x by recursion on the first coordinate; |f| below is cnt n (fun x => f x = true). (1) For every n, every auxiliary type W (possibly infinite) and every system T that encodes an f with a true point: f is minority-closed (pr-127's XorEnc.result.1, restated) and 2^n ≤ |f|·2^|T|, so T has at least n − log₂|f| equations. (2) For every minority-closed f with a true point there is k ≤ n with |f| = 2^k, some retained-variable system (over Fin n ⊕ Empty) with exactly n − k equations encodes f, and every system over Fin n ⊕ W, for any type W, that encodes f has at least n − k equations: the minimum number of equations is the codimension n − k. (3) Halving: for minority-closed f and any equation e over Fin n, the number of true points of f satisfying e is 0, |f|, or exactly half of |f|. (4) For every point a, every system with any auxiliary type that encodes the indicator of {a} has at least n equations. Method: translating by x ↦ mino x t s, for two points s, t of a minority-closed set, preserves the set and cnt; when s satisfies e and t does not it swaps the points satisfying e with those violating it, which gives (3). For (1), adding one equation e to T at most halves a nonempty projection: if (x0, u0) solves e :: T and some solution (x1, u1) of T violates e, then for every point x of T's projection with witness u, either x is in the projection of e :: T or its translate mino x x1 x0 is, with witness mino u u1 u0. So cnt of T's projection is at most twice cnt of the projection of e :: T, and induction over the list gives 2^n ≤ |f|·2^|T|. Auxiliary preimages are never counted, so W may be infinite. For the upper bound in (2), induction on pr-127's recursive retained system sys gives |f|·2^|sys| = 2^n: when both fibers of the first coordinate are nonempty they are translates of each other and sys keeps their length; when one fiber is empty one equation fixes the coordinate. With pr-127's len_sys (|sys| ≤ n) this gives k = n − |sys|, and pr-127's sys_ok and retained give the encoding. (4) is (2) with |{a}| = 1, so k = 0.",
+  "novelty": "pr-127's limitations name this gap: \"The size bound counts equations, not their lengths, and is tight only for single points; tightness for general affine sets (the codimension) is not proved. Part (7) is for retained-variable systems only; it is not shown that auxiliary variables cannot reduce the equation count.\" This record closes both sentences. For every nonempty minority-closed f with |f| = 2^k, pr-127's own retained system has exactly n − k equations, so its bound is attained at the codimension for every affine set, not only for single points; and no XOR system with auxiliary variables of any type, finite or infinite, uses fewer, so auxiliary variables cannot reduce the equation count. pr-127's part (7) (a single point needs m equations) thereby extends to systems with auxiliary variables. The point count cnt, the halving lemma, the projection-halving step and the exact length of sys are new on the track. pr-97 shows that pr-71's Tseitin CNF has 0 or a power of two satisfying assignments through an image·kernel identity for xor-linear maps; that counts the solutions of one retained-variable system and gives no lower bound on numbers of equations, and nothing from it is used. No credited record or open PR bounds the number of XOR equations from below, with or without auxiliary variables. The mathematics is classical linear algebra over GF(2) (an affine subspace of dimension k is cut out by n − k independent equations and no fewer; for finitely many auxiliary variables the lower bound follows from rank–nullity), and no priority is claimed. The contribution is the kernel-checked proof on pr-127's list-based model by an elementary route without a linear-algebra library: translation by minority and halving, which needs no counting of auxiliary assignments and so covers arbitrary auxiliary types.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-127-17c639d07fb8-6f1c84f17116 (xor-affine-minority-closure, PR #127)",
+      "relationship": "Imported formal dependency: the XOR-system model, minority closure, its part (1) and its retained system sys are used; its limitations name the codimension and auxiliary-variable gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-97-2cff069a1479-1fd6de9af310 (Tseitin model count, PR #97)",
+      "relationship": "Not imported. Counts the satisfying assignments of the Tseitin system as 0 or 2^(|E|−|V|+c) via |image|·|kernel| = 2^|X|; here the count of an XOR projection is bounded through halving and turned into a lower bound on the number of equations."
+    },
+    {
+      "reference": "T. J. Schaefer, The complexity of satisfiability problems, STOC 1978, pp. 216–226, https://doi.org/10.1145/800133.804350",
+      "relationship": "Introduces the affine class (systems of linear equations over GF(2)) whose equation counts are studied here."
+    },
+    {
+      "reference": "N. Creignou, S. Khanna, M. Sudan, Complexity Classifications of Boolean Constraint Satisfaction Problems, SIAM Monographs on Discrete Mathematics and Applications, 2001, https://doi.org/10.1137/1.9780898718546",
+      "relationship": "Standard presentation of affine Boolean relations as solution sets of GF(2) linear systems closed under x ⊕ y ⊕ z; the dimension count is classical."
+    }
+  ],
+  "research_direction": "Expressibility of Boolean functions by constraint languages with auxiliary variables: exact equation counts for XOR systems",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/127",
+        "title": "Affine leg of Schaefer's classes: XOR systems with auxiliary variables express exactly the minority-closed functions, with at most m equations, tight",
+        "authors": [
+          "filipmm (pr-127)"
+        ],
+        "relationship": "Supplies the XOR-system model, minority closure, the retained system sys and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #127), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1145/800133.804350",
+        "title": "The complexity of satisfiability problems",
+        "authors": [
+          "Thomas J. Schaefer"
+        ],
+        "relationship": "Introduces the affine class of Boolean constraints.",
+        "priority_evidence": "Published in the proceedings of STOC 1978, pages 216–226."
+      },
+      {
+        "reference": "https://doi.org/10.1137/1.9780898718546",
+        "title": "Complexity Classifications of Boolean Constraint Satisfaction Problems",
+        "authors": [
+          "Nadia Creignou",
+          "Sanjeev Khanna",
+          "Madhu Sudan"
+        ],
+        "relationship": "Standard presentation of affine relations as GF(2) linear systems and their minority closure.",
+        "priority_evidence": "SIAM Monographs on Discrete Mathematics and Applications, 2001."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the research branch of MuncleUscles/p-vs-np, its evidence index and the open pull requests were read. pr-127's limitations name the codimension and auxiliary-variable gap. A search of all pull requests for XOR, affine, codimension and minority found pr-127 (ours), the open #147 (BLR linearity test, unrelated), the closed #72 (XOR lifting for pebbling) and the Tseitin records pr-97, pr-98, pr-76, pr-112 and pr-125, none of which bounds numbers of XOR equations. No search for external proof-assistant formalizations was made. The proof was written against pr-127's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xor-codimension-with-aux.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xor-codimension-with-aux.json --lean (dependency pr-127 fetched by exact bundle hash; it has no dependencies of its own)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-127-17c639d07fb8-6f1c84f17116",
+      "use": "Eqn, px, Sat, mino, MC, Enc and Af are the model of every conjunct; XorEnc.result.1 gives minority closure in (1) and (4); px_mino, sat_mino, elim_mino and mino_cons drive the translation, halving and projection-halving lemmas; sys, sys_ok, len_sys and retained give the retained-variable system in (2), whose exact length is computed here by induction on sys.",
+      "importance": "Essential: the XOR-system model, minority closure and the retained system are pr-127's, and the gap closed is the one it names."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Dimension and codimension of affine subspaces of GF(2)^n are classical; the XOR-system model, minority closure and the retained system sys are pr-127's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical linear algebra over GF(2); no P-versus-NP consequence is claimed. Equations are counted, not their lengths; no bound on total length is given. The objects are XOR systems, not CNFs: the CNF translation of an XOR equation is not formalized, so nothing is said about CNF size. |f| is the self-defined recursive count cnt, not Fintype.card, because the imports pr-127 fixes provide no finite-type counting; no bridge to Fintype.card is proved. Conjuncts (1) and (2) assume f has a true point; the empty function (one equation suffices) is not stated. The upper bound in (2) is existential and its witness is pr-127's noncomputable sys, so no elimination algorithm is extracted. Halving (3) is stated for equations over the retained variables only. Schaefer's dichotomy, the full Galois connection and pr-127's other limitations are untouched. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, assembled like the verifier, without errors or warnings, and XorCodim.result depends only on propext, Classical.choice and Quot.sound."
+}

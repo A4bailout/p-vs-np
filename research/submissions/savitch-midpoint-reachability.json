@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Savitch midpoint recursion for reachability",
+  "research_direction": "Space-bounded computation foundations: Savitch's midpoint recursion for directed reachability, exact and tight",
+  "claim": "For a directed graph given by any edge relation, with Walk r m u v meaning a walk of exactly m edges and Reach r k defined by Savitch's midpoint recursion (level 0 is equality or one edge; level k+1 guesses a midpoint and recurses on both halves), one kernel-checked statement proves: correctness in both directions, Reach r k u v if and only if some walk from u to v has at most 2^k edges, for arbitrary vertex types; on a finite graph, once card V - 1 <= 2^k level k decides reachability outright, because a reachable vertex of an n-vertex graph is always within n-1 edges (proved by ball stabilisation, the exact n-1, not n); tightness on both sides, namely on the straight line level k reaches 2^k and does not reach 2^k+1, so the 2^k bound cannot be improved at any level; and an explicit deterministic search program (a Bool-valued function that tests equality or one edge at level 0 and tries every midpoint above) proved correct at every level and, once card V - 1 <= 2^k, proved to decide reachability.",
+  "novelty": "This is a formalization of a classical result, not a discovery. We audited the p-vs-np track on 2026-12-17 (all pull requests and the submissions on the research branch): it has no directed reachability, Savitch, or space-bounded-computation ground at all - the only title hit for 'reachable' is #125, a Tseitin cut width, a different object - and no statement, definition or proof from any track submission is used here (no dependencies). The contribution is the exact package rather than the recursion alone: both directions, the sharp n-1 finite corollary, two-sided tightness of the level bound, and the deterministic search defined as a program and proved to decide reachability, which is the reusable core that configuration-graph and space-class arguments start from.",
+  "limitations": "No machine model, tape, configuration graph or space class is formalized, and no space or running-time bound is claimed: in particular this does not prove NSPACE(f) inside DSPACE(f^2) or any O(log^2 n) bound, and there is no operational stack-depth theorem - the recursion level k is a parameter of the definitions, not a measured resource. The search tries every midpoint through a decidable existential over a finite type, so it is a correct deterministic program, not an efficient one, and its cost is not bounded here. Walks may repeat vertices; simple paths are not defined, and tightness of n-1 for finite graphs is not stated separately. Savitch (1970) is the source of the recursion; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/S0022-0000(70)80006-X",
+      "relationship": "Savitch, W. J. (1970), Relationships between nondeterministic and deterministic tape complexities, Journal of Computer and System Sciences 4(2), 177-192: source of the midpoint recursion formalized here; his tape-complexity theorem NSPACE(f) inside DSPACE(f^2) is not formalized or claimed."
+    },
+    {
+      "reference": "Arora, S. and Barak, B. (2009), Computational Complexity: A Modern Approach, Cambridge University Press, Chapter 4.",
+      "relationship": "Standard textbook treatment of Savitch's theorem via reachability in configuration graphs; the reachability core is what is proved here, without configuration graphs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/125",
+      "relationship": "Only track title containing 'reachable' (one-defect Tseitin cut width); different object, not used, no dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0022-0000(70)80006-X",
+        "title": "Relationships between nondeterministic and deterministic tape complexities",
+        "authors": [
+          "W. J. Savitch"
+        ],
+        "relationship": "Origin of the midpoint recursion formalized here for directed reachability.",
+        "priority_evidence": "1970 journal publication, Journal of Computer and System Sciences 4(2)."
+      }
+    ],
+    "discovery_basis": "Classical argument re-proved from the definitions in the artifact: walk concatenation and splitting for both directions, ball stabilisation for the exact n-1 bound, the straight line for tightness. We audited the p-vs-np track on 2026-12-17 and found no reachability, Savitch or space-class ground; no priority is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/savitch-midpoint-reachability.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/savitch-midpoint-reachability.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The midpoint recursion is Savitch's (1970), attributed above; no priority for it is claimed."
+  }
+}

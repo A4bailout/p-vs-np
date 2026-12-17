@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Bounded search tree for hitting set",
+  "research_direction": "Parameterized complexity foundations: the bounded search tree for hitting set and vertex cover, exact and tight",
+  "claim": "For a list of sets over any type with decidable equality, with the search defined as a program (budget 0 succeeds exactly when no set remains; budget k+1 branches on each element of the first remaining set, discards every set it hits, and recurses with budget k) and the node count defined by exactly the same recursion, one kernel-checked statement proves: correctness in both directions, the search at budget k succeeds if and only if some Finset of at most k elements meets every given set, with no nonemptiness hypothesis, so a list containing the empty set is rejected at every budget; the exact node bound, if every set has at most d elements the tree has at most treeBound d k = 1 + d + ... + d^k nodes, written by its recursion; tightness for every d and k, including d = 0, namely k+1 pairwise disjoint blocks of d elements attain the bound exactly and the search rejects them, so the worst case is a genuine no-instance that forces the whole tree; and vertex cover in closed form, treeBound 2 k + 1 = 2^(k+1), so sets of size at most two need at most 2^(k+1) - 1 nodes.",
+  "novelty": "This is a formalization of a classical textbook algorithm, not a discovery. We audited the p-vs-np track on 2026-12-17 (all pull requests and the submissions on the research branch): it has no bounded search tree, kernelization or fixed-parameter ground at all. Its vertex-cover work, #34 and the open #58, is correspondences with bounded-true CNF models, with no algorithm; the only hitting set, in #154, is a coordinate hitting set inside a Nisan-Smolensky degree argument; and the DPLL-style splitting in #131 serves a resolution-size upper bound, not a parameterized decision procedure. No statement, definition or proof from any track submission is used here (no dependencies). The contribution is the exact package: a canonical NP-complete problem of Karp's decided by a defined program, proved correct in both directions, with its resource bound exact and attained, which is the reusable first step of parameterized complexity on this track.",
+  "limitations": "What is bounded is the number of search-tree nodes, not formal running time: no machine model, cost model or complexity class (FPT, W-hierarchy) is formalized, the per-node filtering cost is not bounded, and NP-completeness of hitting set is cited, not proved. The branching is the plain textbook one: no kernelization, reduction rules, measure-and-conquer or improved branching factor is claimed, and tightness is for this algorithm's tree, not a lower bound against other algorithms. Sets are lists, so length counts repeated elements; the bound still holds as stated. Vertex cover appears as the size-at-most-two case, without a graph type. No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+      "relationship": "Karp, R. M. (1972), Reducibility among combinatorial problems, in Complexity of Computer Computations, Springer, 85-103: hitting set and vertex cover (node cover) among the original NP-complete problems; NP-completeness is cited here, not formalized."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-319-21275-3",
+      "relationship": "Cygan, M. et al. (2015), Parameterized Algorithms, Springer, Chapter 3 (Bounded Search Trees): standard textbook treatment of the branching formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-1-4612-0515-9",
+      "relationship": "Downey, R. G. and Fellows, M. R. (1999), Parameterized Complexity, Springer: founding text of the parameterized viewpoint, budget k against set size d."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/34",
+      "relationship": "Track vertex-cover work (with the open #58): correspondences between covers and bounded-true CNF models; no algorithm or search tree, not used, no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/154",
+      "relationship": "Only other hitting set on the track: a coordinate hitting set inside a Nisan-Smolensky decision-tree argument; different object, not used, no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/131",
+      "relationship": "Track DPLL-style splitting inside a dag-like resolution size bound; a proof-system upper bound, not a parameterized algorithm with a tight node count. Not used, no dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-319-21275-3",
+        "title": "Parameterized Algorithms",
+        "authors": [
+          "Marek Cygan",
+          "Fedor V. Fomin",
+          "Lukasz Kowalik",
+          "Daniel Lokshtanov",
+          "Daniel Marx",
+          "Marcin Pilipczuk",
+          "Michal Pilipczuk",
+          "Saket Saurabh"
+        ],
+        "relationship": "Textbook source of bounded search trees, Chapter 3, formalized here for hitting set.",
+        "priority_evidence": "2015 Springer textbook; the technique goes back to Downey and Fellows (1999)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+        "title": "Reducibility among combinatorial problems",
+        "authors": [
+          "R. M. Karp"
+        ],
+        "relationship": "Hitting set and vertex cover as original NP-complete problems.",
+        "priority_evidence": "1972, in Complexity of Computer Computations, Springer."
+      }
+    ],
+    "discovery_basis": "Classical argument re-proved from the definitions in the artifact: induction on the budget, inserting the branch element in one direction and erasing it from a hitting set in the other; the bound by the same induction; tightness from a general lemma on pairwise disjoint sets, where every branch removes exactly the first set. We audited the p-vs-np track on 2026-12-17 and found no bounded-search or fixed-parameter ground; no priority is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bounded-search-tree-hitting-set.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/bounded-search-tree-hitting-set.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The bounded search tree is classical (Downey-Fellows; Cygan et al. 2015), attributed above; no priority for it is claimed."
+  }
+}

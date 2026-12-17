@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Binary Gilbert-Varshamov, Hamming and Singleton bounds",
+  "research_direction": "Error-correcting codes as complexity infrastructure: exact binary coding bounds for PCP and derandomization",
+  "claim": "For binary words of length n with Hamming distance defined as the number of differing coordinates and vol n r = sum_{i<=r} (n choose i), one kernel-checked statement proves: the exact volume of every Hamming ball; the Gilbert-Varshamov bound in covering form (for 1<=d a code of minimum distance d covering the space within radius d-1, with 2^n <= |C|*vol n (d-1) and 2^n/vol n (d-1) <= |C|); Hamming's sphere-packing bound |C|*vol n ((d-1)/2) <= 2^n with unique decoding inside the Hamming radius; the Singleton bound |C| <= 2^(n-d+1) for 1<=d<=n; and tightness, namely the repetition code is exactly optimal at minimum distance n for every n>=1 and is perfect at n=d=3, attaining the Hamming bound.",
+  "novelty": "This is a formalization of classical results, not a discovery. To our knowledge the track has no error-correcting-code bounds other than the open Plotkin submission (#140), checked 2026-12-17; the Plotkin bound is a different bound (pairwise distance above n/2), and no statement, definition or proof from it is used here (no dependencies). The contribution is a self-contained, reusable binary-code foundation - Hamming distance, exact ball volumes, covering/packing/puncturing arguments and unique decoding in one exact, tight statement - of the kind PCP, derandomization and lower-bound arguments build on.",
+  "limitations": "Binary codes only. Gilbert-Varshamov is the nonlinear covering form; no linear code, parity-check matrix or asymptotic rate-versus-binary-entropy form is proved. Singleton tightness is shown at d=n (repetition), not for the parity code at d=2; Hamming tightness is the perfect repetition code at n=d=3, not the (7,4) Hamming code. No PCP or complexity-class consequence is formalized; the coding bounds are infrastructure, not a separation result. Singleton is stated for 1<=d<=n.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1002/j.1538-7305.1952.tb01393.x",
+      "relationship": "Gilbert, E. N. (1952), A comparison of signalling alphabets, Bell System Technical Journal 31(3): source of the covering/Gilbert bound formalized here."
+    },
+    {
+      "reference": "Varshamov, R. R. (1957), Estimate of the number of signals in error correcting codes, Doklady Akademii Nauk SSSR 117.",
+      "relationship": "Independent (linear-form) source of the Gilbert-Varshamov bound; only the nonlinear covering form is proved here."
+    },
+    {
+      "reference": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+      "relationship": "Hamming, R. W. (1950), Error detecting and error correcting codes, Bell System Technical Journal 29(2): sphere-packing bound and decoding radius."
+    },
+    {
+      "reference": "https://doi.org/10.1109/TIT.1964.1053661",
+      "relationship": "Singleton, R. C. (1964), Maximum distance q-nary codes, IEEE Transactions on Information Theory 10(2): the Singleton (puncturing) bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/140",
+      "relationship": "Open Plotkin bound submission, nearest track neighbour; different bound, not used, no dependency, no statement or proof taken from it."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/j.1538-7305.1952.tb01393.x",
+        "title": "A comparison of signalling alphabets",
+        "authors": [
+          "E. N. Gilbert"
+        ],
+        "relationship": "Origin of the covering bound formalized here in nonlinear form.",
+        "priority_evidence": "1952 journal publication, Bell System Technical Journal 31(3)."
+      },
+      {
+        "reference": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+        "title": "Error detecting and error correcting codes",
+        "authors": [
+          "R. W. Hamming"
+        ],
+        "relationship": "Origin of the sphere-packing bound and decoding radius.",
+        "priority_evidence": "1950 journal publication, Bell System Technical Journal 29(2)."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.1964.1053661",
+        "title": "Maximum distance q-nary codes",
+        "authors": [
+          "R. C. Singleton"
+        ],
+        "relationship": "Origin of the Singleton puncturing bound formalized here.",
+        "priority_evidence": "1964 journal publication, IEEE Transactions on Information Theory 10(2)."
+      }
+    ],
+    "discovery_basis": "Classical textbook arguments (maximal code, disjoint balls, puncturing) re-proved from the definitions in the artifact. We audited the p-vs-np track on 2026-12-17: the only coding neighbour is the open Plotkin PR #140, a different bound; no Gilbert-Varshamov, Hamming or Singleton ground was found. Varshamov (1957) is credited in prior art; no priority for any bound is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/binary-coding-bounds-gilbert-varshamov-hamming-singleton.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/binary-coding-bounds-gilbert-varshamov-hamming-singleton.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The coding bounds are attributed above; no priority for them is claimed."
+  }
+}

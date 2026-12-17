@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Schnorr's gate elimination on pr-102's circuits: Th₂ⁿ needs ≥ 2n − 3 gates and has a 3n-gate circuit (first explicit circuit lower bound)",
+  "claim": "GateElim.result works in pr-102's circuit model: Circ n s (s gates, each any of the 16 binary operations Op on two of the n + s wires; a wire not yet computed reads false), its wire values vals and eval. Let |x| be the number of true inputs of x : Fin n → Bool. It proves four things. (1) pr-102's non-explicit Shannon bound, cited as Circuits.result.2.2.1: for n ≥ 8 some f : (Fin n → Bool) → Bool has no circuit with at most 2ⁿ/(4n) gates. (2) For all n, s and every C : Circ n s such that eval C x ≠ eval C y whenever |x| ≤ 1 and |y| = 2: 2n ≤ s + 3, i.e. C has at least 2n − 3 gates. This covers every function that is constant on the inputs of weight ≤ 1 and takes the other value on weight 2, e.g. Th₂ⁿ, its negation and EXACTLY-2. (3) Every C : Circ n s with eval C x = decide (2 ≤ |x|) for all x, or eval C x = !decide (2 ≤ |x|) for all x, has 2n ≤ s + 3. (4) For n > 0 there is C : Circ n (3n) with eval C x = decide (2 ≤ |x|) for all x. Hence 2n − 3 ≤ C(Th₂ⁿ) ≤ 3n. Method for (2), Schnorr's gate elimination in semantic form: the circuit is never rewritten. Inputs are restricted to the vectors that vanish outside a set V, and a gate counts if on that set it is not a function of a single wire (non-degenerate). By induction on |V|, at least 2|V| − 3 gates are non-degenerate. The first non-degenerate gate reads two distinct live inputs x_i, x_j. If another non-degenerate gate has an argument that depends only on x_i (or only on x_j), setting that input to 0 makes both gates degenerate. Otherwise the output sees (x_i, x_j) only through the first gate, and the test inputs ∅, {j}, {i, j} and {l}, {l, j} (l ∈ V another input) give a contradiction. The circuit for (4) keeps a running 'some one' and 'at least two' wire with three gates per input.",
+  "novelty": "pr-102's limitations say \"The bound is non-constructive and gives no explicit hard function\"; #137's and #145's say \"no explicit function is shown to need large circuits\"; #150's say \"Non-constructive: no explicit hard function is given.\" Every credited circuit record is a counting bound or an upper bound for arbitrary functions; the only explicit circuit on the ledger is pr-102's parity chain, an upper bound. This record gives the first lower bound for an explicit function on pr-102's model: 2n − 3 gates for Th₂ⁿ, ¬Th₂ⁿ and every function that separates weight ≤ 1 from weight 2, with a 3n-gate circuit for Th₂ⁿ, so its circuit size is pinned to Θ(n). Gate elimination, the restriction-and-count argument behind all known explicit linear circuit lower bounds, is new on the track; it is done semantically (counting gates that are not functions of one wire on a restricted input set) and needs no circuit rewriting. pr-105 and #157 show that Th₂ⁿ has De Morgan formula size g(n) ≥ n⌊log₂n⌋; with (4), for n ≥ 16 Th₂ⁿ has a circuit of 3n gates but no formula with fewer than 4n leaves (not proved here as one theorem). The theorem is Schnorr's (1974); no priority is claimed, and a superlinear explicit bound stays open.",
+  "prior_art": [
+    {
+      "reference": "C. P. Schnorr, Zwei lineare untere Schranken für die Komplexität Boolescher Funktionen (Two linear lower bounds on the complexity of Boolean functions), Computing 13(2) (1974) 155–171, https://doi.org/10.1007/BF02246615",
+      "relationship": "Source of the 2n − 3 gate-elimination lower bound over all binary gates that conjuncts (2) and (3) formalize."
+    },
+    {
+      "reference": "M. G. Find, A. Golovnev, E. A. Hirsch, A. S. Kulikov, A Better-Than-3n Lower Bound for the Circuit Complexity of an Explicit Function, FOCS 2016, 89–98, https://doi.org/10.1109/FOCS.2016.19",
+      "relationship": "(3 + 1/86)n − o(n) over the full binary basis by extended gate elimination; context for how far linear bounds go. Not formalized."
+    },
+    {
+      "reference": "J. Li, T. Yang, 3.1n − o(n) circuit lower bounds for explicit functions, STOC 2022, 1180–1193, https://doi.org/10.1145/3519935.3519976",
+      "relationship": "Current best explicit lower bound over the full binary basis; context only. Not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102)",
+      "relationship": "Imported formal dependency: the circuit model Circ, Op, vals, eval and the Shannon bound cited as conjunct (1). Its limitations name the missing explicit hard function."
+    },
+    {
+      "reference": "Accepted track contributions pr-137-e6d2ef41d24b-3cffcc3f2a71 (circuit-upper-bound-2n-over-n, PR #137) and pr-145-0456459648fd-c61b8d13ed0d (lupanov-sharp-circuit-bound, PR #145)",
+      "relationship": "Not imported. Upper bounds for arbitrary functions; their limitations say no explicit function is shown to need large circuits."
+    },
+    {
+      "reference": "Accepted track contribution pr-150-035b870bf1ba-428e48e5922d (shannon-sharp-lower-bound, PR #150)",
+      "relationship": "Not imported. Sharp non-constructive counting bound on pr-102's model; its limitations say no explicit hard function is given."
+    },
+    {
+      "reference": "Accepted track contributions pr-105-c1bc62661f56-b94d97dd390b (PR #105) and pr-157-0066451534f6-cd89292579d3 (krichevskii-nonmonotone-th2, PR #157)",
+      "relationship": "Not imported. Exact De Morgan formula size g(n) of Th₂ⁿ, about n log₂n, contrasted with the 3n-gate circuit of conjunct (4)."
+    }
+  ],
+  "research_direction": "Boolean circuit lower bounds for explicit functions on pr-102's model: gate elimination and threshold functions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF02246615",
+        "title": "Zwei lineare untere Schranken für die Komplexität Boolescher Funktionen",
+        "authors": [
+          "C. P. Schnorr"
+        ],
+        "relationship": "Source of the 2n − 3 gate-elimination bound formalized in conjuncts (2) and (3).",
+        "priority_evidence": "Published in Computing 13(2), June 1974, pages 155–171."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/102",
+        "title": "Boolean circuits and Shannon's counting bound: for n ≥ 8 some n-variable function needs more than 2^n/(4n) gates, while parity needs only n−1",
+        "authors": [
+          "MuncleUscles (pr-102)"
+        ],
+        "relationship": "Supplies the circuit model and the cited Shannon bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #102), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np and the open pull requests were read. pr-102, #137, #145 and #150 all name the missing explicit hard function, and no credited record or open PR proves a circuit lower bound for an explicit function or uses gate elimination. No search for external proof-assistant formalizations was made. The proof was written against pr-102's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/schnorr-gate-elimination-th2.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/schnorr-gate-elimination-th2.json --lean (dependency pr-102 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-102-6b353c2e9a37-8d90174531b5",
+      "use": "Conjunct (1) is Circuits.result.2.2.1; conjuncts (2)–(4) are stated in pr-102's Circ, Op, vals and eval, and the proofs use its vals_succ and vals_input to step through the gates.",
+      "importance": "Essential: the circuit model and the non-explicit bound are pr-102's; gate elimination and the threshold circuit are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The lower bound is Schnorr's; the circuit model and the Shannon bound are pr-102's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical theorem (Schnorr 1974); no P-versus-NP consequence is claimed. The bound is linear, 2n − 3, far from superpolynomial and below the best known explicit bounds over the full binary basis ((3 + 1/86)n − o(n), Find–Golovnev–Hirsch–Kulikov 2016; 3.1n − o(n), Li–Yang 2022), which are not formalized. The hypothesis is the separation of weight ≤ 1 from weight 2; Schnorr's broader class of functions is not stated. Between 2n − 3 and 3n the circuit size of Th₂ⁿ is not determined, and the constant 3 of the upper bound is not optimized. The upper bound is for Th₂ⁿ only (n > 0), not for its negation or EXACTLY-2. The elimination works with a semantic measure (gates that are not a function of one wire on a restricted input set) instead of rewriting circuits; this measure is a proof device, not a conjunct. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean image against pr-102's exact source, with axioms propext, Classical.choice and Quot.sound."
+}

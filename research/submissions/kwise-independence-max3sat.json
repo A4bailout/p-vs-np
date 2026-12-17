@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "k-wise independence on pr-173's model: Alon–Babai–Itai lower bounds and a 3-wise space of 2n seeds meeting them, with exact 7/8 MAX-E3SAT as a corollary",
+  "claim": "KWiseSample.result works with pr-173's PairwiseSample definitions (V k = Fin k → ZMod 2, the inner-product bit, sgn : ZMod 2 → ℚ with sgn 0 = 1, sgn 1 = −1) and proves the Alon–Babai–Itai lower bounds on k-wise independent sample spaces, a 3-wise space meeting the 3-wise bound exactly, and MAX-E3SAT as a corollary. New definitions: kwise k f (for f : ι → S → ℚ, every product of the signs over a nonempty set of at most k distinct indices sums to zero over S), bit3 v (r, c) = bit v r + c on seeds V k × ZMod 2, e3 C (a clause C : Fin 3 → ι × ZMod 2 has three distinct variables; the literal (i, a) holds where the bit at i equals a), and sat x F s (the number of clauses of F with a true literal at s). It proves four conjuncts, over arbitrary finite types with S nonempty. (1) If f takes values ±1, kwise k f holds, and 𝓕 is a finite family of index sets each nonempty with at most k elements and with every symmetric difference of two distinct members of size at most k, then |𝓕| + 1 ≤ |S|. (2) Alon–Babai–Itai: for ±1-valued f on n = |ι| indices, kwise (2t) f gives 1 + Σ_{j=1..t} C(n, j) ≤ |S|; if ι is nonempty, kwise (2t+1) f gives 1 + Σ_{j=1..t} C(n, j) + C(n−1, t) ≤ |S|, and kwise 3 f gives 2n ≤ |S|. (3) For bits x : ι → S → ZMod 2 whose signs are kwise 3: at any three distinct indices each of the eight value patterns occurs at exactly |S|/8 points (8·count = |S|); as a corollary, for every finite family F of e3 clauses, 8·Σ_s sat x F s = 7·|F|·|S|, and some sample point s has 7·|F| ≤ 8·sat x F s and is best among the sample points (sat x F s' ≤ sat x F s for all s' in S); this is maximality over the space, not an optimal assignment for F. (4) For every k, with all n = 2^k vectors of V k as indices and the 2^(k+1) = 2n seeds (r, c): the signs of bit3 are kwise 3 (meeting the 2n bound of (2) exactly); for k ≥ 2 they are not kwise 4; and every finite family of e3 clauses over V k has a seed satisfying at least 7/8 of it (the seed is shown to exist; no search procedure is defined, unlike pr-173's bestSeed).",
+  "novelty": "pr-173's limitations say: \"Pairwise independence only: no k-wise independence for larger k, no pseudorandom generator, and no complexity class (BPP, RP, P) is formalized\". This record supplies k-wise independence for larger k on pr-173's model, at the level of sample-space size: the Alon–Babai–Itai lower bound for every t, in both the 2t-wise and (2t+1)-wise forms (2), proved by feeding products of signs over small index sets into pr-173's own orthogonality bound (result.1) through the general family bound (1), an explicit 3-wise space that meets that bound exactly for n = 2^k (4) and is shown not to be 4-wise. As a corollary of the 3-wise space, the exact 1/8 pattern count gives MAX-E3SAT at 7/8 by enumeration (3); this consequence is secondary to the sample-space results. The pseudorandom generator and complexity-class parts of that sentence remain open; nothing here is a derandomization of a class. On 2026-12-17 the track's records and all its pull requests were read: no credited record or open PR has k-wise independence beyond pr-173's pairwise case, the Alon–Babai–Itai bound, or a MAX-SAT approximation guarantee (tseitin-min-violations computes exact optima of Tseitin constraint systems, a different question). The results are classical (Alon, Babai and Itai 1986; the 7/8 guarantee goes back to Johnson 1974); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0196-6774(86)90019-2",
+      "relationship": "Alon, N., Babai, L. and Itai, A. (1986), A fast and simple randomized parallel algorithm for the maximal independent set problem, Journal of Algorithms 7(4), 567-583: source of the lower bound Σ_{j≤t} C(n, j) (plus C(n−1, t) in the odd case) on k-wise independent sample spaces formalized in (2)."
+    },
+    {
+      "reference": "https://doi.org/10.1109/SFCS.1985.55",
+      "relationship": "Chor, B., Goldreich, O., Håstad, J., Friedman, J., Rudich, S. and Smolensky, R. (1985), The bit extraction problem or t-resilient functions, 26th FOCS, 396-407: independently gave lower bounds on the size of t-wise independent sample spaces of the kind formalized in (2)."
+    },
+    {
+      "reference": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+      "relationship": "Johnson, D. S. (1974), Approximation algorithms for combinatorial problems, Journal of Computer and System Sciences 9(3), 256-278: the 1 − 2^(−k) guarantee for MAX-SAT with clauses of at least k literals, whose k = 3 case (7/8) is derandomized here by enumerating a 3-wise space."
+    },
+    {
+      "reference": "https://doi.org/10.1561/0400000009",
+      "relationship": "Luby, M. and Wigderson, A. (2006), Pairwise independence and derandomization, Foundations and Trends in Theoretical Computer Science 1(4), 237-301: survey of small k-wise independent sample spaces and derandomization by enumeration."
+    },
+    {
+      "reference": "https://doi.org/10.1145/502090.502098",
+      "relationship": "Håstad, J. (2001), Some optimal inapproximability results, Journal of the ACM 48(4), 798-859: 7/8 is optimal for MAX-E3SAT unless P = NP; not formalized here, cited for context only."
+    },
+    {
+      "reference": "Accepted track contribution pr-173-2abc7b78a009-0a00b69c16b3 (optimal-pairwise-independent-sample-space, PR #173)",
+      "relationship": "Imported formal dependency: V, bit, sgn, the orthogonality lower bound result.1 and sum_sgn_mul_eq_zero are pr-173's; its limitations name k-wise independence for larger k as not formalized."
+    }
+  ],
+  "research_direction": "k-wise independent sample spaces on pr-173's model: Alon–Babai–Itai lower bounds, a tight 3-wise space, MAX-E3SAT corollary",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0196-6774(86)90019-2",
+        "title": "A fast and simple randomized parallel algorithm for the maximal independent set problem",
+        "authors": [
+          "Noga Alon",
+          "László Babai",
+          "Alon Itai"
+        ],
+        "relationship": "Origin of the k-wise independent sample-space lower bound formalized in (2).",
+        "priority_evidence": "Journal of Algorithms 7(4), 567-583, 1986."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+        "title": "Approximation algorithms for combinatorial problems",
+        "authors": [
+          "David S. Johnson"
+        ],
+        "relationship": "Origin of the 1 − 2^(−k) MAX-SAT guarantee, whose 7/8 case is derandomized here.",
+        "priority_evidence": "Journal of Computer and System Sciences 9(3), 256-278, 1974."
+      },
+      {
+        "reference": "https://doi.org/10.1561/0400000009",
+        "title": "Pairwise Independence and Derandomization",
+        "authors": [
+          "Michael Luby",
+          "Avi Wigderson"
+        ],
+        "relationship": "Survey of small k-wise independent sample spaces and derandomization by enumeration.",
+        "priority_evidence": "Foundations and Trends in Theoretical Computer Science 1(4), 237-301, 2006."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/173",
+        "title": "Optimal pairwise-independent sample space",
+        "authors": [
+          "QdanF (pr-173)"
+        ],
+        "relationship": "Supplies the model, the orthogonality lower bound used in (1) and (2), and the pairwise cancellation used in (4); names k-wise independence for larger k as missing.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #173), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np, its evidence index and all pull requests were read. pr-173's limitations name k-wise independence for larger k as not formalized, and no record or PR has k-wise independence, the Alon–Babai–Itai bound or a MAX-SAT approximation guarantee. Method: for ±1 signs, the products over two index sets multiply to the product over their symmetric difference, so unbiased k-wise signs make the products over a family with small members and small symmetric differences fair and pairwise uncorrelated, and pr-173's result.1 bounds the space. The even case uses all sets of size 1..t, the odd case adds the (t+1)-sets through a fixed index. In the construction the extra seed bit c cancels odd products and pairs reduce to pr-173's sum_sgn_mul_eq_zero; {u, v, w, u+v+w} has constant product, so the space is not 4-wise. The 1/8 count expands the indicator as ∏(1 + sgn a·sgn x)/8. No search for external proof-assistant formalizations was made. The proof was written against pr-173's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kwise-independence-max3sat.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/kwise-independence-max3sat.json --lean (dependency pr-173 fetched by exact bundle hash; it has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-173-2abc7b78a009-0a00b69c16b3",
+      "use": "Conjunct (1) is PairwiseSample.result.1 applied to the products of signs over the members of the family, and (2) goes through the same bound; the construction in (4) is built on pr-173's V, bit and sgn, and its pairwise case reduces to pr-173's sum_sgn_mul_eq_zero.",
+      "importance": "Essential: the lower-bound engine, the sign and inner-product model and the pairwise cancellation are pr-173's; the k-wise reduction, the counting, the 3-wise construction and MAX-E3SAT are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The lower bound is Alon, Babai and Itai's and the 7/8 guarantee Johnson's; the model, the orthogonality bound and the pairwise construction are pr-173's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. kwise k means unbiased products of ±1 signs over at most k distinct indices; its equivalence with exact independence of the bits is proved only for three indices (the 1/8 pattern count in (3)), not for general k. Only exact independence is covered: almost k-wise or small-bias spaces are not. For k ≥ 4 only the lower bound is proved; no k-wise construction beyond k = 3 (such as Alon–Babai–Itai's BCH-based spaces) is formalized, so the bound is shown tight only for k = 3 and n = 2^k indices; other n are not stated. In (3) the point found is best among the sample points (maximal over the space), not an optimal assignment for F, and in (4) the good seed is shown to exist; unlike pr-173's bestSeed no search procedure is defined and no running time is stated. Clauses have exactly three literals on distinct variables and are ordered triples (Fin 3 → ι × ZMod 2) collected in a finite set, so reorderings of the same clause count as separate clauses; there are no weights. Håstad's 7/8 hardness, pseudorandom generators and complexity classes (BPP, RP, P) are not formalized, so the pseudorandom-generator and class parts of pr-173's named gap remain open. The record has passed the pinned isolated Lean check locally (KWiseSample.result depends only on propext, Classical.choice and Quot.sound); the official worker check has not yet run."
+}

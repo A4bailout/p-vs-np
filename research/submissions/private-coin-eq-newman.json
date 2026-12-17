@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Newman's theorem on pr-156's model: 6q²(m+1) seeds suffice, so private-coin EQ has depth ≤ ⌊log₂ n⌋ + 15 against D(EQ) = n + 1",
+  "claim": "PrivNewman.result works in pr-103's protocol model (Prot X Y with run and depth, EQ on n-bit strings) with pr-156's public-coin notions: RComputes w P f ε (seed weights w ≥ 0 on a finite type R, Σ_r w r > 0, and on every input the erring seeds weigh rerr w P f x y ≤ ε·Σ_r w r) and RDepthLe w P d (every positive-weight seed has depth ≤ d). New definitions: pmap φ ψ π relabels a protocol's inputs (Alice reads φ x', Bob reads ψ y'). A private-coin protocol is π : Prot (A × X) (B × Y): Alice reads only her coins a : A and x, Bob only his coins b : B and y. PComputes π f ε := RComputes (fun _ => 1) (fun c => pmap (fun x => (c.1, x)) (fun y => (c.2, y)) π) f ε, pr-156's notion over uniformly random coin pairs. The theorem proves four things. (1) For every n there are b ≤ ⌊log₂ n⌋ + 11 and π : Prot ((Fin b → Bool) × (Fin n → Bool)) (Unit × (Fin n → Bool)) (only Alice has coins) with depth ≤ b + 4 and PComputes π EQ (1/4); and for n ≥ 1 every deterministic protocol computing EQ exactly has depth ≥ n + 1. (2) Newman's theorem: for finite X, Y, R, I, if RComputes w P f ε, 0 ≤ ε, q·ε + 1 ≤ p ≤ q, |X|·|Y| ≤ 2^m and |I| ≥ 6q²(m + 1), some s : I → R with w (s i) > 0 for all i makes the uniform mixture fun i => P (s i) compute f with error p/q. With δ = 1/q this is t = O(m/δ²) seeds (repetitions allowed), so O(log m + log 1/δ) random bits. (3) Private-coin form: if moreover RDepthLe w P d and 2^b ≥ 6q²(m + 1), some π : Prot ((Fin b → Bool) × X) (Unit × Y) has depth ≤ b + d and PComputes π f (p/q). (4) The counting engine: if RComputes w P f ε, λ ≥ 1 and |X|·|Y|·(1 + (λ^q − 1)·ε)^|I| < λ^(p·|I|), some s : I → R with positive weights has q·rerr (fun _ => 1) (fun i => P (s i)) f x y ≤ p·|I| on every input. Method, with no probability library: for each input, the sum over all s : I → R of ∏_i w (s i)·Λ^[s i errs] equals (Σ_r w r + (Λ − 1)·rerr)^|I| exactly (a product of sums). If every positive-weight s had a bad input, summing over inputs (Markov's inequality and the union bound in counting form) would contradict the hypothesis of (4). (2) takes λ = 1 + 1/q² and checks that hypothesis with Bernoulli bounds proved by induction: the per-seed ratio is ≤ 1 − 1/(6q²) and (1 − 1/(6q²))^(6q²) ≤ 1/2. In (3) Alice announces her b bits one by one, then both players run the chosen seed's protocol. (1) applies (3) with p/q = 2/8 and m = 2n to pr-156's uniform depth-4 fingerprint protocol with error 1/8 (three random parities), and takes the deterministic bound from pr-156 (pr-103's D(EQ) = n + 1).",
+  "novelty": "pr-156's limitations say: \"Only public-coin protocols are modeled: private coins, the O(log n) private-coin EQ protocol and Newman's theorem are not formalized.\" This record closes that gap on pr-156's exact definitions. It adds private-coin protocols to pr-103's model, with error defined through pr-156's RComputes, and proves Newman's theorem for arbitrary finite functions, input sets and rational seed weights in two forms: seed reduction (a public-coin protocol with error ε becomes a uniform mixture of 6q²(m + 1) of its seeds with error p/q whenever ε + 1/q ≤ p/q ≤ 1), and a private-coin protocol in which Alice uses O(log m + log q) coin bits. It then derives private-coin EQ with ≤ ⌊log₂ n⌋ + 11 coin bits and depth ≤ ⌊log₂ n⌋ + 15, against the deterministic D(EQ) = n + 1 that pr-156 takes from pr-103. No credited record defines private coins, reduces the number of seeds of a randomized protocol, or proves a concentration bound, and no open PR targets Newman's theorem. The Chernoff step is an exact exponential-moment identity over ℚ with elementary Bernoulli bounds and no probability theory; conjunct (4) states it for reuse. The EQ protocol is Newman's theorem applied to pr-156's fingerprint protocol, not the classical prime-fingerprint protocol. Newman's theorem (1991) and the O(log n) private-coin EQ bound are classical, and no priority is claimed. The contribution is the kernel-checked formalization on the track's definitions.",
+  "prior_art": [
+    {
+      "reference": "I. Newman, Private vs. common random bits in communication complexity, Information Processing Letters 39(2) (1991) 67–71, https://doi.org/10.1016/0020-0190(91)90157-D",
+      "relationship": "Source of Newman's theorem (public coins can be replaced by O(log n + log 1/δ) private coins at error cost δ); formalized here as parts (2)–(4)."
+    },
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Standard presentation of private- and public-coin protocols, Newman's theorem and the O(log n) private-coin equality protocol."
+    },
+    {
+      "reference": "Accepted track contribution pr-156-9ec45ad7fea5-ffb08a84f9a5 (randomized-communication-yao-eq, PR #156)",
+      "relationship": "Imported formal dependency: RComputes, RDepthLe, rerr, bad, the k-parity fingerprint protocol (YaoRand.result part (4)) and the deterministic EQ bound are used. Its limitations name private coins, the private-coin EQ protocol and Newman's theorem as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Reached through pr-156's dependency closure: Prot, run, depth, EQ and D(EQ) = n + 1 are pr-103's."
+    }
+  ],
+  "research_direction": "Randomized communication complexity on the track's protocol model: private coins, Newman's theorem and the private-coin EQ protocol",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0020-0190(91)90157-D",
+        "title": "Private vs. common random bits in communication complexity",
+        "authors": [
+          "Ilan Newman"
+        ],
+        "relationship": "Source of Newman's theorem, formalized here with explicit constants (6q²(m + 1) seeds).",
+        "priority_evidence": "Published in Information Processing Letters 39(2), July 1991, pages 67–71."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook presentation of private coins, Newman's theorem and the private-coin equality protocol.",
+        "priority_evidence": "Published by Cambridge University Press, 1997 (ISBN 9780521560672)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/156",
+        "title": "Public-coin randomized communication: Yao's easy direction gives R_{1/4}(IP) ≥ n − 2; a depth-3 fingerprint protocol does EQ against D(EQ) = n + 1",
+        "authors": [
+          "filipmm (pr-156)"
+        ],
+        "relationship": "Supplies the public-coin notions, the fingerprint protocol and the deterministic EQ bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #156), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, exact D(EQ)=D(DISJ)=n+1, D(IP)≥n",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the protocol model, EQ and D(EQ) = n + 1, through pr-156.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np and its open pull requests were read. pr-156's limitations name private coins, the O(log n) private-coin EQ protocol and Newman's theorem as not formalized; no credited record defines private coins and no open PR targets Newman's theorem. No search for external proof-assistant formalizations was made. The proof was written against pr-156's and pr-103's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/private-coin-eq-newman.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/private-coin-eq-newman.json --lean (dependency pr-156 fetched by exact bundle hash, with its dependencies pr-130 and pr-103)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-156-9ec45ad7fea5-ffb08a84f9a5",
+      "use": "Part (1) takes YaoRand.result.2.2.2 n 3, the uniform protocol over three random parity vectors with depth 4 and error 1/8, and feeds it into part (3); its deterministic bound n + 1 ≤ depth is YaoRand.result.2.1 n hn. RComputes, RDepthLe, rerr and bad appear in every statement, and PComputes is RComputes over coin pairs.",
+      "importance": "Essential: the public-coin model that Newman's theorem reduces, the fingerprint protocol behind private-coin EQ and the deterministic EQ bound are pr-156's (the last via pr-103)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Newman's theorem and the private-coin EQ bound are classical; the protocol model and D(EQ) = n + 1 are pr-103's, and the public-coin notions and the fingerprint protocol are pr-156's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Constants are not optimized: the seed count is 6q²(m + 1), and the EQ protocol uses up to ⌊log₂ n⌋ + 11 coin bits and depth ⌊log₂ n⌋ + 15. The slack δ lies on the grid 1/q: the new error is p/q with ε + 1/q ≤ p/q ≤ 1. In the constructions only Alice uses private coins (Bob's coin type is Unit), and coins are uniform bits. Private-coin error is defined through pr-156's RComputes over coin pairs, so the converse simulation (private coins as public coins) holds by definition and is not stated as a theorem. No Ω(log n) private-coin lower bound for EQ is proved, so the private-coin complexity of EQ is bounded only from above; the prime-fingerprint EQ protocol is not formalized. As in pr-156, seed weights are rational and finitely supported, error is two-sided and worst-case over inputs, and depth is the maximum over positive-weight seeds. The record has passed the pinned isolated Lean check locally; the official worker check has not yet run."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "PR #92's cutting-planes refutation of PHP^{n+1}_n has exactly n(n+1)²+1 nodes, fewer than any tree-like resolution refutation for n ≥ 11",
+  "claim": "CpSize.result n is stated on pr-92's definitions: variables X n = P n × H n (pigeons Fin (n+1), holes Fin n), the clause set Ax n (pigeon clauses pigCl and pairwise hole clauses holeCl), tree-like resolution TR, inequalities Ineq n (Σ c(x)·x ≥ b with integer c and b), the axiom inequalities AxI n (pigI: Σ_j x_ij ≥ 1; pairI: −x_ij − x_i'j ≥ −1 for i ≠ i'), the tree-like cutting-planes system CP with size counted as in pr-92 (axiom leaf 1, combination s + t + 1, division with ceiling s + 1), and the contradiction contr n (0 ≥ 1). For every n: (1) every tree-like resolution refutation TR (Ax n) [] s has s ≥ 2^n (pr-92's PhpCp.result.1, cited first); (2) CP (AxI n) (contr n) (n(n+1)² + 1): pr-92's own refutation, followed step by step through its identities, has exactly n(n+1)² + 1 nodes; (3) n(n+1)² + 1 ≤ (n+1)³; (4) if n ≥ 11 then every tree-like resolution refutation TR (Ax n) [] s has s > n(n+1)² + 1, so it is strictly larger than this CP refutation; (5) for every inequality I, AxI n I holds iff I = toI C for some clause C with Ax n C, where toI is the standard CP encoding of a clause (each literal x contributes +1 to x, each literal ¬x contributes −1, threshold 1 minus the number of negative literals); so both bounds are about the same formula. Method: the sizes of pr-92's intermediate derivations are computed exactly by induction along its identities (spp_one, spp_succ, cp_pair, cp_hs2, hs_cm, dvd_cm, div_hs, ap_one, ap_succ, ah_one, ah_succ, ap_ah_contr, pig_contr0): the partial pair sum spp has size 2t − 1, the hole sum hs over the first m pigeons m² − 3 for m ≥ 2, the pigeon sum ap over k pigeons 2k − 1, the sum ah of the first k hole inequalities k((n+1)² − 2) − 1, and the final combination of ap (n+1) and ah n gives n(n+1)² + 1. Part (4) combines (1) with (n+1)³ < 2^n for n ≥ 11, proved by induction from 12³ < 2^11.",
+  "novelty": "pr-92's limitations name this gap: \"An explicit polynomial upper bound on CP size is not stated in the theorem, though the construction is finite for every n and proceeds by a polynomial number of combinations and divisions per hole.\" This record states that bound as a theorem: pr-92's refutation has exactly n(n+1)² + 1 ≤ (n+1)³ nodes under pr-92's own size count, and for n ≥ 11 this is strictly below pr-92's 2^n tree-like resolution bound, so the CP versus tree-like resolution separation on PHP^{n+1}_n becomes an explicit polynomial versus exponential statement. The bridge (5), showing that AxI n is the standard CP encoding of Ax n, is also new on the track. pr-126 (ours) notes: \"The separation from cutting planes suggested by PR #92 is not stated as a theorem.\" This record does not close that dag-like version: pr-126's dag-like bound is not combined here, since its import list is incompatible with pr-92's. No credited record or open PR gives an explicit CP size. Polynomial-size cutting-planes refutations of the pigeonhole principle are classical (Cook, Coullard and Turán 1987), so no priority is claimed; the contribution is the exact count for pr-92's formal derivation and the explicit comparison.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-92-baf379318a6c-b92600943915 (php-cutting-planes-separation, PR #92), by @acastellana",
+      "relationship": "Imported formal dependency: its definitions (Ax, TR, Ineq, CP, AxI, contr and the intermediate inequalities), its construction identities and its tree-like bound PhpCp.result.1 are used. Its limitations name the missing explicit CP size bound."
+    },
+    {
+      "reference": "Accepted track contribution pr-126-936f99cde0ce-032dc6a3086f (php-resolution-size-haken, PR #126), ours",
+      "relationship": "Haken's dag-like resolution bound for PHP^{n+1}_n; its limitations note that the separation from cutting planes is not stated. Not combined here."
+    },
+    {
+      "reference": "W. Cook, C. R. Coullard, Gy. Turán, On the complexity of cutting-plane proofs, Discrete Applied Mathematics 18(1) (1987) 25–38, https://doi.org/10.1016/0166-218X(87)90039-4",
+      "relationship": "Classical source of polynomial-size cutting-plane proofs of the pigeonhole principle; the explicit size count here is for pr-92's formal derivation of that kind."
+    }
+  ],
+  "research_direction": "Explicit proof sizes for formal proof-complexity separations on the pigeonhole principle",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/92",
+        "title": "PHP^{n+1}_n has a cutting-planes refutation, while every tree-like resolution refutation has at least 2^n nodes",
+        "authors": [
+          "acastellana (pr-92)"
+        ],
+        "relationship": "Supplies the definitions, the CP construction whose size is computed, the tree-like resolution bound and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #92), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0166-218X(87)90039-4",
+        "title": "On the complexity of cutting-plane proofs",
+        "authors": [
+          "William Cook",
+          "Collette R. Coullard",
+          "György Turán"
+        ],
+        "relationship": "Classical polynomial-size cutting-plane proofs of the pigeonhole principle.",
+        "priority_evidence": "Published in Discrete Applied Mathematics 18(1), 1987, pages 25–38."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the research branch of MuncleUscles/p-vs-np, its evidence index and the pull requests were read. pr-92's limitations name the missing explicit CP size bound. A search of all pull requests for cutting, PHP, pigeon, Haken and pr-92 found only the merged #92, #93, #126, #131 and #134; #93 and #126 are dag-like resolution lower bounds and #131 and #134 dag-like resolution upper bounds, and none states a cutting-planes size. No search for external proof-assistant formalizations was made. The proof was written against pr-92's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cp-explicit-size-on-pr92.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/cp-explicit-size-on-pr92.json --lean (dependency pr-92 fetched by exact bundle hash; it has no dependencies of its own)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-baf379318a6c-b92600943915",
+      "use": "PhpCp.result.1 (tree-like bound 2^n ≤ s) is part (1) and, with the cubic bound, part (4). The sizes in part (2) are computed along pr-92's construction through its lemmas spp_one, spp_succ, cp_pair, cp_pig, cp_hs2, hs_cm, dvd_cm, div_hs, ap_one, ap_succ, ah_one, ah_succ, ap_ah_contr and pig_contr0. The bridge (5) is stated on its Ax, AxI, pigCl, holeCl, pigI and pairI and uses ineq_eq.",
+      "importance": "Essential: the construction whose size is counted, the lower bound it is compared with, and every definition in the statement are pr-92's, and the gap closed is the one it names."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Polynomial-size cutting-plane proofs of PHP are classical (Cook–Coullard–Turán); the CP construction, its identities and the tree-like resolution bound are pr-92's. No third-party code was copied."
+  },
+  "limitations": "A formalization; no new mathematics and no P-versus-NP consequence is claimed. The resolution lower bound is pr-92's tree-like one; dag-like resolution is not covered, and pr-126's dag-like bound is not combined here. Part (2) is the exact size of pr-92's particular derivation under pr-92's tree-like count (nodes with multiplicity, no sharing), not the minimum cutting-planes size of PHP^{n+1}_n, and no CP lower bound is proved. The threshold n ≥ 11 in part (4) comes from (n+1)³ < 2^n; for n ≤ 10 even n(n+1)² + 1 exceeds 2^n (1211 > 1024 at n = 10), so no comparison is stated there. The bridge (5) shows that pr-92's axiom inequalities are the standard encoding of its clauses; soundness of CP over 0-1 assignments is not proved. Only PHP with n+1 pigeons and n holes is covered. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, assembled like the verifier, and CpSize.result depends only on propext, Classical.choice and Quot.sound."
+}

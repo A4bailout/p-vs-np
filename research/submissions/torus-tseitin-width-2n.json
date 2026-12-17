@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Torus Tseitin resolution width is between 2n and 2n+6, and tree-like size is 2^Θ(n) with exponent between 2n−5 and 12n+5",
+  "claim": "TorusWidth2n.result works on pr-71's resolution with weakening Res, Tseitin CNF TAx, incidence Inc and edge boundary bd, on pr-84's n×n torus tnb n (vertex (i, j) meets edges (i, j, false), (i, j−1, false), (i, j, true), (i−1, j, true); Tseitin axioms of width 4) and on pr-88's tree-like size measure TR, with pr-57's list clauses. For every n ≥ 3 and every charge χ : Fin n × Fin n → Bool: (1) every tree-like refutation TR (TAx (tnb n) χ) [] s has 2^(2n−5) < s; (2) for every w < 2n there is no refutation Res (TAx (tnb n) χ) w [], so every resolution refutation contains a derived clause with at least 2n literals; (3) edge isoperimetry: every vertex set S with ⌈n²/3⌉ ≤ |S| < 2⌈n²/3⌉ (in Lean (n·n+2)/3) has at least 2n edges in bd (tnb n) S. Parts (1) and (2) are meaningful only for odd total charge, where the formula is unsatisfiable (pr-84); for even total charge it is satisfiable (credited pr-94, PR #94), so no refutation exists and (1) and (2) hold vacuously. Proof. (3): a row or column is mixed if it meets both S and its complement. A mixed line is a cycle of the torus, so pr-84's walk lemma, applied to the predicate 'in S' and to its negation, gives two distinct boundary edges on it, one leaving S and one entering S. Row edges and column edges are counted separately, so |∂S| ≥ 2(r + c) with r mixed rows and c mixed columns. Case split: all n rows are mixed, or all n columns are, or S lies inside mixed rows × mixed columns (|S| ≤ rc), or its complement does (n² ≤ |S| + rc). Since 4rc ≤ (r + c)², r + c ≤ n − 1 contradicts ⌈n²/3⌉ ≤ |S| < 2⌈n²/3⌉, so r + c ≥ n on the middle third. (2) applies pr-71's Ben-Sasson–Wigderson width theorem (TseitinWidth.result part 3) with k = ⌈n²/3⌉: every nonempty set smaller than k has a boundary edge (r + c > 0), and every set in [k, 2k) has at least 2n > w boundary edges by (3). (1) applies pr-88's tree-like size–width relation (TreeSize.result part 1) with axiom width 4 (pr-84's ax_width) and d = 2n − 5: a tree-like refutation with at most 2^(2n−5) nodes would give a refutation of width 2n − 1, contradicting (2).",
+  "novelty": "pr-84 (PR #84) says in its limitations: \"The constant 1/3 is not optimal (one boundary edge per mixed row or column is counted).\" Our credited PR #153 (torus-tseitin-sweep-width) says: \"the gap to the ⌊n/3⌋ lower bound (a factor of about 6) remains.\" pr-84 counts one boundary edge per mixed line and bounds |S| by b·N (b = |∂S|), giving ⌊n/3⌋. The new step here: every mixed row and every mixed column is a cycle, so it carries two boundary edges, giving |∂S| ≥ 2(r + c). Then S, or its complement, lies inside mixed rows × mixed columns, unless all rows or all columns are mixed. With AM-GM (4rc ≤ (r + c)²) on the middle third this forces r + c ≥ n, so |∂S| ≥ 2n. This raises the torus width lower bound on the track from ⌊n/3⌋ to 2n; with #153's width-(2n+6) refutations, the width lies between 2n and 2n + 6, an additive gap of 6 in place of a factor of about 6. Through pr-88's size–width relation the tree-like lower bound rises from pr-88's 2^(⌊n/3⌋−5) to 2^(2n−5); with PR #158's 2^(12n+5) upper bound, the exponent lies between 2n − 5 and 12n + 5. Width by boundary expansion is Ben-Sasson and Wigderson's and the isoperimetry is elementary; no priority is claimed beyond the formal constants.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-88-3d8e0f70de0a-6144ba9626ea (tree-resolution-size-width, PR #88), by @acastellana",
+      "relationship": "Imported formal dependency: TR and the tree-like size–width relation (TreeSize.result part 1), applied in conjunct (1). Its torus bound 2^(⌊n/3⌋−5) is improved here."
+    },
+    {
+      "reference": "Accepted track contribution pr-84-2a6c916b850b-c7e4c08d5b43 (tseitin-torus-width, PR #84), by @acastellana",
+      "relationship": "Closure code reached through pr-88, not declared: tnb, walk, t_inj, t_inc, two_pt, ax_width and odd-charge unsatisfiability. Its ⌊n/3⌋ width bound and the named non-optimal constant are improved here."
+    },
+    {
+      "reference": "Accepted track contributions pr-71-72adb3fd5e4f-f59f75a4b7c1 (PR #71, @acastellana) and pr-57-05a2520b66c9-e4ebd77f6bef (PR #57, @instasamer)",
+      "relationship": "Closure code reached through pr-88, not declared: Res, TAx, Inc, bd, tax_local and the width theorem (TseitinWidth.result part 3, applied with k = ⌈n²/3⌉) are pr-71's; list clauses are pr-57's."
+    },
+    {
+      "reference": "Accepted track contribution pr-153-76efdf1e3103-8318f1a02d18 (torus-tseitin-sweep-width, PR #153)",
+      "relationship": "Width-(2n+6) torus refutations; names the factor-6 gap, closed to an additive 6 here. Cited only; it cannot be declared because of closure depth."
+    },
+    {
+      "reference": "Accepted track contribution pr-158-3906a5f31547-29398cf5afaa (torus-tseitin-treelike-upper, PR #158)",
+      "relationship": "Tree-like torus refutations with fewer than 2^(12n+5) nodes; with conjunct (1) the tree-like exponent lies between 2n − 5 and 12n + 5. Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-94-c6255f04b82c-3f392f2550a9 (torus-tseitin-even-charge-satisfiable, PR #94)",
+      "relationship": "Even-charge torus Tseitin formulas are satisfiable, so conjuncts (1) and (2) are vacuous for even charge. Not imported."
+    },
+    {
+      "reference": "E. Ben-Sasson, A. Wigderson, Short proofs are narrow — resolution made simple, J. ACM 48(2), 2001, https://doi.org/10.1145/375827.375835",
+      "relationship": "Width lower bound by boundary expansion and the tree-like size–width relation, applied here through pr-71 and pr-88."
+    },
+    {
+      "reference": "A. Urquhart, Hard examples for resolution, J. ACM 34(1), 1987, https://doi.org/10.1145/7531.8928",
+      "relationship": "Resolution complexity of Tseitin formulas on graphs."
+    }
+  ],
+  "research_direction": "Resolution width of torus Tseitin formulas: closing the gap between the lower and upper bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/375827.375835",
+        "title": "Short proofs are narrow—resolution made simple",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Avi Wigderson"
+        ],
+        "relationship": "Source of the width lower bound technique and the tree-like size–width relation.",
+        "priority_evidence": "Published in Journal of the ACM 48(2), 2001."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/88",
+        "title": "Tree-like resolution size–width",
+        "authors": [
+          "acastellana (pr-88)"
+        ],
+        "relationship": "Supplies TR and the size–width relation; its closure supplies the torus and the width theorem.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #88), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/84",
+        "title": "Tseitin formulas on the n×n torus: width lower bound and odd-charge unsatisfiability",
+        "authors": [
+          "acastellana (pr-84)"
+        ],
+        "relationship": "Supplies the torus, the walk lemma and the ⌊n/3⌋ bound improved here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #84), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/153",
+        "title": "Torus Tseitin formulas have width-(2n+6) resolution refutations",
+        "authors": [
+          "filipmm (pr-153)"
+        ],
+        "relationship": "Supplies the matching upper bound and the named factor-6 gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #153), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np and the open PRs were read; pr-84 names its 1/3 constant as not optimal, #153 names the remaining factor-6 width gap, and no record or open PR improves the torus width lower bound. No search for external proof-assistant formalizations was made. The proof was written against pr-88's exact closure source and checked in the pinned Lean image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/torus-tseitin-width-2n.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/torus-tseitin-width-2n.json --lean (dependency pr-88 and its closure pr-84, pr-71, pr-57 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-88-3d8e0f70de0a-6144ba9626ea",
+      "use": "Conjunct (1) applies TreeSize.result.1 (tree-like size–width) to TR with axiom width 4 and d = 2n − 5, against conjunct (2). As closure code reached through pr-88 (not declared), the proof uses pr-71's TseitinWidth.result part 3 (k = ⌈n²/3⌉) with Res, TAx, Inc, bd and tax_local, and pr-84's tnb, walk, t_inj, t_inc, two_pt and ax_width.",
+      "importance": "Essential: the size measure and the size–width relation are pr-88's, and its closure supplies the torus and the width theorem."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. TR and the size–width relation are pr-88's; the torus and walk lemma pr-84's; the Tseitin setting and width theorem pr-71's; list clauses pr-57's. No third-party code was copied."
+  },
+  "limitations": "The width is not determined exactly: it lies between 2n and 2n + 6 (#153). The tree-like exponent lies between 2n − 5 and 12n + 5 (#158); the lower bound comes only from the size–width relation. Dag-like size is not bounded: width 2n is Θ(√N) for N = 2n² variables, so the dag size–width relation gives nothing. The expansion bound is optimal on the middle third: a band of ⌈n/3⌉ full rows has exactly 2n boundary edges, so a larger width lower bound needs a different argument. Conjuncts (1) and (2) are meaningful only for odd total charge; for even charge the formula is satisfiable (#94) and they hold vacuously. pr-84, pr-71 and pr-57 are used as closure code through pr-88 and not declared, since their import lists differ from pr-88's; #153 is cited in text only (closure depth). n ≥ 3 only. Width counts list length. The official worker check has not yet run; the bundle compiled locally in the pinned Lean image with axioms propext, Classical.choice and Quot.sound. No P-versus-NP consequence is claimed."
+}

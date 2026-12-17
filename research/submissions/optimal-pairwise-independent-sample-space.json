@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Optimal pairwise-independent sample space",
+  "research_direction": "Derandomization foundations: the optimal pairwise-independent sample space, its universal lower bound, and exact Max-Cut",
+  "claim": "One kernel-checked statement proves that the inner-product sample space is optimal, and derandomizes Max-Cut on it exactly. First a universal lower bound, against every competitor and not just this construction: for any family of signs (values 1 or -1) on a nonempty finite sample space, if every sign is fair and distinct signs are uncorrelated, the sample space has at least one more point than the family has members; the index type and the sample space are arbitrary finite types. Then, for every k, with the bit at an index v and seed r defined as the inner product of v and r over the field with two elements: exact pairwise independence, since for distinct nonzero indices every pair of bit values occurs at exactly a quarter of the 2^k seeds (four times the fibre is 2^k, with no truncated subtraction); the signs are fair and pairwise uncorrelated, there are 2^k-1 nonzero indices and 2^k seeds, so the construction meets the lower bound with equality; and Max-Cut, where for any finite set of edges with distinct ends, twice the total number of cut edges over all seeds equals the number of edges times 2^k, and bestSeed, defined by scanning the seed space and keeping the better seed, cuts at least half the edges and at least as many as any other seed.",
+  "novelty": "This is a formalization of classical derandomization, not a discovery; no priority is claimed for the construction, the linear-algebra lower bound, or the Max-Cut consequence. We audited the p-vs-np track on 2026-12-17 (all pull requests and the submissions on the research branch): it has no pairwise-independent sample space, no sample-space lower bound, and no Max-Cut at all; the open #163 on leftover hashing in fact records that searches for pairwise independence on this track return nothing, and the nearest randomization work, such as the shifting argument in #168, counts accepting sets rather than building a sample space. No statement, definition or proof from any track submission is used here (no dependencies). What the track gains is the reusable derandomization ground floor with the optimality proved in the same statement: a lower bound over arbitrary finite types, a construction shown to meet it exactly, and an algorithmic consequence with an exact count rather than an expectation.",
+  "limitations": "Pairwise independence only: no k-wise independence for larger k, no pseudorandom generator, and no complexity class (BPP, RP, P) is formalized, so nothing here is a derandomization of a class. The lower bound is for exactly fair, exactly uncorrelated signs on a nonempty finite space, not for approximate or biased families. No running time is claimed: bestSeed is defined by scanning the finite seed space as a list, and what is proved is its maximality and the exact total cut, not a machine cost or a polynomial-time bound. Vertices are the vectors themselves and an edge is an ordered pair with distinct ends, so loops are excluded explicitly and labelling the vertices of an abstract graph by distinct vectors, like any graph interface, is left to the user; cutting at least half of all edges is proved, with no optimum or approximation ratio defined.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0885-064X(89)90015-0",
+      "relationship": "Chor, B. and Goldreich, O. (1989), On the power of two-point based sampling, Journal of Complexity 5(1), 96-106: the classical small sample space of pairwise-independent points behind this construction."
+    },
+    {
+      "reference": "https://doi.org/10.1561/0400000009",
+      "relationship": "Luby, M. and Wigderson, A., Pairwise independence and derandomization, Foundations and Trends in Theoretical Computer Science 1(4), 237-301: survey of the paradigm formalized here, small pairwise-independent sample spaces and derandomization by enumeration, including Max-Cut."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/163",
+      "relationship": "Open track work on leftover hashing, which records that pairwise independence is absent from this track; a different object, not used, no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/168",
+      "relationship": "Nearest credited randomization work on the track: Sipser-Gacs-Lautemann shifting of accepting sets; no sample space, lower bound or Max-Cut, not used, no dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0885-064X(89)90015-0",
+        "title": "On the power of two-point based sampling",
+        "authors": [
+          "Benny Chor",
+          "Oded Goldreich"
+        ],
+        "relationship": "Classical pairwise-independent sampling from a small sample space.",
+        "priority_evidence": "Journal of Complexity 5(1), 96-106, 1989."
+      },
+      {
+        "reference": "https://doi.org/10.1561/0400000009",
+        "title": "Pairwise independence and derandomization",
+        "authors": [
+          "Michael Luby",
+          "Avi Wigderson"
+        ],
+        "relationship": "Survey of pairwise independence, small sample spaces and derandomization by enumeration.",
+        "priority_evidence": "Foundations and Trends in Theoretical Computer Science 1(4), 237-301."
+      }
+    ],
+    "discovery_basis": "Classical arguments re-proved from the definitions in the artifact. The lower bound adjoins the constant function to the family, checks the resulting family is orthogonal with nonzero self inner products, and reads off linear independence in the space of rational functions on the sample space. Every count for the construction comes from one fact, that translating the seeds by a seed which flips a nonzero bit negates its sign sum, so fair and uncorrelated signs, the exact quarter fibres through a sign indicator, and the exact Max-Cut total all follow without kernels or ranks over the field with two elements. We audited the p-vs-np track on 2026-12-17 and found no pairwise-independent sample space or Max-Cut; no priority is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimal-pairwise-independent-sample-space.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimal-pairwise-independent-sample-space.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Pairwise-independent sample spaces and their derandomization uses are classical (Chor-Goldreich 1989; Luby-Wigderson), attributed above; no priority for them is claimed."
+  }
+}

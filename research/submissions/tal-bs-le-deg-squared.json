@@ -1,0 +1,105 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tal's bs ≤ deg² on pr-100's model, removing #174's factor 4: bs ≤ s⁴, D ≤ deg⁴ and D ≤ s⁸ with constant 1",
+  "claim": "TalBS.result works on pr-100's sens and unnormalized integer Fourier coefficients coefZ and on #154's decision trees DT ι (eval, depth), block flip bflip, block-sensitivity bound BS f b (no input has more than b pairwise disjoint blocks B with f (bflip B x) ≠ f x) and degree bound DegLE f d (every S with coefZ f S ≠ 0 has |S| ≤ d), for every finite linearly ordered ι : Type and f : (ι → Bool) → Bool. (1) If DegLE f d, then BS f (d²) (Tal's bs ≤ deg²). (2) If DegLE f d, some t : DT ι with t.eval x = f x for all x has depth ≤ d⁴. (3) If sens f x ≤ s for every x, then BS f (s⁴) (Huang's bs ≤ s⁴ with constant 1). (4) If sens f x ≤ s for every x, some such tree has depth ≤ s⁸. (5) For every d : ℕ and p : ℚ[X] with natDegree p ≤ d, p(0) = 0 and 0 ≤ p(u) ≤ 1 for all rational u ∈ [0,1], |coeff p 1| = |p'(0)| ≤ d² (the one-sided, p(0) = 0 case of A. Markov's classical sharp endpoint inequality; equality for (1 − T_d(1 − 2u))/2). Method for (5), a small adaptation of Tal's amplification by composition: the k-fold self-composition p ∘ ⋯ ∘ p still maps [0,1] into [0,1] and fixes 0, has degree ≤ d^k and linear coefficient p'(0)^k (linear coefficients multiply when the inner constant term is 0). #174's discrete endpoint Markov bound (its result part 5, |c_1| ≤ 8n² from values at k²/n²) applied to it gives |p'(0)|^k ≤ 8·d^(2k) for every k; if |p'(0)| = d²(1 + t) with t > 0, Bernoulli's inequality (1 + t)^k ≥ 1 + kt and an Archimedean choice of k > 7/t give a contradiction. Method for (1): #174's block polynomial Φ(u) = Σ_S coefZ f S·χ_S(x)·∏_j (1 + u·(ε_j(S) − 1)) is built as an element of ℚ[X] of degree ≤ d (from #174's card_le); with κ = 2^|ι|·(−1)^(f x), q(u) = 1/2 − Φ(u)/(2κ) maps [0,1] into [0,1] (#174's phi_abs), q(0) = 0 (#174's inv) and q'(0) = b (#174's L_phi read through its exact derivative rule L, key), so (5) gives b ≤ d²; degree 0 uses #174's bs_zero. (3) feeds pr-100's HuangSens.result.2 (deg ≤ s²) into (1); (2) and (4) feed (1) and (3) into #154's D ≤ bs·deg² and D ≤ bs·s⁴. No Chebyshev polynomials are used.",
+  "novelty": "#174's limitations say \"The constants are 4·deg², 4·s⁴, 4·s⁸ and 4·d⁴, against the published bs ≤ 2·deg² (Nisan–Szegedy) and bs ≤ deg² (Tal)\". This record proves the constants 1: bs ≤ deg², bs ≤ s⁴, D ≤ deg⁴ and D ≤ s⁸ on pr-100's coefZ and #154's BS and DT. No credited record or open PR states bs ≤ deg². The argument is Tal's (ITCS 2013): he composes the Boolean function with itself, uses bs(f^(k)) ≥ bs(f)^k and deg(f^(k)) ≤ deg(f)^k, applies Nisan–Szegedy's bound and lets k → ∞; the amplification-by-composition idea is his. The only change here is a small adaptation: the univariate block polynomial is composed with itself instead of the Boolean function, so #174's 8n² endpoint bound is amplified to d² (part 5) and no composed Boolean functions or Chebyshev polynomials (unavailable under pr-100's imports, as #174 notes) are needed. Part (5) is the one-sided (p(0) = 0) case of A. Markov's sharp endpoint inequality, which is classical, not new. #174's block polynomial, derivative rule and Markov bound and #154's depth bounds are used as dependencies, not re-proved. The theorems are Tal's (2013), Nisan–Szegedy's (1994), Huang's (2019) and Markov's; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "A. Tal, Properties and applications of Boolean function composition, ITCS 2013, 441–454, https://doi.org/10.1145/2422436.2422485",
+      "relationship": "Source of bs(f) ≤ deg(f)², proved by composing f with itself (bs(f^(k)) ≥ bs(f)^k, deg(f^(k)) ≤ deg(f)^k), applying Nisan–Szegedy and letting k → ∞; part (1) formalizes it, composing the univariate block polynomial instead of f (a small adaptation)."
+    },
+    {
+      "reference": "N. Nisan, M. Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4 (1994) 301–313, https://doi.org/10.1007/BF01263419",
+      "relationship": "Source of bs(f) ≤ 2·deg(f)² and of the block symmetrization, formalized with constant 4 in #174 and used here through it."
+    },
+    {
+      "reference": "H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Annals of Mathematics 190(3) (2019) 949–955, https://doi.org/10.4007/annals.2019.190.3.6",
+      "relationship": "deg ≤ s², formalized in pr-100; with part (1) it gives bs ≤ s⁴ (part 3) and D ≤ s⁸ (part 4)."
+    },
+    {
+      "reference": "Accepted track contribution pr-174-f9008388b389-1fbcf93a7bb9 (nisan-szegedy-bs-deg, PR #174)",
+      "relationship": "Imported formal dependency: its block polynomial lemmas and its discrete Markov bound (result part 5) are used. Its limitations name the constants 4·deg², 4·s⁴, 4·s⁸, 4·d⁴ against Tal's bs ≤ deg²; this record removes the factor 4."
+    },
+    {
+      "reference": "Accepted track contribution pr-154-8d6e283f9826-3820b8b0d134 (nisan-smolensky-depth-bs-degree, PR #154)",
+      "relationship": "Imported formal dependency: DT, bflip, BS, DegLE and NisanSmol.result (D ≤ bs·s⁴, D ≤ bs·deg²) are used."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "Imported formal dependency: sens, coefZ and HuangSens.result part (2) (deg ≤ s²) are used."
+    }
+  ],
+  "research_direction": "Boolean-function complexity on pr-100's Fourier model: block sensitivity and depth versus degree and sensitivity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/2422436.2422485",
+        "title": "Properties and applications of Boolean function composition",
+        "authors": [
+          "Avishay Tal"
+        ],
+        "relationship": "Source of bs ≤ deg² and of the amplification by self-composition that removes Nisan–Szegedy's constant; adapted here to the univariate block polynomial.",
+        "priority_evidence": "Published in the Proceedings of the 4th Conference on Innovations in Theoretical Computer Science (ITCS 2013), pages 441–454."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01263419",
+        "title": "On the degree of Boolean functions as real polynomials",
+        "authors": [
+          "Noam Nisan",
+          "Mario Szegedy"
+        ],
+        "relationship": "Source of bs ≤ 2·deg² and the block symmetrization, used through #174.",
+        "priority_evidence": "Published in Computational Complexity 4(4), 1994, pages 301–313."
+      },
+      {
+        "reference": "https://doi.org/10.4007/annals.2019.190.3.6",
+        "title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
+        "authors": [
+          "Hao Huang"
+        ],
+        "relationship": "deg ≤ s², used through pr-100 to obtain bs ≤ s⁴ and D ≤ s⁸.",
+        "priority_evidence": "Published in Annals of Mathematics 190(3), 2019, pages 949–955."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/174",
+        "title": "Nisan–Szegedy bs ≤ 4·deg² on pr-100's model, so D(f) ≤ 4·s(f)⁸ with Huang and #154: decision-tree depth is polynomial in sensitivity",
+        "authors": [
+          "filipmm (pr-174)"
+        ],
+        "relationship": "Supplies the block polynomial, its derivative rule and the discrete Markov bound 8n² that the self-composition sharpens to d².",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #174), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np and the open and closed pull requests were read. #174's limitations and prior art name Tal's bs ≤ deg² as not formalized (constants 4·deg², 4·s⁴, 4·s⁸, 4·d⁴), and no credited record or pull request mentioning Tal proves it. No search for external proof-assistant formalizations was made. The proof was written against #174's, #154's and pr-100's exact sources and checked in the pinned Lean image; TalBS.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tal-bs-le-deg-squared.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tal-bs-le-deg-squared.json --lean (dependencies pr-174, pr-154 and pr-100 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-174-f9008388b389-1fbcf93a7bb9",
+      "use": "Part (5) applies the selected theorem's Markov bound NisanSzeg.result.2.2.2.2 (|c_1| ≤ 8n² from values at k²/n²) to every self-composition of p. Part (1) builds #174's Phi as a polynomial in ℚ[X] and uses its lemmas L_phi, phi_abs, bs_zero, key, card_le, inv and pm_abs (with the definitions Phi, P, pm, chi, eps, L, gm, nd).",
+      "importance": "Essential: the block polynomial, its bound on [0,1], its derivative at 0 and the 8n² Markov bound are #174's; this record removes the factor 4 from its bounds."
+    },
+    {
+      "id": "pr-154-8d6e283f9826-3820b8b0d134",
+      "use": "Parts (1)–(4) are stated in #154's DegLE, BS, bflip and DT. NisanSmol.result.2.1 turns BS f (d²) into a tree of depth ≤ d⁴ (part 2); NisanSmol.result.1 turns BS f (s⁴) into a tree of depth ≤ s⁸ (part 4).",
+      "importance": "Essential for parts (2) and (4): the decision trees and the depth-from-bs argument are #154's; parts (1) and (3) use its definitions."
+    },
+    {
+      "id": "pr-100-f00890bc0bec-518c92bf74e1",
+      "use": "Part (3) applies HuangSens.result.2 (deg ≤ s²) to every S with coefZ f S ≠ 0 to get |S| ≤ s², then part (1). DegLE and #174's polynomial are in pr-100's coefZ, and parts (3) and (4) in its sens.",
+      "importance": "Essential for parts (3) and (4): the Fourier model, sensitivity and deg ≤ s² are pr-100's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorems are Tal's, Nisan–Szegedy's, Huang's and (part 5) A. Markov's, and the amplification-by-composition idea is Tal's; the Fourier model and deg ≤ s² are pr-100's, the decision trees and D ≤ bs·deg² are #154's, the block polynomial and the 8n² Markov bound are #174's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Part (5) is only the endpoint form at 0, over ℚ, for polynomials with p(0) = 0 (needed for self-composition); Markov's inequality at interior points, its 2n² form on [−1,1] and the equality case (1 − T_d(1 − 2u))/2 are not formalized, since Chebyshev polynomials are not available under pr-100's imports. Part (5) does not supersede #174's node-based part (5), which needs only values at the nodes k²/n² and no p(0) = 0, so #174's gap \"its 8n² is a factor 4 above Markov's 2n² on [0,1]\" is only partly closed. Tal's general composition results (e.g. bs and deg under Boolean composition) are not formalized; the amplification is done only on the univariate polynomial. The depth bounds inherit #154's D ≤ bs·deg², not Midrijanis's sharper D ≤ bs·deg (which would give D ≤ deg³ and D ≤ s⁶), so the exponents are not the best known. Degree, block sensitivity and depth appear as bounds (DegLE, BS, a tree of bounded depth), not as minimized functions. No bridge is proved to pr-129's ℕ-indexed BS and decision trees. The official verifier check has not yet run on the submitted artifact."
+}

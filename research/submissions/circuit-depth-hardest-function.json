@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Depth of the hardest n-variable function on pr-102's circuits: n − log₂log₂ n − O(1) ≤ worst-case depth ≤ n + ⌈log₂ n⌉",
+  "claim": "CircuitDepth.result works on pr-102's straight-line circuits (Op, Circ n s, eval; any of the 16 binary operations per gate), imported through pr-150. It adds depth C, the depth of the output wire under dvals: inputs, and reads of wires not yet computed (which pr-102's vals evaluates as the constant false), have depth 0, and each gate has depth one more than the deeper of its two inputs. Writing D(f) for the least depth of a circuit computing f, the result brackets max over f of D(f) between n − log₂log₂ n − O(1) and n + ⌈log₂ n⌉. Conjuncts: (1) pr-150's bound, restated: for n ≥ 1024 some f has no circuit of at most 2ⁿ/n gates (ShannonSharp.result part 5). (2) Unfolding: for n ≥ 1 every circuit C has an equivalent circuit C' with fewer than 2^(depth C) gates and depth C' ≤ depth C (the circuit is unfolded into a formula whose leaves are inputs, with not-yet-computed reads masked to false inside the reading gate's operation, then compiled back one gate per node). (3) Upper bound: for n ≥ 1, k ≥ 1 and n ≤ 2^k, every f : (Fin n → Bool) → Bool has a circuit of depth ≤ n + k, so depth ≤ n + ⌈log₂ n⌉ for n ≥ 2. The circuit is a DNF: an OR tree of depth n over all 2ⁿ points a, whose leaf for a is the term [x = a] if f(a) = 1 and a constant-false gate otherwise, each term a balanced AND tree of depth k whose bottom gates absorb two literals x_i = a_i each, compiled by a depth-preserving formula-to-circuit compiler. (4) Size route: for n ≥ 1024 some f has 2ⁿ < n·2^(depth C) for every circuit C computing it, i.e. depth > n − log₂ n; from (1) and (2). (5) Counting route: if n ≥ 1, 16n ≤ 2^m and m·2^d ≤ 2ⁿ, some f has depth C > d for every circuit C computing it. Formulas of depth ≤ d with input leaves compute at most (16n)^(2^d)/16 functions, fewer than 2^(2ⁿ); with m = ⌈log₂ n⌉ + 4 this gives worst-case depth ≥ n − log₂(⌈log₂ n⌉ + 4), i.e. n − log₂log₂ n − O(1). (5) is sharper than (4) and does not use pr-150.",
+  "novelty": "pr-137's limitations end: \"Depth is not bounded.\" pr-145 (ours, Lupanov's bound) says the same. No credited record defines circuit depth on pr-102's model or bounds the depth of any function there; the depth results on the ledger concern pr-101's formulas (#161, Spira balancing), communication protocols and decision trees. New here: the depth measure dvals/depth on pr-102's circuits, the unfolding lemma (2), a depth-preserving compiler from formulas to pr-102's circuits, the DNF construction (3) and the depth-indexed formula count (5). Together they bracket the worst-case depth between n − log₂log₂ n − O(1) and n + ⌈log₂ n⌉. Conjunct (1) is a restatement of pr-150's credited bound. Conjunct (4) is the size route through pr-150 and gives only n − log₂ n; the sharper lower bound (5) is a separate count that does not use pr-150. Both bounds are classical: the lower bound is Riordan–Shannon-style formula counting, and the DNF bound is textbook. Sharper upper bounds exist (McColl–Paterson n + 1, Gashkov n − log₂log₂ n + O(1)) and are not formalized. No priority is claimed; the contribution is the kernel-checked formalization on the track's circuit model.",
+  "prior_art": [
+    {
+      "reference": "J. Riordan, C. E. Shannon, The number of two-terminal series-parallel networks, Journal of Mathematics and Physics 21(1–4) (1942) 83–93, https://doi.org/10.1002/sapm194221183",
+      "relationship": "Counting formulas to show most functions need large formulas, hence large depth; conjunct (5) is a depth-indexed version of this count."
+    },
+    {
+      "reference": "W. F. McColl, M. S. Paterson, The depth of all Boolean functions, SIAM Journal on Computing 6(2) (1977) 373–380, https://doi.org/10.1137/0206026",
+      "relationship": "Every n-variable function has depth ≤ n + 1 over a complete binary basis. Not formalized; this record proves only n + ⌈log₂ n⌉."
+    },
+    {
+      "reference": "P. M. Spira, On time-hardware complexity tradeoffs for Boolean functions, Proc. 4th Hawaii International Symposium on System Sciences (1971) 525–527",
+      "relationship": "Formula size versus depth (balancing); formalized for pr-101's De Morgan formulas in #161. Not used here: the upper bound (3) comes from a DNF, not from balancing."
+    },
+    {
+      "reference": "Accepted track contribution pr-150-035b870bf1ba-428e48e5922d (shannon-sharp-lower-bound, PR #150), ours",
+      "relationship": "Imported formal dependency: its 2ⁿ/n size bound (ShannonSharp.result part 5) is conjunct (1) and, with the unfolding lemma, gives conjunct (4)."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102), by @MuncleUscles",
+      "relationship": "Circuit model Op, Circ, vals, eval and vals_succ, imported through pr-150."
+    },
+    {
+      "reference": "Accepted track contribution pr-137-e6d2ef41d24b-3cffcc3f2a71 (circuit-upper-bound-2n-over-n, PR #137), ours",
+      "relationship": "Size upper bound 24·2ⁿ/n on pr-102's model; its limitations state \"Depth is not bounded.\" Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-145-0456459648fd-c61b8d13ed0d (lupanov-sharp-circuit-bound, PR #145), ours",
+      "relationship": "Lupanov's (1 + O(log n / n))·2ⁿ/n size bound; its limitations also state \"Depth is not bounded.\" Not imported."
+    }
+  ],
+  "research_direction": "Circuit complexity of the hardest Boolean function on the track's model: worst-case depth",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/sapm194221183",
+        "title": "The Number of Two-Terminal Series-Parallel Networks",
+        "authors": [
+          "John Riordan",
+          "C. E. Shannon"
+        ],
+        "relationship": "Formula-counting argument behind the depth lower bound (5).",
+        "priority_evidence": "Published in Journal of Mathematics and Physics 21(1–4), 1942, pages 83–93."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0206026",
+        "title": "The Depth of All Boolean Functions",
+        "authors": [
+          "W. F. McColl",
+          "M. S. Paterson"
+        ],
+        "relationship": "Reference for the sharper n + 1 upper bound, not formalized here.",
+        "priority_evidence": "Published in SIAM Journal on Computing 6(2), 1977, pages 373–380."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/150",
+        "title": "Sharp Shannon bound: some function needs more than 2ⁿ/n gates, on pr-102's model",
+        "authors": [
+          "filipmm (pr-150)"
+        ],
+        "relationship": "Supplies the imported size lower bound used in conjuncts (1) and (4), and through it pr-102's circuit model.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #150), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/137",
+        "title": "Every Boolean function of n variables has a circuit with at most 24·2ⁿ/n gates, so Shannon's 2ⁿ/(4n) bound is tight up to a constant factor",
+        "authors": [
+          "filipmm (pr-137)"
+        ],
+        "relationship": "Names the gap \"Depth is not bounded.\" closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #137), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 the records on the research branch of MuncleUscles/p-vs-np were read; pr-137 and pr-145 state that depth is not bounded, and no record defines depth on pr-102's circuits. A search of all pull requests (open and closed) for depth found formula, decision-tree, protocol and monotone threshold depth results (#99, #101, #104, #107, #108, #117, #118, #141, #154, #161, #180) but none on pr-102's circuits, and no open PR overlaps. No search for external proof-assistant formalizations was made. The proof was written against pr-150's and pr-102's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/circuit-depth-hardest-function.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/circuit-depth-hardest-function.json --lean (dependency pr-150, and through it pr-102, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-150-035b870bf1ba-428e48e5922d",
+      "use": "ShannonSharp.result part 5 (for n ≥ 1024 some f has no circuit of at most 2ⁿ/n gates) is cited first, as conjunct (1), and again in depth_lower, where with the unfolding lemma it gives conjunct (4). pr-102's Op, Circ, vals, eval and vals_succ, in pr-150's dependency closure, are the circuit model of the whole statement.",
+      "importance": "Supporting, not essential: it supplies the circuit model and the size route (4) to a depth lower bound of n − log₂ n. The sharper lower bound (5) and the upper bound (3) do not use its theorem, and conjunct (1) only restates it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The counting lower bound follows Riordan and Shannon and the DNF upper bound is textbook; the circuit model is pr-102's and the 2ⁿ/n size bound pr-150's. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical bounds; no new mathematics and no P-versus-NP consequence is claimed, and no explicit function is shown to need large depth (the lower bounds are counting arguments). The upper bound is n + ⌈log₂ n⌉; the classical upper bounds of McColl–Paterson (n + 1) and Gashkov (n − log₂log₂ n + O(1)) are not formalized, so a gap of about log₂ n + log₂log₂ n remains between the proved bounds. Side conditions: (2), (3) and (5) need n ≥ 1, (3) needs k ≥ 1 (so for n = 1 only depth ≤ 2 is stated), and (4) needs n ≥ 1024. Depth convention: inputs and reads of wires not yet computed, which pr-102 evaluates as the constant false, are depth-0 leaves, and depth counts only the output wire's ancestors; the unfolding folds such reads into the reading gate's operation, so the convention does not affect the bounds. Conjunct (1) restates pr-150 and (4) is weaker than (5). Depth and size are not bounded simultaneously: the DNF circuit has on the order of 2ⁿ·n gates. The circuits come from existence proofs. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, assembled like the verifier, and CircuitDepth.result depends only on propext, Classical.choice and Quot.sound."
+}

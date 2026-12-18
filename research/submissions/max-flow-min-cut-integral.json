@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Integral max-flow min-cut with the augmenting-path criterion, exactly",
+  "research_direction": "Polynomial-time certificates: integral network flows, cut duality and augmenting paths",
+  "claim": "One kernel-checked statement proves the max-flow min-cut theorem for every finite vertex set, every distinct source and sink, and every nonnegative integer capacity function, in the skew-symmetric model: a flow respects every capacity, is antisymmetric, and conserves net outflow away from the source and sink; the value is the net outflow at the source and a cut is a vertex set containing the source and not the sink, priced by the capacities crossing it. Five parts. (1) Weak duality with no slack hidden in the model: every flow value is at most every cut capacity, because the value equals the net flow across any cut exactly. (2) Strong duality with both optima attained by the same pair: there are an integral flow and a cut of equal value, the flow is at least as good as every flow, the cut at most as expensive as every cut, and the same optimum is also given in directed form, a nonnegative function within every capacity whose outflow minus inflow is the net outflow at every vertex. Integrality is not a rounding corollary: flows, capacities and values are integers throughout. (3) The augmenting-path step: whenever the sink is reachable from the source in the residual digraph (edges with flow strictly below capacity), some flow has value exactly one more, built by pushing one unit along a simple residual path. (4) The stopping criterion as a certificate: whenever the sink is not residually reachable, the residually reachable set itself is a cut whose capacity equals the flow value, so that flow is optimal; optimality therefore always has a cut witness of the same size, the NP-and-coNP style certificate pair for this problem. (5) Non-vacuity at full generality: some flow attains the direct source-sink capacity, so the optimum is never the empty statement that zero is feasible.",
+  "novelty": "We audited the track live on 2026-12-18: all 107 submissions on the research branch, the open pull requests including #190 (small-bias spaces), and every earlier PR title. No credited record or open PR contains a network flow, a cut capacity, an augmenting path or flow-cut duality; the word cut on the track is resolution cut width and cutting planes (#92, #125, #153), and matching appears only as the permanent count in open #142, with no flow model to reduce it to. The track prices hardness heavily - resolution, formulas, decision trees, communication - while the classical exact duality that puts a central combinatorial optimization problem in P with certificates on both sides was missing entirely. This record supplies that model from the definitions: residual reachability, simple paths extracted from reachability, unit augmentation that touches only path edges, a finite feasible set so a maximum is attained, and the reachable set as the tight cut. The mathematics is Ford and Fulkerson's (1956) and no priority is claimed; the contribution is the kernel-checked integral package - weak and strong duality, both optima, the directed form, the augmenting-path step and the stopping certificate - as one statement later records can build matching, disjoint paths or LP-style duality on.",
+  "limitations": "A formalization of a classical theorem; no P-versus-NP consequence is claimed and no complexity class, Turing machine or running time is formalized, so 'in P' is argued in text only: unit augmentation proves progress by exactly one per reachable step, but no iteration count, capacity-scaling, shortest-augmenting-path (Edmonds-Karp) or Dinic bound is proved, and with large capacities unit steps are only pseudo-polynomial. Capacities are nonnegative integers on a complete finite vertex set (absent edges are capacity zero); real or rational capacities, lower bounds, costs, multi-commodity flow and general linear-program duality are not formalized. The applications that make flow central - bipartite matching and Konig's theorem, Hall's condition, Menger's theorem, edge-disjoint paths - are not conjuncts here, and open #142's permanent is not connected to this model. Existence of a maximum uses finiteness of the integral feasible set rather than running an algorithm, reachability is an inductive proposition rather than a computed search, and no credited declarations are imported, so this is a new model on the track, not an extension of an earlier record's definitions.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.4153/CJM-1956-045-5",
+      "relationship": "Ford, L. R. Jr. and Fulkerson, D. R. (1956), Maximal flow through a network, Canadian Journal of Mathematics 8, 399-404: the max-flow min-cut theorem and the augmenting-path method formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/142",
+      "relationship": "Open track PR on Ryser's permanent formula and perfect-matching counts; matching without a flow model. Not imported, no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/92",
+      "relationship": "Credited cutting-planes refutation of PHP; the nearest 'cut' record on the track, a proof system rather than network cuts. Not imported."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.4153/CJM-1956-045-5",
+        "title": "Maximal flow through a network",
+        "authors": [
+          "L. R. Ford Jr.",
+          "D. R. Fulkerson"
+        ],
+        "relationship": "Origin of the max-flow min-cut theorem and residual augmenting paths.",
+        "priority_evidence": "Canadian Journal of Mathematics 8, 399-404, 1956."
+      }
+    ],
+    "discovery_basis": "Classical argument proved from the definitions in the artifact. The value of a flow equals its net crossing of any cut because internal edges cancel by antisymmetry; reachability in the residual digraph is refined to a simple path, one unit pushed along it changes only path edges and raises the value by exactly one; the integral feasible set is finite, so a maximum exists, its sink cannot be residually reachable, and the reachable set is then a cut every crossing edge of which is saturated. We audited the p-vs-np track on 2026-12-18 - 107 submissions, the open pull requests and all earlier PR titles - and found no flow or cut-capacity model; no priority is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/max-flow-min-cut-integral.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/max-flow-min-cut-integral.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. The max-flow min-cut theorem and augmenting paths are Ford and Fulkerson's (1956), attributed above; no priority for them is claimed."
+  }
+}

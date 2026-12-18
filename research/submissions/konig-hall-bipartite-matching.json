@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Konig and Hall: bipartite matching equals vertex cover",
+  "research_direction": "Polynomial-time certificates: bipartite matching, vertex cover and Hall deficiency",
+  "claim": "One kernel-checked statement proves the Konig-Hall package for every pair of finite types and every Boolean bipartite adjacency r, where a matching is a finset of edges pairwise disjoint in both coordinates, a vertex cover is a pair of left and right finsets meeting every edge, and nbr S is the neighbour set of a left finset S. Six parts. (1) Weak duality: every matching has at most as many edges as every vertex cover has vertices. (2) Strong duality with both optima attained by one pair and the defect formula: there are a matching M, a cover (A,B) and a left set X of maximum Hall deficiency |X|-|nbr X| such that |M| = |A|+|B|, M is at least as large as every matching, (A,B) is at most as large as every cover, and |M| = |left side| - (|X|-|nbr X|) exactly, so the shortfall from saturating the left side is precisely the largest deficiency. (3) Hall's criterion in matching form: a matching saturating every left vertex exists if and only if |S| <= |nbr S| for every left finset S. (4) Necessity in function form: an injective choice of neighbours forces Hall's condition. (5) Sufficiency in function form when the right type is nonempty: Hall's condition gives an injective f with r a (f a) for every a. (6) Perfect matchings: when the two sides have equal cardinality and Hall's condition holds, some matching saturates both sides. The proof is Hall induction with the tight-set split, then the maximum-deficiency set is matched on both sides of its neighbourhood; no credited declarations and no Mathlib Hall theorem are imported.",
+  "novelty": "This closes a gap named in writing on the track. PR #191 (integral max-flow min-cut, credited 2026-12-18) states in its limitations that 'the applications that make flow central - bipartite matching and Konig's theorem, Hall's condition, Menger's theorem, edge-disjoint paths - are not conjuncts here', and its judge repeated that the flow model provides foundations 'for later matching and disjoint-path developments, although those applications are not proved here'. We audited the track live on 2026-12-18: all 108 submissions on the research branch at 8b218ce, the titles of all 191 pull requests in every state, and the patches of the 19 open pull requests. The only mention of Konig or Hall anywhere is #191's limitation just quoted. The nearest records do not contain this model: open #142 counts perfect matchings through Ryser's permanent formula without a matching or cover notion, open #58 encodes threshold vertex covers of a general graph as a CNF, open #143 cites isolation-based matching algorithms without proving them, and #171 treats vertex cover only as the size-two case of hitting set, with no graph type. What is new here is the bipartite matching/vertex-cover model itself with weak and strong duality, both optima attained, the maximum-deficiency formula for the optimum, and Hall's criterion in both matching and injective-function form, as one statement later records can build augmenting-path algorithms, Menger or Dilworth arguments on. The mathematics is Konig's (1931) and Hall's (1935), attributed below; Mathlib already contains Hall's marriage theorem (Fintype.all_card_le_filter_rel_iff_exists_injective), which is not imported here, and we found no bipartite Konig or vertex-cover theorem in the pinned Mathlib source. No priority for the classical theorems is claimed.",
+  "limitations": "A formalization of classical theorems; no P-versus-NP consequence is claimed and no complexity class, Turing machine or running time is formalized, so 'bipartite matching and vertex cover are in P' is argued in text only: the Hall induction and the maximum-deficiency choice are classical existence arguments, not an augmenting-path or Hopcroft-Karp algorithm, and no iteration count is proved. The equality is bipartite only; for general graphs minimum vertex cover is NP-complete (cited in #58 and #171, not proved here) and can exceed maximum matching. Adjacency is a Boolean function between finite types; weighted matching and Egervary's theorem, fractional matching and cover LP duality, Menger's theorem, edge-disjoint paths and Dilworth decomposition are not formalized, and open #142's permanent count is not connected to this model. Hall's theorem exists in Mathlib and is reproved here in matching form rather than imported, because the record's content is the Konig duality and deficiency formula on this model; no credited declarations are imported, so this is a new model on the track, not an extension of #191's flow definitions, and the flow reduction of matching is argued in text, not proved as one statement.",
+  "prior_art": [
+    {
+      "reference": "https://ar5iv.labs.arxiv.org/html/2009.03780",
+      "relationship": "Konig, D. (1931), Graphok es matrixok, Matematikai es Fizikai Lapok 38 (translation: Graphs and matrices): minimum vertex cover equals maximum matching in a bipartite graph, formalized here."
+    },
+    {
+      "reference": "https://doi.org/10.1112/jlms/s1-10.37.26",
+      "relationship": "Hall, P. (1935), On representatives of subsets, Journal of the London Mathematical Society 10, 26-30: the neighbour condition for distinct representatives, formalized here in matching and function form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/191",
+      "relationship": "Credited integral max-flow min-cut record whose limitations name bipartite matching, Konig's theorem and Hall's condition as not conjuncts; this record closes that named gap. Not imported, no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/142",
+      "relationship": "Open Ryser permanent record counting perfect matchings of a 0-1 matrix; no matching, cover or Hall model. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/58",
+      "relationship": "Open threshold vertex-cover CNF record for general graphs; not the bipartite Konig equality. Not imported."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://ar5iv.labs.arxiv.org/html/2009.03780",
+        "title": "Graphs and matrices (translation of Graphok es matrixok)",
+        "authors": [
+          "Denes Konig"
+        ],
+        "relationship": "Origin of the bipartite matching/vertex-cover equality.",
+        "priority_evidence": "Matematikai es Fizikai Lapok 38, 1931."
+      },
+      {
+        "reference": "https://doi.org/10.1112/jlms/s1-10.37.26",
+        "title": "On representatives of subsets",
+        "authors": [
+          "Philip Hall"
+        ],
+        "relationship": "Origin of Hall's neighbour condition.",
+        "priority_evidence": "Journal of the London Mathematical Society 10, 26-30, 1935."
+      }
+    ],
+    "discovery_basis": "Classical argument proved from the definitions in the artifact. Hall's theorem is proved by induction on the left set: a tight proper subset is matched inside its neighbourhood and the remainder outside it, and with no tight subset one vertex and one neighbour are removed under strict Hall inequalities. For Konig, a left set X of maximum deficiency |X|-|nbr X| is chosen; Hall saturates the complement of X into the complement of nbr X and saturates nbr X from inside X, the two matchings are disjoint, and their union has the same size as the cover (complement of X, nbr X), which also gives the defect formula. We audited the p-vs-np track on 2026-12-18 - 108 submissions, all 191 PR titles and the 19 open PR patches - and found Konig and Hall mentioned only as a named gap in #191; no priority is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/konig-hall-bipartite-matching.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/konig-hall-bipartite-matching.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Konig's theorem (1931) and Hall's theorem (1935) are attributed above; no priority for them is claimed."
+  }
+}

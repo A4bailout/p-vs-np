@@ -1,0 +1,107 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tree-like resolution of PHP^{n+1}_n has refutations with fewer than 3(2n+1)·n! nodes, so with #186's lower bound its size is 2^Θ(n log n)",
+  "claim": "PhpUp.result n is stated on pr-92's definitions: variables X n = P n × H n (pigeons P n = Fin (n+1), holes H n = Fin n), list clauses L, the PHP^{n+1}_n clause set Ax n (pigeon clauses pigCl and hole clauses holeCl) and tree-like resolution TR with size counted as in pr-92 (axiom leaf 1, resolution step sP + sQ + 1, premises allowed to be weakenings). For every n: (1) every tree-like refutation TR (Ax n) [] s has (⌊n/2⌋+1)^(n−⌊n/2⌋) ≤ s (#186's PhpAsym.result part 4, cited first); (2) every such refutation has 2^n ≤ s (pr-92's PhpCp.result part 1); (3) there is a tree-like refutation TR (Ax n) [] s with s + (2n+1) ≤ 3(2n+1)·n!; (4) there is a minimum-size tree-like refutation, of size s ≤ t for every refutation of size t, and it satisfies 2^n ≤ s, (⌊n/2⌋+1)^(n−⌊n/2⌋) ≤ s and s ≤ 3(2n+1)·n! − (2n+1). So the minimum tree-like refutation size of PHP^{n+1}_n is 2^Θ(n log n): log₂ s lies between about ½·n·log₂(n/2) and n·log₂ n. Method: the pigeon-by-pigeon search tree. At pigeon i, with the set U of holes taken by earlier pigeons, query x_{i,0}, …, x_{i,n−1} in order: answer true on a taken hole closes the branch with the hole clause of that hole and the earlier pigeon holding it; answer true on a free hole moves to pigeon i+1 with that hole added to U; all answers false close the branch with pigeon i's clause. Each node is labelled with the negation of its path, and the invariant Sub n C B (some subclause of C has a TR derivation with at most B nodes) uses the weakening built into pr-92's resolution rule. With k = n − i free holes the size obeys Bd 0 = 2n+1 and Bd (k+1) = 2n+1 + (k+1)·Bd k (one scan of pigeon i costs at most 2n+1 nodes plus one subtree per free hole), and Bd k + (2n+1) ≤ 3(2n+1)·k! by induction (Σ_{j≤k} k!/j! < 3·k!). Part (4) takes the least size by Nat.find. No general completeness theorem for TR is proved; the refutation is this explicit bounded construction.",
+  "novelty": "#186 (ours) states in its limitations: \"Only a lower bound: no 2^O(n log n) tree-like upper bound for PHP is formalized, so tightness is not proved; the exponent in part (4) is about ½·n·log₂(n/2), constants not optimized.\" #134 (ours) states: \"Tree-like size, regular resolution, the weak pigeonhole principle and other calculi are not treated.\" pr-92 gives only 2^n ≤ s. This record supplies the missing upper bound on the same model: an explicit tree-like refutation with fewer than 3(2n+1)·n! = 2^O(n log n) nodes in pr-92's TR measure, stated next to #186's and pr-92's lower bounds, so the minimum tree-like size of PHP^{n+1}_n is pinned to 2^Θ(n log n) (exponent between about ½·n·log₂ n and n·log₂ n). No credited record or open PR gives any tree-like upper bound for PHP: #134 and pr-131 are dag-like, and #158's tree-like upper bound is for torus Tseitin formulas in pr-88's measure. New relative to credited records: the subclause invariant Sub that turns a search tree into pr-92 TR derivations, the pigeon-by-pigeon scan lemma inner with its free-hole count, and the factorial size recurrence Bd. The upper bound itself is classical (Dantchev–Riis 2001 state that optimal tree resolution proofs of PHP have size 2^Θ(n log n); Beyersdorff–Galesi–Lauria 2010 recall that PHP needs tree-like refutations of size roughly n!, after Iwama–Miyazaki 1999). No priority is claimed; the contribution is the kernel-checked formalization on the track's definitions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-186-e33fdfcf9fab-10af5af2ba59 (php-treelike-asymmetric-delayer, PR #186), ours",
+      "relationship": "Imported formal dependency: its tree-like lower bound (⌊n/2⌋+1)^(n−⌊n/2⌋) (PhpAsym.result part 4) is part (1); its limitations name the missing 2^O(n log n) upper bound supplied here."
+    },
+    {
+      "reference": "Accepted track contribution pr-92-baf379318a6c-b92600943915 (php-cutting-planes-separation, PR #92), by @acastellana",
+      "relationship": "Imported formal dependency: X, P, H, L, Ax, pigCl, holeCl and TR are used, and its 2^n tree-like bound PhpCp.result part 1 is part (2)."
+    },
+    {
+      "reference": "Accepted track contribution pr-134-cd0204223b5e-775749182859 (php-resolution-upper-bound, PR #134), ours",
+      "relationship": "Dag-like refutation of PHP^{n+1}_n with at most 3(n+2)³·2^(n+1) lines on pr-93's encoding; its limitations leave tree-like size untreated. Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-158-3906a5f31547-29398cf5afaa (torus-tseitin-treelike-upper, PR #158), ours",
+      "relationship": "Analogous explicit search-tree upper bound for torus Tseitin formulas in pr-88's TR measure; a different formula and model, not imported."
+    },
+    {
+      "reference": "S. Dantchev, S. Riis, Tree resolution proofs of the weak pigeon-hole principle, CCC 2001, pp. 69–75, https://doi.org/10.1109/CCC.2001.933873",
+      "relationship": "States that optimal tree resolution proofs of PHP^m_n have size 2^Θ(n log n) for every m, which includes the upper bound formalized here for m = n+1. No priority is claimed."
+    },
+    {
+      "reference": "K. Iwama, S. Miyazaki, Tree-like resolution is superpolynomially slower than DAG-like resolution for the pigeonhole principle, ISAAC 1999, LNCS 1741, pp. 133–142, https://doi.org/10.1007/3-540-46632-0_14",
+      "relationship": "Classical 2^Ω(n log n) tree-like lower bound for PHP (formalized in #186), matched in order here."
+    },
+    {
+      "reference": "O. Beyersdorff, N. Galesi, M. Lauria, A lower bound for the pigeonhole principle in tree-like Resolution by asymmetric Prover–Delayer games, Information Processing Letters 110(23) (2010) 1074–1077, https://doi.org/10.1016/j.ipl.2010.09.007",
+      "relationship": "Recalls that PHP requires tree-like refutations of size roughly n! and calls 2^Ω(n log n) the optimal bound; its Delayer underlies #186."
+    }
+  ],
+  "research_direction": "Exact resolution complexity of the pigeonhole principle on the track: matching tree-like upper and lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/CCC.2001.933873",
+        "title": "Tree resolution proofs of the weak pigeon-hole principle",
+        "authors": [
+          "Stefan Dantchev",
+          "Søren Riis"
+        ],
+        "relationship": "States the 2^Θ(n log n) size of optimal tree resolution proofs of the pigeonhole principle, including the upper bound formalized here.",
+        "priority_evidence": "Published in Proceedings of the 16th Annual IEEE Conference on Computational Complexity, 2001, pages 69–75."
+      },
+      {
+        "reference": "https://doi.org/10.1007/3-540-46632-0_14",
+        "title": "Tree-Like Resolution Is Superpolynomially Slower Than DAG-Like Resolution for the Pigeonhole Principle",
+        "authors": [
+          "Kazuo Iwama",
+          "Shuichi Miyazaki"
+        ],
+        "relationship": "The 2^Ω(n log n) tree-like lower bound for PHP that the upper bound matches in order.",
+        "priority_evidence": "Published in Algorithms and Computation (ISAAC 1999), LNCS 1741, pages 133–142."
+      },
+      {
+        "reference": "https://doi.org/10.1016/j.ipl.2010.09.007",
+        "title": "A lower bound for the pigeonhole principle in tree-like Resolution by asymmetric Prover–Delayer games",
+        "authors": [
+          "Olaf Beyersdorff",
+          "Nicola Galesi",
+          "Massimo Lauria"
+        ],
+        "relationship": "Describes the tree-like size of PHP as roughly n! and the 2^Ω(n log n) bound as optimal; source of #186's Delayer.",
+        "priority_evidence": "Published in Information Processing Letters 110(23), 2010, pages 1074–1077."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/186",
+        "title": "Tree-like resolution of PHP^{n+1}_n needs (⌊n/2⌋+1)^(n−⌊n/2⌋) = 2^Ω(n log n) nodes, more than #134's dag-like line count for n ≥ 26",
+        "authors": [
+          "filipmm (pr-186)"
+        ],
+        "relationship": "Supplies the lower bound whose tightness is shown and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #186), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 the records on the research branch of MuncleUscles/p-vs-np were read; #186's limitations name the missing 2^O(n log n) tree-like upper bound for PHP and #134's leave tree-like size untreated. A search of all pull requests (open and closed) for pigeon, PHP, tree-like and factorial found #88, #89, #158 and #185 (tree-like bounds for Tseitin and pebbling formulas), #131 and #134 (dag-like PHP upper bounds), #182 and #186 (cutting-planes size and tree-like lower bound on pr-92); none gives a tree-like PHP upper bound, and no open PR overlaps. No search for external proof-assistant formalizations was made. The proof was written against pr-92's and pr-186's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/php-treelike-upper-factorial.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/php-treelike-upper-factorial.json --lean (dependencies pr-186 and pr-92 fetched by exact bundle hash; pr-186's own dependency is the same pr-92 bundle)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-186-e33fdfcf9fab-10af5af2ba59",
+      "use": "PhpAsym.result.2.2.2.1, the lower bound (⌊n/2⌋+1)^(n−⌊n/2⌋) ≤ s for every tree-like refutation, is part (1) and is applied to the minimum refutation in part (4).",
+      "importance": "Essential: it is the 2^Ω(n log n) lower bound whose tightness the new upper bound shows; without it the statement only gives 2^n ≤ s."
+    },
+    {
+      "id": "pr-92-baf379318a6c-b92600943915",
+      "use": "The statement uses its X, P, H, L, Ax and TR; the construction uses its clauses pigCl and holeCl, the TR constructors ax and res (whose premise condition allows weakening, used by the subclause invariant Sub). PhpCp.result.1 (2^n ≤ s) is part (2) and is applied to the minimum refutation in part (4).",
+      "importance": "Essential: every definition in the statement and the derivation system in which the refutation is built are pr-92's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The search-tree upper bound is classical (Dantchev–Riis; Iwama–Miyazaki); the model, the clauses and the 2^n bound are pr-92's; the 2^Ω(n log n) lower bound is #186's. No third-party code was copied."
+  },
+  "limitations": "A formalization; no new mathematics and no P-versus-NP consequence is claimed. Only the order 2^Θ(n log n) is matched: the exponents differ by about a factor 2 (lower bound (⌊n/2⌋+1)^(n−⌊n/2⌋), log₂ about ½·n·log₂(n/2); upper bound 3(2n+1)·n! − (2n+1), log₂ about n·log₂ n), and that gap is not closed. Constants are not optimized: for n = 1 the minimum is 5 nodes while the bound gives 6. The refutation is one explicit search tree; no general completeness theorem for pr-92's TR is proved, and regularity of the tree is not stated. Size counts axiom leaves with multiplicity, as in pr-92. Only PHP with n+1 pigeons and n holes on pr-92's encoding is covered; the weak pigeonhole principle, regular or dag-like resolution (see #134) and other calculi are not treated here. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, assembled like the verifier, and PhpUp.result depends only on propext, Classical.choice and Quot.sound."
+}

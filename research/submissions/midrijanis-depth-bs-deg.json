@@ -1,0 +1,109 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Midrijanis's D ≤ bs·deg on pr-100's model, so D ≤ 4·deg³ and D ≤ 4·s⁶ with #174: one factor of deg below #154's D ≤ bs·deg²",
+  "claim": "Midrij.result works on pr-100's sens and unnormalized integer Fourier coefficients coefZ and on #154's decision trees DT ι (eval, depth), block flip bflip, block-sensitivity bound BS f b (no input has more than b pairwise disjoint blocks B with f (bflip B x) ≠ f x) and degree bound DegLE f d (every S with coefZ f S ≠ 0 has |S| ≤ d), for every finite linearly ordered ι : Type and f : (ι → Bool) → Bool. (1) If sens f x ≤ s for every x, some t : DT ι with t.eval x = f x for all x has depth ≤ 4·s⁶. (2) If DegLE f d, some such tree has depth ≤ 4·d³. (3) If BS f b and DegLE f d, some such tree has depth ≤ b·d (Midrijanis's D ≤ bs·deg). (4) If BS f b and sens f x ≤ s for every x, some such tree has depth ≤ b·s². (5) Round lemma: if BS f (b + 1), DegLE f d, |M| = d, 0 < d and coefZ f M ≠ 0, then for every y : ι → Bool the restriction x ↦ f (fun j => if j ∈ M then y j else x j), which fixes every coordinate of the maxonomial M to y, satisfies BS b. Method for (5): given k pairwise disjoint sensitive blocks B_j of the restriction at x, the blocks B_j \\ M are sensitive blocks of f at the fixed input, and #154's maxonomial lemma (its result part 3) supplies one more sensitive block inside M, disjoint from them, so k + 1 ≤ b + 1. Method for (3), by induction on b: if f has degree 0 it is constant (#154's const_of_deg0) and a leaf computes it; otherwise f has a maxonomial M (|M| ≤ d, DegLE f |M|, coefZ f M ≠ 0). The tree queries every coordinate of M (at most d queries); for each answer y the restriction has BS ≤ b by (5) and degree ≤ d (fixing coordinates never raises the degree, from #154's deg_upd), so induction gives depth ≤ b·d below, (b + 1)·d in all. For b = 0 the maxonomial lemma would give a sensitive block, so BS f 0 forces degree 0. (4) feeds pr-100's deg ≤ s² (HuangSens.result.2) into (3); (1) and (2) feed #174's BS f (4·s⁴) and BS f (4·d²) (NisanSzeg.result parts 3 and 4) into (3).",
+  "novelty": "#154's limitations say \"Midrijanis's sharper D ≤ bs·deg and D ≤ C₁·deg (Buhrman–de Wolf Theorem 14) are not formalized.\" #174's say \"The depth bounds inherit #154's D ≤ bs·deg², not Midrijanis's sharper D ≤ bs·deg, so the exponents are not the best known.\" #183's say \"The depth bounds inherit #154's D ≤ bs·deg², not Midrijanis's sharper D ≤ bs·deg (which would give D ≤ deg³ and D ≤ s⁶), so the exponents are not the best known.\" This record proves D ≤ bs·deg (part 3) on #154's DT, BS and DegLE, closing the bs·deg half of #154's gap; D ≤ C₁·deg remains open. With #174's bs ≤ 4·deg² and bs ≤ 4·s⁴ it gives D ≤ 4·deg³ and D ≤ 4·s⁶. No credited record or open PR proves D ≤ bs·deg. The argument is Midrijanis's (2004): query one maxonomial per round; each round yields a new sensitive block inside the queried maxonomial, so there are at most bs rounds of at most deg queries. It differs from #154's Nisan–Smolensky argument, which queries a hitting set of a maximal family of disjoint maxonomials (up to bs·deg queries) to lower the degree by one per round. The Lean proof states the per-round step as a restriction lemma (part 5: fixing a maxonomial to any values lowers block sensitivity from b + 1 to b) instead of counting blocks along one input; this is a reformulation of his step, not a new idea. #154's maxonomial lemma, #174's bs bounds and pr-100's deg ≤ s² are used as dependencies, not re-proved. The theorem is Midrijanis's; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "G. Midrijanis, Exact quantum query complexity for total Boolean functions, arXiv:quant-ph/0403168 (2004), https://arxiv.org/abs/quant-ph/0403168",
+      "relationship": "Source of D(f) ≤ deg(f)·bs(f) (proof of its Theorem 4: query a maxonomial, substitute, repeat; each round adds a disjoint sensitive block). Parts (3) and (5) formalize it; its D ≤ 2·deg³ appears here as 4·deg³ because #174's constant is 4."
+    },
+    {
+      "reference": "N. Nisan, M. Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4 (1994) 301–313, https://doi.org/10.1007/BF01263419",
+      "relationship": "Source of bs(f) ≤ 2·deg(f)², formalized with constant 4 in #174 and used through it in parts (1) and (2)."
+    },
+    {
+      "reference": "H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Annals of Mathematics 190(3) (2019) 949–955, https://doi.org/10.4007/annals.2019.190.3.6",
+      "relationship": "deg ≤ s², formalized in pr-100; with part (3) it gives parts (1) and (4)."
+    },
+    {
+      "reference": "Accepted track contribution pr-154-8d6e283f9826-3820b8b0d134 (nisan-smolensky-depth-bs-degree, PR #154)",
+      "relationship": "Imported formal dependency: DT, bflip, BS, DegLE and its maxonomial lemma (NisanSmol.result part 3). Its limitations name Midrijanis's D ≤ bs·deg as not formalized; this record proves it with a different round structure."
+    },
+    {
+      "reference": "Accepted track contribution pr-174-f9008388b389-1fbcf93a7bb9 (nisan-szegedy-bs-deg, PR #174)",
+      "relationship": "Imported formal dependency: bs ≤ 4·s⁴ and bs ≤ 4·deg² (NisanSzeg.result parts 3 and 4) give parts (1) and (2). Its limitations name Midrijanis's D ≤ bs·deg as missing."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "Imported formal dependency: sens, coefZ and HuangSens.result part (2) (deg ≤ s²) are used."
+    },
+    {
+      "reference": "Accepted track contribution pr-183-a094f64aa9b4-2251db0591f7 (tal-bs-le-deg-squared, PR #183)",
+      "relationship": "Not a dependency. Its bs ≤ deg² with part (3) would give D ≤ deg³ and D ≤ s⁶, as its limitations note; that combination is not stated here (see limitations)."
+    }
+  ],
+  "research_direction": "Boolean-function complexity on pr-100's Fourier model: decision-tree depth versus block sensitivity, degree and sensitivity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/0403168",
+        "title": "Exact quantum query complexity for total Boolean functions",
+        "authors": [
+          "Gatis Midrijanis"
+        ],
+        "relationship": "Source of D ≤ bs·deg and of the one-maxonomial-per-round argument formalized in parts (3) and (5).",
+        "priority_evidence": "arXiv preprint quant-ph/0403168, v1 submitted 23 March 2004 (v2 27 March 2004); the proof of its Theorem 4 concludes D(f) ≤ deg(f)·bs(f)."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01263419",
+        "title": "On the degree of Boolean functions as real polynomials",
+        "authors": [
+          "Noam Nisan",
+          "Mario Szegedy"
+        ],
+        "relationship": "Source of bs ≤ 2·deg², used through #174 (constant 4) in parts (1) and (2).",
+        "priority_evidence": "Published in Computational Complexity 4(4), 1994, pages 301–313."
+      },
+      {
+        "reference": "https://doi.org/10.4007/annals.2019.190.3.6",
+        "title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
+        "authors": [
+          "Hao Huang"
+        ],
+        "relationship": "deg ≤ s², used through pr-100 in parts (1) and (4).",
+        "priority_evidence": "Published in Annals of Mathematics 190(3), 2019, pages 949–955."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/154",
+        "title": "Nisan–Smolensky on pr-100's model: decision-tree depth D(f) ≤ bs(f)·deg(f)², hence with Huang D(f) ≤ bs(f)·s(f)⁴",
+        "authors": [
+          "filipmm (pr-154)"
+        ],
+        "relationship": "Supplies the decision trees, BS, DegLE and the maxonomial lemma used in every round; its limitations name the gap closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #154), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 the records on the research branch of MuncleUscles/p-vs-np and the open and closed pull requests were read. #154's, #174's and #183's limitations name Midrijanis's D ≤ bs·deg as not formalized, and a search of pull requests for Midrijanis finds only those three, none proving it. Midrijanis's paper (arXiv:quant-ph/0403168) was read to confirm the bound and its proof. No search for external proof-assistant formalizations was made. The proof was written against #174's, #154's and pr-100's exact sources and checked in the pinned Lean image; Midrij.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/midrijanis-depth-bs-deg.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/midrijanis-depth-bs-deg.json --lean (dependencies pr-174, pr-154 and pr-100 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-174-f9008388b389-1fbcf93a7bb9",
+      "use": "Parts (1) and (2) apply the selected theorem's NisanSzeg.result.2.2.1 (sens ≤ s gives BS f (4·s⁴)) and NisanSzeg.result.2.2.2.1 (DegLE f d gives BS f (4·d²)), then part (3) with degree s² or d.",
+      "importance": "Essential for parts (1) and (2): the block-sensitivity bounds, and with them the constant 4, are #174's."
+    },
+    {
+      "id": "pr-154-8d6e283f9826-3820b8b0d134",
+      "use": "The statements use #154's DT, BS, DegLE and bflip. Its maxonomial lemma NisanSmol.result.2.2 is applied in every round of part (3), in its base case and in part (5). The proofs also use its fixW, fix_insert, deg_upd and const_of_deg0.",
+      "importance": "Essential: the decision trees, BS, DegLE and the maxonomial lemma that drives each round are #154's."
+    },
+    {
+      "id": "pr-100-f00890bc0bec-518c92bf74e1",
+      "use": "Parts (1) and (4) apply HuangSens.result.2 (deg ≤ s²) to every S with coefZ f S ≠ 0 to get DegLE f (s²). DegLE and the maxonomial condition are in pr-100's coefZ, and parts (1) and (4) in its sens.",
+      "importance": "Essential for parts (1) and (4): the Fourier model, sensitivity and deg ≤ s² are pr-100's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem D ≤ bs·deg and its one-maxonomial-per-round argument are Midrijanis's; bs ≤ 2·deg² is Nisan–Szegedy's and deg ≤ s² is Huang's. The Fourier model and deg ≤ s² are pr-100's, the decision trees and the maxonomial lemma are #154's, the bs ≤ 4·deg² and bs ≤ 4·s⁴ bounds are #174's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. The constant 4 in parts (1) and (2) comes from #174's bs ≤ 4·s⁴ and bs ≤ 4·d², not Nisan–Szegedy's 2·deg², so Midrijanis's D ≤ 2·deg³ is not reached. 4·d³ is below #183's D ≤ d⁴ only for d ≥ 5 (equal at d = 4), and 4·s⁶ is below #183's D ≤ s⁸ only for s ≥ 3 (equal at s = 2). Combining part (3) with #183's bs ≤ deg² would give D ≤ deg³ and D ≤ s⁶; it is not stated because declaring pr-183 needs the four-record closure pr-183, pr-174, pr-154, pr-100, which the pinned verifier rejects (\"Verifier stdout exceeds bound\" in a local run). D ≤ C₁·deg, the other half of #154's gap, is not formalized. Degree, block sensitivity and depth appear as bounds (DegLE, BS, a tree of bounded depth), not as minimized functions, and the trees come from existence proofs. Part (5) needs a maxonomial of top degree (|M| = d with DegLE f d). No bridge is proved to pr-129's ℕ-indexed BS and decision trees. The proofs use #154's internal lemmas fixW, fix_insert, deg_upd and const_of_deg0 besides its selected theorem. The official verifier check has not yet run on the submitted artifact."
+}

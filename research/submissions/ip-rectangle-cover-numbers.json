@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rectangle covers of inner product: 1-rectangles have at most 2ⁿ⁻¹ entries, so C¹(IP_n) = 2ⁿ − 1 exactly, and 2ⁿ⁻¹ + 1 ≤ C⁰(IP_n) ≤ 2ⁿ − 1",
+  "research_direction": "Nondeterministic two-party communication: exact rectangle cover numbers of inner product via discrepancy",
+  "claim": "IPCover.result is stated for pr-103's inner-product function IP on n-bit strings (Fin n → Bool), with Covers k P meaning, word for word as in #188, that there are row sets A : Fin k → X → Prop and column sets B : Fin k → Y → Prop with every A i × B i inside P and every related pair in some A i × B i. It proves five conjuncts. (1) For every n and all finite sets A, B of n-bit strings with IP x y = false on A × B, |A|·|B| ≤ 2ⁿ: every 0-rectangle has at most 2ⁿ entries. This is pr-130's Lindsey lemma IPDisc.result.1 with every sign sgn(IP x y) equal to 1, so (|A||B|)² ≤ |A||B|·2ⁿ. (2) If IP x y = true on A × B, then 2·|A|·|B| ≤ 2ⁿ: every 1-rectangle has at most 2ⁿ⁻¹ entries. The proof is a translation doubling: for a₀ ∈ A and b₀ ∈ B, (A + a₀) × (B ∪ (B + b₀)) is a 0-rectangle, B and B + b₀ are disjoint, and (1) applies. (3) For all n and k, the ones of IP_n can be covered by k rectangles if and only if 2ⁿ − 1 ≤ k, so the 1-cover number C¹(IP_n) is exactly 2ⁿ − 1. The lower bound counts: each nonzero row of IP is balanced, so IP_n has 2ⁿ⁻¹(2ⁿ − 1) ones, and (2) bounds each rectangle. The upper bound uses the rows {a} × {y : IP a y = true} for a ≠ 0. (4) For n ≥ 1, every k-rectangle cover of the zeros of IP_n has 2ⁿ⁻¹ + 1 ≤ k, by the same count with (1) and the 2ⁿ⁻¹(2ⁿ + 1) zeros. (5) For n ≥ 2 and every k ≥ 2ⁿ − 1, the zeros of IP_n are covered by k rectangles, namely {0, a} × a^⊥ for a ≠ 0. For n = 2, (4) and (5) together give C⁰(IP_2) = 3.",
+  "novelty": "#188 (pr-188-b08646d140be-7682d753ec97, credited) settles the cover numbers of inequality, equality, disjointness and order, and its limitations name this gap: \"Inner product, whose cover numbers need rank or discrepancy rather than fooling sets, is not covered; neither are rectangle partitions, randomized covers, or communication with auxiliary inputs.\" This record gives the first cover numbers of inner product on the track, using discrepancy as #188 says is needed. Conjunct (1) is pr-130's Lindsey lemma specialised to monochromatic 0-rectangles. The new parts are the translation-doubling reduction of conjunct (2), which halves the size bound for 1-rectangles (Lindsey's lemma alone would give a 1-cover lower bound of only about 2ⁿ⁻¹); the exact if-and-only-if C¹(IP_n) = 2ⁿ − 1 for every n; and the bounds 2ⁿ⁻¹ + 1 ≤ C⁰(IP_n) ≤ 2ⁿ − 1. pr-130 uses Lindsey's lemma only to bound protocols that err, and pr-128 defines covers but computes no cover number of IP. The mathematics is classical, at the level of an exercise in Kushilevitz–Nisan (1997), and no priority is claimed. The contribution is the kernel-checked formalization on pr-103's IP and through pr-130's lemma.",
+  "prior_art": [
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Textbook source of Lindsey's lemma, discrepancy, rectangle covers and nondeterministic communication."
+    },
+    {
+      "reference": "Accepted track contribution pr-130-4f782c88d5f5-2480299f9bbf (ip-discrepancy-distributional, PR #130)",
+      "relationship": "Imported formal dependency: its Lindsey lemma IPDisc.result.1 gives the 0-rectangle bound (1), from which everything else follows."
+    },
+    {
+      "reference": "Accepted track contribution pr-188-b08646d140be-7682d753ec97 (exact-rectangle-cover-numbers, PR #188)",
+      "relationship": "Not imported: its three imports differ from pr-130's seven and together they exceed the eight-import limit. Its Covers definition is restated word for word; its limitations name inner product as the open case closed here for 1-covers."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "In the closure through pr-130: the inner-product function IP used in every statement is pr-103's."
+    },
+    {
+      "reference": "Accepted track contribution pr-128-7d06f78eef47-8e557d8edd48 (auy-nondeterministic-communication, PR #128)",
+      "relationship": "Not imported. Defines covers and the Aho–Ullman–Yannakakis bound on the same model; no statement here is linked to its Cover."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Lindsey's lemma and the rectangle-cover view of nondeterministic communication.",
+        "priority_evidence": "Published by Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/130",
+        "title": "Inner product is hard on average: Lindsey's lemma, (4ⁿ − 2·errors)² ≤ 2^depth·8ⁿ for every protocol, so error ≤ 1/4 needs n − 2 bits",
+        "authors": [
+          "filipmm (pr-130)"
+        ],
+        "relationship": "Supplies the formal Lindsey lemma used for conjunct (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #130), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/188",
+        "title": "Exact rectangle cover numbers for inequality, equality, disjointness and order",
+        "authors": [
+          "QdanF (pr-188)"
+        ],
+        "relationship": "Supplies the Covers definition restated here and names inner product as the open case.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #188), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 the limitations of #188 were read; they name inner product as not covered. Pull requests of every state on MuncleUscles/p-vs-np were searched for inner product and covers; none computes a cover number of IP. No search for external proof-assistant formalizations was made. The translation doubling for 1-rectangles was found while turning Lindsey's lemma into a cover bound. The proof was written against pr-130's and pr-103's exact sources and checked in the pinned Lean 4.36 image; IPCover.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ip-rectangle-cover-numbers.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ip-rectangle-cover-numbers.json --lean (dependency pr-130, and through it pr-103, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-130-4f782c88d5f5-2480299f9bbf",
+      "use": "Conjunct (1) applies IPDisc.result.1 n A B (Lindsey's lemma) with all signs equal to pr-130's sgn false = 1; conjuncts (2)–(4) derive from (1). IP itself is pr-103's CommCC.IP, reached through pr-130's closure.",
+      "importance": "Essential: Lindsey's lemma is the only nontrivial bound on rectangles of IP, and every lower bound here rests on it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. Lindsey's lemma is pr-130's, IP is pr-103's, and the Covers definition is #188's; the arguments are elementary and classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical-level results; no P-versus-NP consequence is claimed. The 0-cover bounds 2ⁿ⁻¹ + 1 ≤ C⁰(IP_n) ≤ 2ⁿ − 1 are not tight in general: the lower bound in (4) is a plain size count and the size count is not sharp. The exact C⁰(IP_n) is open beyond n = 2, where (4) and (5) give C⁰(IP_2) = 3; a brute-force search, not part of the artifact, gives 2ⁿ − 1 = 7 at n = 3. Cover numbers are counts, not their logarithms: nondeterministic communication costs are not stated. Covers is restated locally rather than imported from #188, because #188's imports (Mathlib.Combinatorics.SetFamily.LYM, Mathlib.Data.Fintype.Card, Mathlib.Data.Fintype.Powerset) differ from pr-130's seven, and the ten together would exceed the verifier's limit of eight imports. The definition is word for word #188's, so #188's results about it (such as covers_iff_list, the equivalence with lists of Boolean rectangles) apply to it, but that is argued here and not proved in this artifact. No theorem links it to pr-128's Cover, its protocol model or the Aho–Ullman–Yannakakis bound (pr-128 is not a dependency). Rectangle partitions, randomized covers and other functions are not treated. The official verifier check has not been run on this record; the artifact compiles in the pinned Lean image with the dependency closure assembled as the verifier does."
+}

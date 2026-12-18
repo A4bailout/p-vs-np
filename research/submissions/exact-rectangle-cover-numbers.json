@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Exact rectangle cover numbers for inequality, equality, disjointness and order",
+  "research_direction": "Nondeterministic two-party communication: exact rectangle cover numbers, antichains and fooling sets",
+  "claim": "One kernel-checked statement settles the rectangle cover numbers - the counts whose logarithms are the nondeterministic communication costs - of the standard relations, each as an if-and-only-if for every k, so the minimum is determined exactly and not up to constants. Covers are k indexed combinatorial rectangles, proved first to be the same thing, at the same count, as a list of k Boolean-indicator rectangles, the packaging covers have on this track. Then the general fooling-set engine: related pairs no two of which can share a rectangle - if the two cross pairs are both related then the indices agree - number at most k in any k-rectangle cover of any relation on any types. Inequality is the part that needs more than fooling: k rectangles cover the off-diagonal of a finite type X if and only if |X| is at most the middle binomial coefficient k.choose (k/2). The row code of an element, the set of rectangles whose row side contains it, can never be contained in another element's code, so the codes are an antichain and Sperner's theorem bounds them; and the middle layer attains it, since two distinct sets of the same size differ in an element of the first that the second lacks. For n-bit strings this says the off-diagonal needs the least k with 2^n at most k.choose (k/2), well below the 2n coordinate rectangles, while equality needs exactly one rectangle per element: k rectangles cover the diagonal of X if and only if |X| <= k. Disjointness is priced on both sides for subsets of a finite ground set a: the intersecting pairs are covered by k rectangles if and only if |a| <= k, one per element and no fewer, and the disjoint pairs if and only if 2^|a| <= k, the pairs (S, complement of S) being a fooling set of that size and the rectangles rows inside U, columns inside the complement of U attaining it. Finally order: the strict triangle on N points is covered by k rectangles if and only if N <= k+1, because adjacent pairs cannot share a rectangle and the cuts between consecutive points do it.",
+  "novelty": "PR #128 on this track introduced rectangle covers and the Aho-Ullman-Yannakakis product bound, and its limitations name the gap this record closes: 'Part (3) gives a one-sided separation only; a lower bound on 0-covers of inequality is not proved.' Its 1-cover of inequality for n-bit strings has 2n rectangles and is not shown optimal or anywhere near it. Here both sides of inequality are exact for every finite type and every k - the diagonal at |X| rectangles, the off-diagonal at the middle binomial coefficient - and disjointness and order are exact too, so the cover numbers that #128's product bound feeds on are known precisely for the relations the track studies, instead of through the coordinate construction. We audited the track on 2026-12-18: all 105 submissions on the research branch, the open pull requests, and the newest credited work #177-#187. Covers occur only in #128; no credited record or open PR has an antichain, Sperner's theorem, a cover-number lower bound, or the exact cover number of any relation. #103's fooling sets bound protocol depth, not cover counts, and its deterministic D(EQ)=D(DISJ)=n+1 is a different measure: here equality and disjointness are exponentially far apart on one side and linear on the other, which is exactly the asymmetry nondeterminism sees. The mathematics is classical (Sperner 1928; Kushilevitz-Nisan 1997) and no priority is claimed; Sperner's theorem is Mathlib's. The contribution is the kernel-checked exact table, the antichain coding of covers, and the reusable fooling engine, with the list packaging proved equivalent so the counts transfer to #128's form of cover.",
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed, and no complexity class is formalized. Rectangles are indexed by Fin k with propositional sides; the first conjunct proves this equivalent, at the same count, to a list of Boolean-indicator rectangles, but PR #128 is not imported and no theorem here is stated about its Cover definition or its protocol model, so combining these numbers with its product bound (k1+1)(k0+2) is argued in text, not proved as one statement. Cover numbers are counts, not their logarithms: nondeterministic costs, tightness of the Aho-Ullman-Yannakakis product, and the least k with 2^n at most k.choose (k/2) in closed form are not stated. Sperner's theorem is taken from Mathlib, not re-proved, and its equality cases are not used, so optimal covers of the off-diagonal are not classified. Inner product, whose cover numbers need rank or discrepancy rather than fooling sets, is not covered; neither are rectangle partitions, randomized covers, or communication with auxiliary inputs. Covers are classical and noncomputable where choice is used to pick codes; no algorithm or running time is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://mathscinet.ams.org/mathscinet/relay-station?mr=1544925",
+      "relationship": "Sperner, E. (1928), Ein Satz ueber Untermengen einer endlichen Menge, Mathematische Zeitschrift 27, 544-548: an antichain has at most the middle binomial coefficient many sets, the bound the row codes meet here."
+    },
+    {
+      "reference": "https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Kushilevitz, E. and Nisan, N. (1997), Communication Complexity, Cambridge University Press: rectangle covers, nondeterministic communication and fooling sets."
+    },
+    {
+      "reference": "https://doi.org/10.1145/800061.808742",
+      "relationship": "Aho, A. V., Ullman, J. D. and Yannakakis, M. (1983), On notions of information transfer in VLSI circuits, STOC 1983, 133-139: deterministic communication bounded by the product of the two cover costs, the bound these exact numbers feed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/128",
+      "relationship": "Credited track record introducing covers and the Aho-Ullman-Yannakakis bound; its limitations leave the 0-covers of inequality unproved. Not imported, no dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://mathscinet.ams.org/mathscinet/relay-station?mr=1544925",
+        "title": "Ein Satz ueber Untermengen einer endlichen Menge",
+        "authors": [
+          "Emanuel Sperner"
+        ],
+        "relationship": "Sperner's antichain theorem, used through Mathlib's IsAntichain.sperner.",
+        "priority_evidence": "Mathematische Zeitschrift 27 (1928), no. 1, 544-548; MR1544925."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Rectangle covers, nondeterministic communication complexity and fooling-set lower bounds.",
+        "priority_evidence": "Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://doi.org/10.1145/800061.808742",
+        "title": "On notions of information transfer in VLSI circuits",
+        "authors": [
+          "Alfred V. Aho",
+          "Jeffrey D. Ullman",
+          "Mihalis Yannakakis"
+        ],
+        "relationship": "The cover-product upper bound on deterministic communication formalized on this track in PR #128.",
+        "priority_evidence": "Proceedings of STOC 1983, pages 133-139."
+      }
+    ],
+    "discovery_basis": "Classical arguments proved from the definition of a cover in the artifact. The key step for inequality is that a row code contained in another row code would put a diagonal pair inside an off-diagonal rectangle, so the codes are an antichain; the middle layer of the power set shows the Sperner bound is attained by an actual cover, not merely an upper bound on codes. Every other lower bound is one application of the fooling engine, to the diagonal, to singletons, to the pairs (S, complement of S), and to adjacent points of the order, and each construction is written down explicitly. We audited the p-vs-np track on 2026-12-18 - 105 submissions, the open pull requests and the newest credited work - and found covers only in PR #128, with the gap named above; no priority is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/exact-rectangle-cover-numbers.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/exact-rectangle-cover-numbers.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Sperner's theorem (1928, through Mathlib), rectangle covers and fooling sets (Kushilevitz-Nisan 1997) and the Aho-Ullman-Yannakakis setting are classical, attributed above; no priority for them is claimed."
+  }
+}

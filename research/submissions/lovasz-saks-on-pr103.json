@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Lovász–Saks rank-halving protocol on pr-103's model: ⌈log₂ rank⌉ ≤ D(f) ≤ (⌈log₂ rank M_f⌉ + 1)(⌈log₂ C⁰(f)⌉ + 2), via a zero-block rank split",
+  "claim": "LovaszSaksRank.result works in pr-103's deterministic protocol model (Prot X Y with run and depth) and its rational 0/1 matrices M f b and ind f b A B (rank over ℚ), for all finite X, Y and f : X → Y → Bool. A rectangle Rect X Y is a pair of row and column indicators; Cover f c C says every rectangle of the list C is c-monochromatic for f and every input with value c lies in some rectangle of C. (1) If C is a c-cover with |C| ≤ 2^k and rank(M f (!c)) ≤ 2^r, then (a) every protocol computing f has depth at least r whenever 2^r < 2·rank(M f (!c)); this is pr-103's CommCC.result.2.1 (rank(M f true) + rank(M f false) ≤ 2^depth) restated, and it is the conjunct proved first; and (b) some protocol computing f has depth at most (r + 1)(k + 2). With c = false and r, k the ceilings of the logarithms: ⌈log₂ rank M_f(1)⌉ ≤ D(f) ≤ (⌈log₂ rank M_f(1)⌉ + 1)(⌈log₂ C⁰(f)⌉ + 2), i.e. D(f) = O(log rank · log C⁰); c = true gives the dual bound with C¹(f) and rank M_f(0). (2) Zero-block rank split: if the rectangle R is c-monochromatic for f, then for every rectangle A × B, rank(ind f (!c) (A ∩ rows R) B) + rank(ind f (!c) A (B ∩ cols R)) ≤ rank(ind f (!c) A B). (3) For rational matrices N : X × Y, G : X × X, H : Y × Y with G(NH) = 0, rank(GN) + rank(NH) ≤ rank N, proved by rank–nullity: the column space of NH lies in that of N and in the kernel of G. Part (2) is (3) with G, H the 0/1 diagonal masks of R's rows and columns. The protocol of (1b) keeps a live rectangle A × B, initially everything. In each round Alice sends one bit saying whether some cover rectangle contains her row and keeps at most half the rank of the !c-entries of A × B when A is cut to its rows; if so she sends its index in k bits and A is cut. Otherwise Bob does the same for columns. If neither can, the output is !c: by (2), when f(x, y) = c the cover rectangle through (x, y) lets one of them speak. Every round halves the rank, so after r + 1 rounds the live rectangle has no !c-entries and the output is c.",
+  "novelty": "A formalization of the classical Lovász–Saks theorem (FOCS 1988; JCSS 1993) in its zero-block form; no priority is claimed. pr-103's limitations say: \"Randomized and nondeterministic complexity, discrepancy, and the log-rank conjecture are not addressed\". pr-128's: \"Randomized complexity, the log-rank conjecture, and relations to pr-101's Karchmer–Wigderson games are not addressed.\" pr-139's: \"the best known upper bounds (O(√rank · log rank), Lovett 2014) and the log-rank conjecture itself are not formalized.\" This record closes neither the log-rank conjecture nor Lovett's bound. It adds the first credited-ledger bound mixing rank with a one-sided cover: pr-139 gives D ≤ rank + 1, linear in the rank, and pr-128 gives D ≤ (log C¹ + 1)(log C⁰ + 2) from two covers. Here D = O(log rank · log C⁰), so the log-rank conjecture would follow from log C⁰ ≤ polylog(rank); that is not proved. The new argument relative to the ledger is the zero-block rank split (parts 2 and 3; part 3 is a special case of the Frobenius rank inequality, 1911) and the rank-halving potential it drives. Disclosures: the lower half of (1) is pr-103's CommCC.result.2.1 restated, slightly weaker than its rank₁ + rank₀ form. Rect, Cover, nth and pick_spec are restated from pr-128 rather than imported, because declaring pr-128 currently fails registration (pnp.fun#325); the index sending is this record's own. This item supersedes our closed, never-judged PR #159.",
+  "prior_art": [
+    {
+      "reference": "L. Lovász, M. Saks, Lattices, Möbius functions and communications complexity, FOCS 1988, pp. 81–90, https://doi.org/10.1109/sfcs.1988.21924",
+      "relationship": "Source of the bound D(f) = O(log rank · log C⁰) and the rank-halving protocol formalized as part (1b)."
+    },
+    {
+      "reference": "L. Lovász, M. Saks, Communication complexity and combinatorial lattice theory, J. Comput. System Sci. 47(2) (1993) 322–349, https://doi.org/10.1016/0022-0000(93)90035-U",
+      "relationship": "Journal version of the above."
+    },
+    {
+      "reference": "N. Nisan, A. Wigderson, On rank vs. communication complexity, Combinatorica 15 (1995) 557–565, https://doi.org/10.1007/BF01192527",
+      "relationship": "Uses the rank-halving protocol to relate the log-rank conjecture to large monochromatic rectangles; that reduction is not formalized here."
+    },
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Textbook presentation of covers, rank and the protocol."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Imported formal dependency: Prot, run, depth, M, ind and CommCC.result part (2), the log-rank lower bound, are used. Its limitations list nondeterministic complexity and the log-rank conjecture as not addressed."
+    },
+    {
+      "reference": "Accepted track contribution pr-128-7d06f78eef47-8e557d8edd48 (auy-nondeterministic-communication, PR #128)",
+      "relationship": "Not imported (pnp.fun#325). Its Rect, Cover, nth and pick_spec are restated here; its AUY bound uses two covers where this bound uses one cover and rank."
+    },
+    {
+      "reference": "Accepted track contribution pr-139-b99fd102d32d-7b65575004a9 (log-rank-upper-bound, PR #139)",
+      "relationship": "Not imported. Its linear bound D ≤ rank + 1 is the rank-only counterpart; its limitations name better rank bounds and the log-rank conjecture as not formalized."
+    }
+  ],
+  "research_direction": "Rank versus rectangle covers in deterministic communication on the track's protocol model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/sfcs.1988.21924",
+        "title": "Lattices, mobius functions and communications complexity",
+        "authors": [
+          "László Lovász",
+          "Michael Saks"
+        ],
+        "relationship": "Original source of the rank-times-cover upper bound formalized as part (1b).",
+        "priority_evidence": "Published in the proceedings of FOCS 1988 (29th Annual Symposium on Foundations of Computer Science), pages 81–90. Journal version: Communication complexity and combinatorial lattice theory, JCSS 47(2), 1993, 322–349, doi 10.1016/0022-0000(93)90035-U."
+      },
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "Textbook presentation followed here.",
+        "priority_evidence": "Published by Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, exact D(EQ)=D(DISJ)=n+1, D(IP)≥n",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the protocol model, the matrices and the imported lower bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/128",
+        "title": "Nondeterministic vs deterministic communication: covers from protocols, Aho–Ullman–Yannakakis D ≤ (log C¹+1)(log C⁰+2), and one-sided covers do not suffice",
+        "authors": [
+          "MuncleUscles (pr-128)"
+        ],
+        "relationship": "Source of the Rect, Cover, nth and pick_spec definitions restated here (not imported).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #128), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 the records on the research branch of MuncleUscles/p-vs-np (head 4b9f98f) were read. pr-103's and pr-128's limitations name the log-rank conjecture as not addressed, pr-139's name better rank bounds as not formalized, and no credited record bounds protocol depth by rank and a cover together. Our PR #159 stated this bound on pr-128 but was never judged: its registration failed loading pr-128 (pnp.fun#325), and it was closed. This version declares pr-103 only. No search for external proof-assistant formalizations of the Lovász–Saks bound was made. The proof was written against pr-103's exact source and checked in the pinned Lean 4.36 image; the axioms are propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lovasz-saks-on-pr103.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/lovasz-saks-on-pr103.json --lean (dependency pr-103 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+      "use": "Part (1a) applies CommCC.result.2.1 (rank(M f true) + rank(M f false) ≤ 2^depth) directly, as the first conjunct. All statements use pr-103's Prot, run, depth, M and ind; the protocol's correctness and depth use its Prot.run_alice/run_bob/run_out and depth_alice/depth_bob/depth_out lemmas.",
+      "importance": "Essential: the protocol model, the matrices and the lower half of the bound are pr-103's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Lovász–Saks's; the protocol model, matrices and lower bound are pr-103's; the cover definitions are restated from pr-128. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical theorem; no P-versus-NP consequence is claimed. Neither the log-rank conjecture nor Lovett's O(√rank · log rank) bound is addressed: log-rank would follow only if log C⁰ ≤ polylog(rank), which is not proved. Constants are not optimised: each round spends k + 2 bits (k index bits and a flag bit for each player). The lower half of (1) is pr-103's bound only, restated in a slightly weaker one-matrix form; no new lower bound is proved. Covers are lists with explicit k and r, so 2^k and 2^r are upper bounds on the cover size and the rank, not minimized cover numbers. Rank is over ℚ, of M_f(!c) only (pr-103's matrices); other fields and a symmetric two-sided form are not stated. The protocol is noncomputable (it branches on ranks and classical choices). The comparison with pr-128's Aho–Ullman–Yannakakis bound (for NEQ, log C¹ = O(log n) while rank M_f(1) is full, so AUY is far better there; no function on which this bound beats AUY is exhibited) is argued in text, not proved. pr-128 is not imported, so its restated definitions are not formally identified with pr-128's. The Nisan–Wigderson reduction to large monochromatic rectangles and randomized results are not formalized."
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Tree-like resolution of PHP^{n+1}_n needs (⌊n/2⌋+1)^(n−⌊n/2⌋) = 2^Ω(n log n) nodes, more than #134's dag-like line count for n ≥ 26",
+  "claim": "PhpAsym.result n is stated on pr-92's definitions: variables X n (pigeons P n = Fin (n+1), holes Fin n), the PHP^{n+1}_n clause set Ax n (pigeon clauses and pairwise hole clauses), and tree-like resolution TR with size counted as in pr-92 (axiom leaf 1, resolution step sP + sQ + 1). For every n and every tree-like refutation TR (Ax n) [] s: (1) 2^n ≤ s (pr-92's PhpCp.result.1, cited first); (2) for every h, (h+1)^(n+1) ≤ s·(h+1)^(h+1); (3) for every h, (h+1)^(n−h) ≤ s; (4) (⌊n/2⌋+1)^(n−⌊n/2⌋) ≤ s, which is 2^Ω(n log n) and superpolynomially above pr-92's 2^n; (5) if n ≥ 26 then 3(n+2)³·2^(n+1) < s. Method, all in ℕ: a weighted Prover–Delayer walk (wwalk) on TR: if at every query of an unassigned variable the Delayer offers weights w₀, w₁ with w₀ + w₁ > 0 and, for each answer b, w_b = 0 or w_b·V(σ) ≤ (w₀ + w₁)·V(σ_b) with the invariant kept, then descending from the root (following the falsified branch at assigned queries, and at unassigned ones a child b whose size satisfies (w₀ + w₁)·s_b ≤ w_b·s) reaches an assignment τ falsifying an axiom with V(σ) ≤ s·V(τ). The Delayer is the asymmetric one of Beyersdorff–Galesi–Lauria: answer 0 if the pigeon is placed or the hole is taken; answer 1 if the pigeon has already refused p_i ≥ h free holes (p_i is pr-92's (Zs i σ).card); otherwise weights h − p_i for 0 and 1 for 1. The potential V_h(σ) is the product over pigeons of 1 (placed) or h + 1 − p_i (unplaced), so V_h([]) = (h+1)^(n+1). pr-92's matching invariant Inv rules out falsified hole clauses, so τ falsifies a pigeon clause; V_h(τ) > 0 forces p ≤ h for that pigeon, hence at least n − h holes are taken, at least n − h pigeons are placed and V_h(τ) ≤ (h+1)^(h+1), giving (2); (3) divides out (h+1)^(h+1), (4) takes h = ⌊n/2⌋, and (5) takes h = 15 with 3(n+2)³·2^(n+1) < 16^(n−15) for n ≥ 26, proved by induction.",
+  "novelty": "#134 (ours) leaves tree-like size open: \"Tree-like size, regular resolution, the weak pigeonhole principle and other calculi are not treated.\" pr-92's tree-like bound is 2^n, from a matching Delayer (its limitations: \"The resolution lower bound is only for tree-like proofs (via a matching Delayer).\"). This record raises it to (⌊n/2⌋+1)^(n−⌊n/2⌋) = 2^Ω(n log n), the known order, on pr-92's model. The main reusable contribution is the weighted Prover–Delayer walk wwalk, valid for any formula in pr-92's TR; the asymmetric Delayer and its product potential instantiate it for PHP. Part (5) shows that for n ≥ 26 every tree-like refutation has more nodes than 3(n+2)³·2^(n+1), #134's dag-like line count. Since a tree of s nodes has at most s distinct lines, dag-like size ≤ tree-like size; with #134 this gives (argued in text, across the two encodings) a superpolynomial separation on PHP^{n+1}_n: tree-like size ≥ S^Ω(log log S) where S = 2^Θ(n) is the dag-like size. It is not exponential and not the first tree-like vs dag-like separation: credited pr-89 gives an exponential one on pebbling formulas. No credited record or open PR proves a tree-like PHP bound beyond 2^n. The result is exactly Iwama–Miyazaki 1999 (with Dantchev–Riis 2001); the proof follows Beyersdorff–Galesi–Lauria 2010. No priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-92-baf379318a6c-b92600943915 (php-cutting-planes-separation, PR #92), by @acastellana",
+      "relationship": "Imported formal dependency: X, Ax, TR, lk, Fa, Zs, Ts, Inv, an and its walk lemmas are used, and its tree-like bound PhpCp.result.1 is part (1). This record strengthens that 2^n bound."
+    },
+    {
+      "reference": "Accepted track contribution pr-134-cd0204223b5e-775749182859 (php-resolution-upper-bound, PR #134), ours",
+      "relationship": "Dag-like refutation of PHP^{n+1}_n with at most 3(n+2)³·2^(n+1) distinct lines (K.card) on pr-93's encoding; its limitations leave tree-like size untreated. Its bound is compared numerically in part (5), not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-89-a415cf4d80d0-aeed379c2abb (tree-dag-pebbling-separation, PR #89), by @acastellana",
+      "relationship": "Credited exponential tree-like vs dag-like resolution separation on pebbling formulas; this record gives a superpolynomial one on PHP, not the first separation."
+    },
+    {
+      "reference": "K. Iwama, S. Miyazaki, Tree-like resolution is superpolynomially slower than DAG-like resolution for the pigeonhole principle, ISAAC 1999, LNCS 1741, pp. 133–142, https://doi.org/10.1007/3-540-46632-0_14",
+      "relationship": "Classical source of exactly this result: the 2^Ω(n log n) tree-like lower bound for PHP and the superpolynomial tree-like vs dag-like separation on PHP. No priority is claimed."
+    },
+    {
+      "reference": "S. Dantchev, S. Riis, Tree resolution proofs of the weak pigeon-hole principle, CCC 2001, pp. 69–75, https://doi.org/10.1109/CCC.2001.933873",
+      "relationship": "Tree-like 2^Ω(n log n) lower bounds for the pigeonhole principle with any number of pigeons; the weak PHP is not treated here."
+    },
+    {
+      "reference": "O. Beyersdorff, N. Galesi, M. Lauria, A lower bound for the pigeonhole principle in tree-like Resolution by asymmetric Prover–Delayer games, Information Processing Letters 110(23) (2010) 1074–1077, https://doi.org/10.1016/j.ipl.2010.09.007",
+      "relationship": "The asymmetric Prover–Delayer game and the Delayer strategy formalized here, recast as an integer weighted walk."
+    }
+  ],
+  "research_direction": "Exact resolution complexity of the pigeonhole principle on the track: tree-like size and the tree-like vs dag-like gap",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/92",
+        "title": "PHP^{n+1}_n has a cutting-planes refutation, while every tree-like resolution refutation has at least 2^n nodes",
+        "authors": [
+          "acastellana (pr-92)"
+        ],
+        "relationship": "Supplies the definitions, the matching invariant, the walk lemmas and the 2^n tree-like bound strengthened here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #92), December 2026."
+      },
+      {
+        "reference": "https://doi.org/10.1016/j.ipl.2010.09.007",
+        "title": "A lower bound for the pigeonhole principle in tree-like Resolution by asymmetric Prover–Delayer games",
+        "authors": [
+          "Olaf Beyersdorff",
+          "Nicola Galesi",
+          "Massimo Lauria"
+        ],
+        "relationship": "The asymmetric Delayer and the potential argument formalized here.",
+        "priority_evidence": "Published in Information Processing Letters 110(23), 2010, pages 1074–1077."
+      },
+      {
+        "reference": "https://doi.org/10.1007/3-540-46632-0_14",
+        "title": "Tree-Like Resolution Is Superpolynomially Slower Than DAG-Like Resolution for the Pigeonhole Principle",
+        "authors": [
+          "Kazuo Iwama",
+          "Shuichi Miyazaki"
+        ],
+        "relationship": "Exactly this result: the 2^Ω(n log n) tree-like lower bound for PHP and the superpolynomial tree-like vs dag-like separation.",
+        "priority_evidence": "Published in Algorithms and Computation (ISAAC 1999), LNCS 1741, pages 133–142."
+      },
+      {
+        "reference": "https://doi.org/10.1109/CCC.2001.933873",
+        "title": "Tree resolution proofs of the weak pigeon-hole principle",
+        "authors": [
+          "Stefan Dantchev",
+          "Søren Riis"
+        ],
+        "relationship": "Tree-like 2^Ω(n log n) lower bounds for PHP with any number of pigeons.",
+        "priority_evidence": "Published in Proceedings of the 16th Annual IEEE Conference on Computational Complexity, 2001, pages 69–75."
+      }
+    ],
+    "discovery_basis": "On 2026-12-17 the records on the research branch of MuncleUscles/p-vs-np and all pull requests were read. #134's limitations leave tree-like size of PHP untreated and pr-92's tree-like bound is 2^n. A search of all pull requests for tree-like, Delayer, pigeon and PHP found #88, #89 and #158 (tree-like bounds for Tseitin and pebbling formulas), #92, #93, #126, #131 and #134 (PHP in cutting planes and dag-like resolution) and our open #182 (explicit CP size on pr-92); none proves a tree-like PHP bound beyond 2^n. No search for external proof-assistant formalizations was made. The proof was written against pr-92's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/php-treelike-asymmetric-delayer.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/php-treelike-asymmetric-delayer.json --lean (dependency pr-92 fetched by exact bundle hash; it has no dependencies of its own)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-baf379318a6c-b92600943915",
+      "use": "PhpCp.result.1 (tree-like bound 2^n ≤ s) is part (1). The statement uses its X, Ax and TR; the walk uses its lk, Fa, pick, fc and fP; the Delayer uses its answer function an (an_none, an_true), the matching invariant Inv (inv_nil, inv_cons), the refusal sets Zs and taken holes Ts with their update lemmas (zs_cons_false_eq, zs_cons_false_ne, zs_cons_false_taken, zs_subset_true, mem_Zs, mem_Ts, tru) and the counts phi_nil and phi_end.",
+      "importance": "Essential: every definition in the statement, the matching invariant that rules out hole-clause leaves and the bound strengthened are pr-92's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The bounds are classical (Iwama–Miyazaki; Dantchev–Riis) and the Delayer is Beyersdorff–Galesi–Lauria's; the model, the matching invariant and the 2^n bound are pr-92's. No third-party code was copied."
+  },
+  "limitations": "A formalization; no new mathematics and no P-versus-NP consequence is claimed. Only a lower bound: no 2^O(n log n) tree-like upper bound for PHP is formalized, so tightness is not proved; the exponent in part (4) is about ½·n·log₂(n/2), constants not optimized. The separation with #134 is argued in text only. The two sizes are measured differently: pr-92's TR counts tree nodes (leaves with multiplicity) on pr-92's encoding, while #134's 3(n+2)³·2^(n+1) is K.card, the number of distinct lines, on pr-93's separate encoding. The comparison uses dag-like size ≤ tree-like size (a tree of s nodes has at most s distinct lines), which is not proved here, and no theorem links the two encodings; #134 is not imported (its import list cannot share a closure with pr-92's), and part (5) is only the arithmetic comparison. The separation is superpolynomial (S^Ω(log log S)), not exponential, and holds only from n ≥ 26 (h = 15). Only PHP with n+1 pigeons and n holes is covered; regular resolution, the weak pigeonhole principle and other calculi are not treated. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, assembled like the verifier, and PhpAsym.result depends only on propext, Classical.choice and Quot.sound."
+}

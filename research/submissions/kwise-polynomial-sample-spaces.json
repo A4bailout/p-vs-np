@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "k-wise independent polynomial sample spaces for every k, with exact fibers and MAX-EkSAT",
+  "research_direction": "Derandomization: k-wise independent sample spaces, exact uniformity and MAX-SAT guarantees",
+  "claim": "One kernel-checked statement gives the polynomial sample space at every level k, with exact counts rather than probabilities up to constants. The seeds are the q^k coefficient vectors of polynomials of degree below k over a finite field F with q elements, the variables are the field elements themselves, and the value at a variable is the polynomial evaluated there. First, for any m at most k and any m distinct variables, every pattern of field values is taken by exactly q^(k-m) seeds: Lagrange interpolation makes evaluation surjective, and translating a seed by a fixed interpolant identifies all the fibers, so the uniformity is exact for every m and k, not only for m = k. Second, the bits: for any labelling of the field by bits whose two fibers both have size r, every bit pattern on m distinct variables is taken by exactly r^m q^(k-m) seeds, so the bits are exactly m-wise independent for every m at most k in the strong pattern-count sense. Third, the derandomized consequence at the same generality: for any family of clauses, each an m-tuple of distinct variables together with its one forbidden bit pattern, some seed in the space satisfies at least the 1 - 2^(-m) fraction of them, stated as (2^m - 1) times the number of clauses at most 2^m times the number satisfied - Johnson's guarantee for MAX-EkSAT for every k, found by enumerating q^k seeds instead of all assignments. Fourth, the level is exact: on any k+1 distinct variables some value pattern is taken by no seed at all, so this space is k-wise and not (k+1)-wise. Fifth, whenever q is even a balanced labelling exists, so the bit space is not conditional on an unwitnessed hypothesis in the even-order case, which covers the fields of characteristic two.",
+  "novelty": "PR #184 on this track proved the Alon-Babai-Itai lower bounds for k-wise spaces and a 3-wise space meeting them, and its limitations name the gap this record closes: 'For k >= 4 only the lower bound is proved; no k-wise construction beyond k = 3 ... is formalized', and the equivalence of its sign-product notion with exact independence of the bits 'is proved only for three indices'. Here there is a construction for every k, and independence is proved directly as exact pattern counts for every m at most k, for field values first and then for bits, with the level shown exact and Johnson's 1 - 2^(-m) MAX-EkSAT guarantee derandomized at every clause width, where #184 has the 7/8 case. We audited the track on 2026-12-18: all 106 submissions on the research branch and the open pull requests. Sample spaces occur only in #173 (pairwise, optimal) and #184 (lower bounds and 3-wise); no credited record or open PR has a k-wise construction for k >= 4, polynomial evaluation as a sample space, or a MAX-SAT guarantee beyond width three. The nearest neighbours are exactly those two: #173 is the pairwise endpoint with an optimal space, #184 prices every k from below and builds k = 3, and this record builds every k from above. The mathematics is classical (Joffe 1974; Alon, Babai and Itai 1986; Johnson 1974) and no priority is claimed; Lagrange interpolation is Mathlib's. The contribution is the kernel-checked exact-fiber package and its derandomized consequence at full generality.",
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed and no complexity class is formalized. The space has q^k seeds for q variables, which is not optimal: #184's lower bounds allow roughly n^(k/2), and the BCH-based spaces that come closer are not formalized here, so the gap between this construction and #184's bound remains. Variables are the elements of one finite field, so the number of variables is a prime power and at most q distinct variables can be named; labelling an abstract set of n variables by field elements, and fields of a prescribed order, are left to the user. PR #173 and #184 are not imported and no theorem here is stated about their sign or kwise definitions, so comparing the seed count with #184's lower bound is argued in text, not proved as one statement; exact pattern counts do imply unbiased sign products, but that bridge is not a conjunct. The balanced labelling for even q comes from a chosen half of the field, not from the field trace, and no linear structure of the bits is claimed. The MAX-EkSAT clause is a tuple of distinct variables with one forbidden pattern, unweighted, and the good seed is shown to exist by averaging; no search procedure, running time, hardness, almost k-wise or small-bias space, pseudorandom generator or error amplification is formalized.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/0196-6774(86)90019-2",
+      "relationship": "Alon, N., Babai, L. and Itai, A. (1986), A fast and simple randomized parallel algorithm for the maximal independent set problem, Journal of Algorithms 7(4), 567-583: k-wise independent sample spaces, their polynomial constructions and the lower bounds formalized on this track in PR #184."
+    },
+    {
+      "reference": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+      "relationship": "Johnson, D. S. (1974), Approximation algorithms for combinatorial problems, Journal of Computer and System Sciences 9(3), 256-278: the 1 - 2^(-k) guarantee for MAX-SAT with k literals per clause, derandomized here for every k."
+    },
+    {
+      "reference": "https://doi.org/10.1561/0400000009",
+      "relationship": "Luby, M. and Wigderson, A. (2006), Pairwise independence and derandomization, Foundations and Trends in Theoretical Computer Science 1(4), 237-301: survey of k-wise independent spaces, including the polynomial construction, and derandomization by enumeration."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/184",
+      "relationship": "Credited track record with the Alon-Babai-Itai lower bounds and a 3-wise space; its limitations leave every k >= 4 construction unformalized. Not imported, no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/173",
+      "relationship": "Credited track record with the optimal pairwise-independent space and derandomized Max-Cut; the k = 2 endpoint. Not imported, no dependency."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0196-6774(86)90019-2",
+        "title": "A fast and simple randomized parallel algorithm for the maximal independent set problem",
+        "authors": [
+          "Noga Alon",
+          "Laszlo Babai",
+          "Alon Itai"
+        ],
+        "relationship": "k-wise independent sample spaces and the polynomial method behind the construction.",
+        "priority_evidence": "Journal of Algorithms 7(4), 567-583, 1986."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0022-0000(74)80044-9",
+        "title": "Approximation algorithms for combinatorial problems",
+        "authors": [
+          "David S. Johnson"
+        ],
+        "relationship": "Origin of the 1 - 2^(-k) MAX-SAT guarantee derandomized here.",
+        "priority_evidence": "Journal of Computer and System Sciences 9(3), 256-278, 1974."
+      },
+      {
+        "reference": "https://doi.org/10.1561/0400000009",
+        "title": "Pairwise Independence and Derandomization",
+        "authors": [
+          "Michael Luby",
+          "Avi Wigderson"
+        ],
+        "relationship": "Survey presentation of polynomial k-wise spaces and enumeration derandomization.",
+        "priority_evidence": "Foundations and Trends in Theoretical Computer Science 1(4), 237-301, 2006."
+      }
+    ],
+    "discovery_basis": "Classical arguments proved from the definition of polynomial evaluation in the artifact. The one step that does all the work is that evaluation at m distinct points is an additive map which Lagrange interpolation shows surjective for m at most k, so translating seeds identifies every fiber with every other and the common fiber size is forced by counting; bits, clauses and the averaging argument are then counts over those exact fibers, and the (k+1)-point failure is the pigeonhole bound on q^k seeds. We audited the p-vs-np track on 2026-12-18 - 106 submissions and the open pull requests - and found sample spaces only in PR #173 and PR #184, with the gap named above; no priority is claimed and no credited declarations are imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kwise-polynomial-sample-spaces.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/kwise-polynomial-sample-spaces.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Polynomial k-wise independent spaces (Joffe 1974; Alon, Babai and Itai 1986), Johnson's MAX-SAT guarantee (1974) and Lagrange interpolation (through Mathlib) are classical, attributed above; no priority for them is claimed."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Sunflower kernel for d-Hitting Set on pr-171's search: an equivalent instance with ≤ d!·k^d sets (Erdős–Rado), and k^d sets with no (k+1)-sunflower",
+  "claim": "SunflowerKernel.result is stated on pr-171's definitions: search j sets (its bounded search tree on a list of sets sets : List (List α) at budget j), nodes k sets (its node count) and treeBound d k = 1 + d + … + d^k. A sunflower with core Y is written out in the statement: a subfamily P with Y ⊆ S for every S ∈ P and S ∩ T ⊆ Y for distinct S, T ∈ P. For every type α with decidable equality: (1) if sets and sets' have exactly the same hitting sets C : Finset α with |C| ≤ k, then search j sets' = search j sets for every j ≤ k (from pr-171's search correctness, BoundedSearch.result part 1, cited first); (2) Erdős–Rado: every F : Finset (Finset α) whose members have at most d elements and with d!·k^d < |F| contains k+1 sets forming a sunflower; (3) if k+1 sets form a sunflower with core Y, every C with |C| ≤ k that meets all of them meets Y; (4) for k ≥ 1 and every list of sets of length at most d there is sets' with at most d!·k^d sets, each of length at most d and contained in some original set, with exactly the same hitting sets of size ≤ k, the same search answer at every budget j ≤ k, and nodes k sets' ≤ treeBound d k (pr-171's node bound, BoundedSearch.result part 2, applied to sets'); (5) for k ≥ 1 and every d there are k^d sets of exactly d elements of ℕ × ℕ in which every sunflower has at most k sets; (6) for d = 2 (vertex cover) and k ≥ 1 there is sets' with at most 2k² sets and the same search answers at every j ≤ k. Method: (2) by induction on d. A greedy maximal family of pairwise disjoint nonempty sets either has k+1 members (a sunflower with empty core) or covers every nonempty set with a set U of at most k·d points; a pigeonhole count over U, by Finset induction without big operators, finds a point x in more than (d−1)!·k^(d−1) sets; removing x, applying the induction hypothesis and adding x back to the core and petals gives the sunflower. (4) iterates the sunflower rule: replace the k+1 petals by the core, which keeps every hitting set of size ≤ k by (3) and lowers the number of sets by at least k; lists are converted to a Finset of Finsets and back, so duplicate sets and repeated elements are merged. (5) uses the transversals {(i, a_i) : i < d} with every a_i < k: a coordinate outside the core would need k+1 distinct values below k, so the core is a whole petal and the sunflower has one set.",
+  "novelty": "pr-171 (QdanF) states in its limitations: \"The branching is the plain textbook one: no kernelization, reduction rules, measure-and-conquer or improved branching factor is claimed, and tightness is for this algorithm's tree, not a lower bound against other algorithms.\" This record adds the first reduction rule and the first kernel for pr-171's problem: the sunflower rule, with the Erdős–Rado lemma behind it, gives for k ≥ 1 an equivalent instance of at most d!·k^d sets whatever the input size, on which pr-171's search returns the same answers. No credited record or open PR on the track has a sunflower lemma or a kernel. New relative to credited records: the sunflower lemma, the core lemma (3), the kernel with its hitting-set equivalence and the transfer through pr-171's search correctness, and the k^d transversal family (5). The gain is in instance size only: the node bound in (4) is pr-171's treeBound applied to the kernel, not a better search tree or branching factor. The sunflower lemma is Erdős and Rado's (1960) and the sunflower kernel for d-Hitting Set is textbook (Flum–Grohe 2006; Cygan et al. 2015); no priority is claimed. The contribution is the kernel-checked formalization on pr-171's definitions.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "Imported formal dependency: search, nodes and treeBound are used, its search correctness (BoundedSearch.result part 1) gives (1) and the search clause of (4), and its node bound (part 2) gives the node clause of (4); its limitations name the missing kernelization."
+    },
+    {
+      "reference": "P. Erdős, R. Rado, Intersection theorems for systems of sets, Journal of the London Mathematical Society s1-35(1) (1960) 85–90, https://doi.org/10.1112/jlms/s1-35.1.85",
+      "relationship": "The sunflower lemma with the d!·k^d bound formalized in (2). No priority is claimed."
+    },
+    {
+      "reference": "J. Flum, M. Grohe, Parameterized Complexity Theory, Springer, 2006, https://doi.org/10.1007/3-540-29953-X",
+      "relationship": "Textbook presentation of the sunflower kernel for d-Hitting Set formalized in (4)."
+    },
+    {
+      "reference": "M. Cygan, F. V. Fomin, Ł. Kowalik, D. Lokshtanov, D. Marx, M. Pilipczuk, M. Pilipczuk, S. Saurabh, Parameterized Algorithms, Springer, 2015, https://doi.org/10.1007/978-3-319-21275-3",
+      "relationship": "Textbook presentation of the sunflower lemma and the d!·k^d-set kernel for d-Hitting Set in its kernelization chapter."
+    },
+    {
+      "reference": "R. Alweiss, S. Lovett, K. Wu, J. Zhang, Improved bounds for the sunflower lemma, Annals of Mathematics 194(3) (2021) 795–815, https://doi.org/10.4007/annals.2021.194.3.5",
+      "relationship": "Improves the Erdős–Rado threshold to roughly (C·k·log d)^d up to lower-order factors; not formalized here, the bound used is the classical d!·k^d."
+    },
+    {
+      "reference": "J. F. Buss, J. Goldsmith, Nondeterminism within P*, SIAM Journal on Computing 22(3) (1993) 560–572, https://doi.org/10.1137/0222038",
+      "relationship": "Source of Buss's vertex-cover kernel with at most k² edges, which is stronger than the 2k² sets that (6) gives for d = 2."
+    }
+  ],
+  "research_direction": "Parameterized complexity on the track: kernels and reduction rules for hitting set on pr-171's bounded search tree",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1112/jlms/s1-35.1.85",
+        "title": "Intersection Theorems for Systems of Sets",
+        "authors": [
+          "Paul Erdős",
+          "Richard Rado"
+        ],
+        "relationship": "Source of the sunflower lemma and its d!·k^d bound formalized here.",
+        "priority_evidence": "Published in Journal of the London Mathematical Society s1-35(1), 1960, pages 85–90."
+      },
+      {
+        "reference": "https://doi.org/10.1007/3-540-29953-X",
+        "title": "Parameterized Complexity Theory",
+        "authors": [
+          "Jörg Flum",
+          "Martin Grohe"
+        ],
+        "relationship": "Textbook source of the sunflower kernel for d-Hitting Set.",
+        "priority_evidence": "Springer, Texts in Theoretical Computer Science (EATCS Series), 2006."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-319-21275-3",
+        "title": "Parameterized Algorithms",
+        "authors": [
+          "Marek Cygan",
+          "Fedor V. Fomin",
+          "Łukasz Kowalik",
+          "Daniel Lokshtanov",
+          "Dániel Marx",
+          "Marcin Pilipczuk",
+          "Michał Pilipczuk",
+          "Saket Saurabh"
+        ],
+        "relationship": "Textbook presentation of the sunflower lemma and the d-Hitting Set kernel.",
+        "priority_evidence": "Springer textbook, 2015."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/171",
+        "title": "Bounded search tree for hitting set",
+        "authors": [
+          "QdanF (pr-171)"
+        ],
+        "relationship": "Supplies search, nodes, treeBound, the search correctness and node bound used here, and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #171), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 the records on the research branch of MuncleUscles/p-vs-np were read; pr-171's limitations name the missing kernelization and reduction rules. A search of all pull requests (open and closed) for sunflower, kernel, hitting set and vertex cover found #34 and #58 (vertex-cover correspondences with CNF models), #154 (a coordinate hitting set inside a decision-tree argument), #192 (König and Hall for bipartite graphs) and the dependency #171; none has a sunflower lemma or a kernel, and no open PR overlaps. No search for external proof-assistant formalizations was made. The proof was written against pr-171's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sunflower-hitting-set-kernel.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sunflower-hitting-set-kernel.json --lean (dependency pr-171 fetched by exact bundle hash; pr-171 has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-171-a0a703c9d988-3efce3f66196",
+      "use": "The statement uses its search, nodes and treeBound. BoundedSearch.result.1 (search at budget j succeeds iff some Finset of at most j elements hits every set) is cited first, in the lemma transfer behind conjunct 1, and gives the search clause of conjunct 4 and conjunct 6; BoundedSearch.result.2.1 (nodes k sets ≤ treeBound d k for sets of length ≤ d) is applied to the kernel for the node clause of conjunct 4.",
+      "importance": "Essential: the search whose answers the kernel preserves, its correctness and its node bound are pr-171's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The sunflower lemma is Erdős and Rado's; the sunflower kernel is textbook (Flum–Grohe; Cygan et al.); the search, its correctness and its node bound are pr-171's (QdanF). No third-party code was copied."
+  },
+  "limitations": "A formalization of classical results; no new mathematics and no P-versus-NP consequence is claimed. The node bound in (4) is pr-171's treeBound applied to the kernel, not a better search tree: the gain is instance size only. The kernel is existential: no reduction algorithm and no running time (polynomial or otherwise) is formalized, nor FPT or kernel lower bounds. The search-answer clauses alone are met by trivial instances (for a no-instance the list [[]]); what makes (4) a kernel is the hitting-set equivalence together with the subset condition, and (6) keeps only size and search answers, so it is a restatement of (4) for d = 2, not more. For d = 2, 2k² sets is weaker than Buss's kernel with at most k² edges; this is not the standard vertex-cover kernel, and no crown or LP kernel is attempted, nor Abu-Khzam's O(k^(d−1))-vertex kernel. d!·k^d is the classical Erdős–Rado bound, not the Alweiss–Lovett–Wu–Zhang or Rao improvements; (5) shows the threshold cannot drop below k^d, and the gap between k^d and d!·k^d is the subject of the sunflower conjecture. (5) bounds the sunflower lemma's threshold, not kernel size in general. (4) to (6) need k ≥ 1. Sets are lists: size counts list length, and duplicates are merged in the kernel. The official verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, assembled like the verifier, and SunflowerKernel.result depends only on propext, Classical.choice and Quot.sound."
+}

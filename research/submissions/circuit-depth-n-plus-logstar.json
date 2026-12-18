@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Selector recursion on pr-102's circuits: every function of n ≤ 2^4109 + 4106 variables has depth ≤ n + 4, narrowing #195's n + ⌈log₂ n⌉",
+  "claim": "DepthLogStar.result works on pr-102's straight-line circuits (Circ n s, eval), imported through pr-195, with pr-195's depth (longest gate path to the output wire). Conjuncts: (1) pr-195's counting lower bound, restated (CircuitDepth.result part 5): if n ≥ 1, 16n ≤ 2^m and m·2^d ≤ 2ⁿ, some f : (Fin n → Bool) → Bool has d < depth C for every circuit C computing it, so worst-case depth is ≥ n − log₂log₂ n − O(1). (2) Selector step: if k, m, d ≥ 1, k ≤ 2^d and every m-variable function has a circuit of depth ≤ d, then every (k + m)-variable function has a circuit of depth ≤ k + d + 1. Writing x = (u, v) with |u| = k, f is the OR over all a ∈ {0,1}^k of [u = a] ∧ f(a, v): the selector [u = a] is pr-195's balanced literal AND mt (depth ≤ d as k ≤ 2^d), f(a, ·) is a depth-d formula obtained by unfolding a circuit with pr-195's tf_ok and relabelling its inputs, the OR is a balanced tree of depth k, and pr-195's compiler of_fm turns the formula back into a circuit of the same depth. (3) With lev 0 = 2 and lev (r + 1) = lev r + 2^(lev r + r + 1): for all r and 1 ≤ n ≤ lev r, every n-variable function has a circuit of depth ≤ n + r + 1 (induction on r; the base is pr-195's DNF bound with k = 1, the step applies (2) with m = lev r, d = lev r + r + 1 and k = n − lev r). (4) 2^(lev r) ≤ lev (r + 1) for all r, so lev r is at least a tower of r + 1 twos. (5) lev 1 = 10, lev 2 = 4106 and lev 3 = 2^4109 + 4106. (6) Every function of 1 ≤ n ≤ 2^4109 + 4106 variables has a circuit of depth ≤ n + 4. Informal reading, not part of the statement (log* is not defined there): the least r with n ≤ lev r is at most log* n + O(1) by (4), so (3) gives worst-case depth ≤ n + log* n + O(1).",
+  "novelty": "pr-195's limitations (ours) say: \"The upper bound is n + ⌈log₂ n⌉; the classical upper bounds of McColl–Paterson (n + 1) and Gashkov (n − log₂log₂ n + O(1)) are not formalized, so a gap of about log₂ n + log₂log₂ n remains between the proved bounds.\" This record narrows that upper bound: n + r + 1 for n ≤ lev r, i.e. n + 4 for every n ≤ 2^4109 + 4106 and, read informally, n + log* n + O(1). It does not close the gap: about log* n + log₂log₂ n remains against the lower bound n − log₂log₂ n − O(1). New on the ledger is the selector recursion (2) and its iteration (3)–(6): no credited record bounds depth below n + ⌈log₂ n⌉ on any model. It reuses pr-195's components (depth, balanced selector mt, unfolding tf_ok, compiler of_fm, DNF base case) and adds input relabelling, a balanced OR over the 2^k settings of u, and the threshold sequence lev. #161 (ours) is Spira's formula balancing on pr-101's formulas (depth O(log L) from leaf size L), a different result. The mathematics is classical: Spira (1971) proved depth ≤ n + log₂log₂…log₂ n (k-fold) for n > N(k), and Preparata–Muller (1971) gave thresholds with depth n for n ≤ 8, n + 1 for n ≤ 264 and n + 2 for n ≤ 2^264 + 264, both as reported by McColl–Paterson, whose n + 1 for all n (1977) is stronger than this record. No priority is claimed; the contribution is the kernel-checked formalization on the track's circuit model.",
+  "prior_art": [
+    {
+      "reference": "P. M. Spira, On the time necessary to compute switching functions, IEEE Transactions on Computers C-20(1) (1971) 104–105, https://doi.org/10.1109/T-C.1971.223089",
+      "relationship": "For every fixed k, depth ≤ n + log₂log₂…log₂ n (k-fold) for n > N(k), as reported by McColl–Paterson. The bound n + log* n + O(1) read off (3) is of this iterated kind; no priority is claimed."
+    },
+    {
+      "reference": "F. P. Preparata, D. E. Muller, On the delay required to realize Boolean functions, IEEE Transactions on Computers C-20(4) (1971) 459–461, https://doi.org/10.1109/T-C.1971.223266",
+      "relationship": "Depth n for n ≤ 8, n + 1 for n ≤ 264, n + 2 for n ≤ 2^264 + 264, and so on (as reported by McColl–Paterson): the same tower-of-thresholds shape as lev in (3), with better constants than this record."
+    },
+    {
+      "reference": "W. F. McColl, M. S. Paterson, The depth of all Boolean functions, SIAM Journal on Computing 6(2) (1977) 373–380, https://doi.org/10.1137/0206026; report version: Theory of Computation Report 7 (CS-RR-007), University of Warwick, 1975, https://wrap.warwick.ac.uk/id/eprint/46304",
+      "relationship": "Depth ≤ n + 1 for every n, stronger than this record and not formalized. Its introduction is the source for the Spira and Preparata–Muller bounds quoted here."
+    },
+    {
+      "reference": "Accepted track contribution pr-195-717c56b9bae4-a33d7a5eb194 (circuit-depth-hardest-function, PR #195), ours",
+      "relationship": "Imported formal dependency: its counting lower bound is conjunct (1), its DNF bound is the base case of (3), and its depth measure, selector mt, unfolding tf_ok and compiler of_fm build the selector step (2)."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102), by @MuncleUscles",
+      "relationship": "Circuit model Circ, eval, imported through pr-195's closure (via pr-150)."
+    },
+    {
+      "reference": "Accepted track contribution pr-161-a14db19d32d4-f17f099e750b (spira-formula-balancing, PR #161), ours",
+      "relationship": "Formula size versus depth on pr-101's De Morgan formulas; a different result, not imported."
+    }
+  ],
+  "research_direction": "Circuit complexity of the hardest Boolean function on the track's model: worst-case depth",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/T-C.1971.223089",
+        "title": "On the Time Necessary to Compute Switching Functions",
+        "authors": [
+          "P. M. Spira"
+        ],
+        "relationship": "Classical iterated-logarithm upper bound n + log₂…log₂ n on depth, of which (3) is a formalized instance of the same kind.",
+        "priority_evidence": "Published in IEEE Transactions on Computers C-20(1), January 1971, pages 104–105."
+      },
+      {
+        "reference": "https://doi.org/10.1109/T-C.1971.223266",
+        "title": "On the Delay Required to Realize Boolean Functions",
+        "authors": [
+          "F. P. Preparata",
+          "D. E. Muller"
+        ],
+        "relationship": "Classical tower-of-thresholds depth bounds (n + 1 up to 264, n + 2 up to 2^264 + 264), the same shape as lev with better constants.",
+        "priority_evidence": "Published in IEEE Transactions on Computers C-20(4), April 1971, pages 459–461."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0206026",
+        "title": "The Depth of All Boolean Functions",
+        "authors": [
+          "W. F. McColl",
+          "M. S. Paterson"
+        ],
+        "relationship": "Stronger n + 1 bound, not formalized; its introduction reports Spira's and Preparata–Muller's bounds.",
+        "priority_evidence": "Published in SIAM Journal on Computing 6(2), 1977, pages 373–380; earlier as University of Warwick Theory of Computation Report 7 (CS-RR-007), August 1975, https://wrap.warwick.ac.uk/id/eprint/46304."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/195",
+        "title": "Depth of the hardest n-variable function on pr-102's circuits: n − log₂log₂ n − O(1) ≤ worst-case depth ≤ n + ⌈log₂ n⌉",
+        "authors": [
+          "filipmm (pr-195)"
+        ],
+        "relationship": "Supplies the imported depth measure, selector, unfolding, compiler, DNF base case and lower bound, and names the gap narrowed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #195), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 pr-195's limitations named the gap between its upper bound n + ⌈log₂ n⌉ and its lower bound. A search of all pull requests (open and closed) for depth, McColl, Preparata and log* found no record or open PR bounding depth below n + ⌈log₂ n⌉ on any model. The classical attributions were checked against the introduction and references of McColl–Paterson's 1975 Warwick report, and the three DOIs against Crossref. No search for external proof-assistant formalizations was made. The proof was written against pr-195's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/circuit-depth-n-plus-logstar.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/circuit-depth-n-plus-logstar.json --lean (dependency pr-195, and through it pr-150 and pr-102, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-195-717c56b9bae4-a33d7a5eb194",
+      "use": "CircuitDepth.result part 5 (the counting lower bound) is cited first, as conjunct (1). Part 3 (the DNF bound, with k = 1) is the base case of levels. Its depth, Fm, fd, fl, xe, upd, the balanced literal AND mt with mt_ev, mt_fd and mt_fl, the unfolding tf_ok and the depth-preserving compiler of_fm build the selector step (2). pr-102's Circ and eval, in its closure, are the circuit model of the whole statement.",
+      "importance": "Essential: the depth measure, the selector gadget, the circuit–formula translations and the base case all come from it; conjunct (1) only restates its lower bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The iterated depth bound is classical (Spira; Preparata–Muller); the circuit model is pr-102's and the depth measure, selector, unfolding, compiler and base case pr-195's. No third-party code was copied."
+  },
+  "limitations": "An upper bound only, of classical kind; no P-versus-NP consequence is claimed. Proved: depth ≤ n + r + 1 for n ≤ lev r, with lev r at least a tower of r + 1 twos, hence depth ≤ n + 4 for n ≤ 2^4109 + 4106; the reading n + log* n + O(1) is informal, as log* is not in the statement. This is weaker than McColl–Paterson's n + 1 for all n (and than Preparata–Muller's thresholds), and Gashkov's n − log₂log₂ n + O(1) is not formalized, so a gap of about log* n + log₂log₂ n remains against the lower bound n − log₂log₂ n − O(1) of (1). Side conditions: (1), (3) and (6) need n ≥ 1, and (2) needs k, m, d ≥ 1 and k ≤ 2^d. Depth and size are not bounded together: the circuits are compiled formulas with up to 2^(n + r + 1) gates, of order 2ⁿ or more, and come from existence proofs. No explicit function is shown to need large depth. Conjunct (1) restates pr-195's credited counting bound. Depth convention is pr-195's. The worker's verifier check has not yet run on the submitted artifact; it compiled locally in the pinned Lean 4.36 image, assembled like the verifier, and DepthLogStar.result depends only on propext, Classical.choice and Quot.sound."
+}

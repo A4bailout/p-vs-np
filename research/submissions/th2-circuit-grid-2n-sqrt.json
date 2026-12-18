@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "construction",
+  "title": "Th₂ⁿ has a monotone circuit of 2n + 6⌊√n⌋ + 7 gates on pr-102's model, so with #181's 2n − 3 its circuit size is 2n + O(√n)",
+  "claim": "GridTh2.result works in pr-102's circuit model (Op, Circ n s, vals, eval; any of the 16 binary operations per gate, a wire not yet computed reads false), imported through pr-181. Let |x| be the number of true inputs of x : Fin n → Bool and Th₂ⁿ(x) = decide (2 ≤ |x|). Three conjuncts. (1) pr-181's lower bound, restated by citing GateElim.result.2.2.1: for all n, s and every C : Circ n s with eval C x = Th₂ⁿ(x) for all x, or eval C x = !Th₂ⁿ(x) for all x, 2n ≤ s + 3. (2) For n > 0 there are s ≤ 2n + 6⌊√n⌋ + 7 (⌊√n⌋ = Nat.sqrt n) and C : Circ n s with eval C x = Th₂ⁿ(x) for all x, in which every gate operation is monotone in both arguments (a ≤ c and b ≤ d imply op a b ≤ op c d; the gates used are ∧, ∨ and the constant 0). (3) For n > 0 the circuit size of Th₂ⁿ, the least s such that some C : Circ n s computes Th₂ⁿ (any gates allowed), exists and satisfies 2n ≤ s + 3 and s ≤ 2n + 6⌊√n⌋ + 7, i.e. 2n − 3 ≤ s ≤ 2n + 6⌊√n⌋ + 7, so the leading constant is 2. (3) is a corollary of (1) and (2). Construction for (2): put input i in row ⌊i/m⌋ and column i mod m with m = ⌊√n⌋. Two distinct inputs differ in their row or in their column, so Th₂ⁿ(x) = Th₂(row ORs) ∨ Th₂(column ORs). The row ORs and the column ORs are running ORs, n gates each; each inner Th₂ is #181's chain of three gates per argument (t = some-one-so-far ∧ w, some-one-so-far ∨ w, two-so-far ∨ t), re-implemented here on wires instead of inputs, over the p = ⌊(n−1)/m⌋ + 1 row ORs and the m column ORs; one final OR. The gate count is 2n + 3p + 3m + 1 ≤ 2n + 6⌊√n⌋ + 7 since p ≤ m + 2 (lemma grid states it for every 1 ≤ m ≤ n).",
+  "novelty": "pr-181 (#181, ours) states in its limitations: \"Between 2n − 3 and 3n the circuit size of Th₂ⁿ is not determined, and the constant 3 of the upper bound is not optimized.\" This record closes the leading term: the 3n upper bound is replaced by 2n + 6⌊√n⌋ + 7, which with #181's 2n − 3 fixes the circuit size of Th₂ⁿ on pr-102's model at 2n + O(√n), leading constant 2. The circuit is also monotone gate by gate. No credited record gives a circuit for Th₂ⁿ with fewer than 3n gates; the threshold-two records #107, #108, #117, #118 and #157 concern formula size and depth, not circuit size. The construction is not new: it is Adleman's row/column grid (announced in the 1970s, first in print in Bloniarz's 1979 thesis; Wegener's book, Ch. 6 Theorem 2.3, proves Cm(Tₖⁿ) ≤ kn + o(n) by the same partition idea, after Dunne 1984). Our version is cruder than Adleman's 2n + 2√n + O(n^{1/4}). Conjunct (1) restates #181 and (3) is a corollary of (1) and (2). No priority is claimed; the contribution is the kernel-checked formalization on the track's circuit model.",
+  "prior_art": [
+    {
+      "reference": "P. A. Bloniarz, The complexity of monotone Boolean functions and an algorithm for finding shortest paths on a graph, PhD thesis, MIT, 1979 (MIT/LCS/TR-238), https://dspace.mit.edu/handle/1721.1/149519",
+      "relationship": "First printed account of Adleman's row/column grid circuit for Th₂ⁿ with 2n + 2√n + O(n^{1/4}) monotone gates, and Bloniarz's own results on the monotone complexity of Th₂ⁿ. Conjunct (2) formalizes a cruder version of the grid."
+    },
+    {
+      "reference": "I. Wegener, The Complexity of Boolean Functions, Wiley-Teubner 1987, Ch. 6 §2 Theorem 2.3 and §3 Theorem 3.1, https://eccc.weizmann.ac.il/resources/pdf/cobf.pdf",
+      "relationship": "Textbook source: Theorem 2.3 (Cm(Tₖⁿ) ≤ kn + o(n) for constant k, announced by Adleman and proved by Dunne 1984) is built from partitions of the inputs, the k = 2 case being the grid used here; Theorem 3.1 collects the monotone bounds for Th₂ⁿ, part iii) from Bloniarz (79)."
+    },
+    {
+      "reference": "I. S. Sergeev, On the complexity of monotone circuits for threshold symmetric Boolean functions, Diskretnaya Matematika 32(1) (2020) 81–109, https://doi.org/10.4213/dm1547",
+      "relationship": "Studies the monotone circuit complexity of threshold functions, including lower bounds for Th₂ⁿ. Not formalized; conjunct (2)'s circuit is not shown optimal among monotone circuits."
+    },
+    {
+      "reference": "A. Krapivin, B. Przybocki, B. Subercaseaux, Near-Optimal Encodings of Cardinality Constraints, arXiv:2603.28954 (2026), https://arxiv.org/abs/2603.28954",
+      "relationship": "Recent account of the history (Adleman 1976, Bloniarz 1979, Sergeev) and a monotone Th₂ⁿ circuit improving Adleman's √n term. Not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-181-50043f9bb986-4bf613048db4 (schnorr-gate-elimination-th2, PR #181), ours",
+      "relationship": "Imported formal dependency: its lower bound 2n ≤ s + 3 for Th₂ⁿ and its negation is conjunct (1) and the lower half of (3); its 3n-gate chain is the inner Th₂ of the grid; its limitations name the gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-102-6b353c2e9a37-8d90174531b5 (shannon-circuit-counting, PR #102), by @MuncleUscles",
+      "relationship": "Circuit model Op, Circ, vals, eval and vals_input, imported through pr-181 (transitive dependency only)."
+    },
+    {
+      "reference": "Accepted track contribution pr-157-0066451534f6-cd89292579d3 (krichevskii-nonmonotone-th2, PR #157), ours, and the threshold-two depth records #107, #108, #117, #118",
+      "relationship": "Not imported. Formula size (about n log₂ n) and formula depth of Th₂ⁿ; contrasted with the 2n + O(√n) circuit size here."
+    }
+  ],
+  "research_direction": "Boolean circuit size of explicit functions on pr-102's model: threshold functions",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://dspace.mit.edu/handle/1721.1/149519",
+        "title": "The Complexity of Monotone Boolean Functions and an Algorithm for Finding Shortest Paths on a Graph",
+        "authors": [
+          "Peter Anthony Bloniarz"
+        ],
+        "relationship": "Source of the grid construction (attributed there to Adleman) that conjunct (2) formalizes in a cruder form.",
+        "priority_evidence": "MIT PhD thesis, technical report MIT/LCS/TR-238, dated January 1979 on the report (MIT DSpace lists 1980-06)."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/resources/pdf/cobf.pdf",
+        "title": "The Complexity of Boolean Functions",
+        "authors": [
+          "Ingo Wegener"
+        ],
+        "relationship": "Textbook treatment of the partition construction (Ch. 6, Theorem 2.3) and of the monotone bounds for Th₂ⁿ (Ch. 6, Theorem 3.1).",
+        "priority_evidence": "Published by Wiley-Teubner, 1987."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2603.28954",
+        "title": "Near-Optimal Encodings of Cardinality Constraints",
+        "authors": [
+          "Andrew Krapivin",
+          "Benjamin Przybocki",
+          "Bernardo Subercaseaux"
+        ],
+        "relationship": "States Adleman's 2n + 2√n + O(n^{1/4}) monotone circuit for Th₂ⁿ and its history; context for how far the √n term of conjunct (2) is from the best known.",
+        "priority_evidence": "arXiv preprint submitted 30 March 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/181",
+        "title": "Schnorr's gate elimination on pr-102's circuits: Th₂ⁿ needs ≥ 2n − 3 gates and has a 3n-gate circuit (first explicit circuit lower bound)",
+        "authors": [
+          "filipmm (pr-181)"
+        ],
+        "relationship": "Supplies the imported lower bound (conjunct (1)) and names the gap \"Between 2n − 3 and 3n the circuit size of Th₂ⁿ is not determined\" closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #181), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 the records on the research branch of MuncleUscles/p-vs-np (tip fe21348e) and all pull requests (open, merged and closed) were read. pr-181's limitations leave the circuit size of Th₂ⁿ between 2n − 3 and 3n; the other threshold-two records (#107, #108, #117, #118, #157) bound formula size or depth, and no record or open PR gives a circuit for Th₂ⁿ below 3n gates. The construction was taken from the literature (Adleman's grid via Bloniarz 1979 and Wegener's book). No search for external proof-assistant formalizations was made. The proof was written against pr-181's and pr-102's exact sources and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/th2-circuit-grid-2n-sqrt.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/th2-circuit-grid-2n-sqrt.json --lean (dependency pr-181, and through it pr-102, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-181-50043f9bb986-4bf613048db4",
+      "use": "GateElim.result.2.2.1 (every circuit computing Th₂ⁿ or its negation has 2n ≤ s + 3) is cited first, as conjunct (1), and again in (3) for the lower bound on the minimum size. Its lemmas gate_val and vals_stable evaluate the grid circuit gate by gate. pr-102's Op, Circ, vals, eval and vals_input, in pr-181's dependency closure, are the circuit model of the whole statement. The inner Th₂ chain follows pr-181's three-gates-per-input circuit, re-implemented here on arbitrary wires.",
+      "importance": "Essential for the lower half: conjunct (1) and the bound 2n − 3 ≤ s in (3) are pr-181's theorem, and without it (2) alone would not pin the leading constant. The grid circuit (2) needs only pr-102's model and two of pr-181's evaluation lemmas."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The grid construction is Adleman's as reported by Bloniarz (1979) and in Wegener's book; the lower bound is pr-181's (Schnorr) and the circuit model pr-102's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a known construction (Adleman's grid, Bloniarz 1979, Wegener's book); no new mathematics and no P-versus-NP consequence is claimed. Conjunct (1) restates pr-181 and (3) is a corollary of (1) and (2). The bound 2n + 6⌊√n⌋ + 7 is cruder than Adleman's 2n + 2√n + O(n^{1/4}): the row and column ORs cost n gates each (the first gate of each row and the first m column gates only copy an input), and each inner Th₂ uses three gates per argument instead of a recursive grid. It beats pr-181's 3n only for n ≥ 50 (it equals 3n at n = 49 and is larger below). The lower-order term is not determined: over the full binary basis the size of Th₂ⁿ is only placed between 2n − 3 and 2n + 6⌊√n⌋ + 7, a Θ(√n) gap, and whether the known optimum has a √n term is not addressed. Monotone lower bounds for Th₂ⁿ (Sergeev 2020) are not formalized, so (2) is not shown optimal among monotone circuits. Monotonicity is stated gate by gate inside pr-102's model (each gate operation is monotone in both arguments), not in a separate monotone model. (2) and (3) need n > 0, and (2) is for Th₂ⁿ only, not its negation. The circuits come from existence proofs. The official verifier check has not yet run on the submitted artifact; a local run of the pinned verifier (b02a481, Lean 4.36 image) passed with proof_body_uses = [pr-181], and GridTh2.result depends only on propext, Classical.choice and Quot.sound."
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Hypercube Tseitin formulas have resolution width at most 2^d + d − 1, via a 2^d − 1 binary-order cut bound fed into pr-87's sweep",
+  "claim": "HypercubeUpper.result works on pr-71's resolution and Tseitin encoding (Res, TAx, bd) on the hypercube Q_d, d = m + 1, n = 2^d vertices, in pr-85's encoding: vertices Fin d → Bool, and slot i of vertex v is the edge variable (i, v with bit i cleared) (hnb, restated because pr-85 and pr-87 cannot share a verifier closure). (1) For every charge χ with odd total, the Tseitin formula on Q_d has a resolution refutation of width 2^d + d − 1 (written 2^(m+1) + m). (2) There is a vertex order u (the binary order, coordinate 0 most significant) that lists every vertex of Q_d exactly once among the indices below 2^d, and for every i ≤ 2^d the edge boundary of {u 0, …, u (i−1)} has at most 2^d − 1 edges. Part (2) is proved by splitting Q_(m+2) into the two slices x_0 = 0 and x_0 = 1: the boundary of any set is covered by the lifted boundaries of its two slices plus one direction-0 edge for each point lying in exactly one slice. A binary-order prefix of size i ≤ 2^d fills part of the lower slice (at most (2^d − 1) + i edges); one of size 2^d + r fills the lower slice and part of the upper one (at most (2^d − 1) + (2^d − r) edges); induction on d gives 2^(d+1) − 1. Part (1) applies pr-87's theorem (width w when every prefix boundary plus the d incidence slots is at most w) to this order, with odd-charge unsatisfiability from pr-84's handshake theorem. With pr-164's lower bound n/2 = 2^(d−1) on the same encoding, the resolution width of odd-charge hypercube Tseitin formulas lies between 2^(d−1) and 2^d + d − 1.",
+  "novelty": "The new content is the binary-order prefix boundary bound for the hypercube (every prefix of the binary order of Q_d has at most 2^d − 1 boundary edges, by the two-slice recursion), fed into pr-87's vertex sweep; it closes the gap pr-87 names (\"No new torus or hypercube instance is given: the torus vertex sweep (about 2n + O(1)) and the hypercube remain open on the track\") and the one pr-164 names (\"n/2 is the limit of boundary expansion and no matching upper bound on Q_d is formalized\"). pr-85 also lists \"Existence of refutations is not formalized\". No credited record bounds any cut of the hypercube or gives a hypercube refutation of any width; the torus instance (#153, row-major order) uses a different graph and a different cut argument. The result makes the hypercube width Θ(n) on the ledger, tight up to a factor 2 plus d against pr-164.",
+  "prior_art": [
+    {
+      "reference": "M. Alekhnovich, A. Razborov, Satisfiability, branch-width and Tseitin tautologies, Computational Complexity 20 (2011), https://doi.org/10.1007/s00037-011-0033-1",
+      "relationship": "Relates Tseitin refutation complexity to graph width parameters; cutwidth-style upper bounds of this kind are classical."
+    },
+    {
+      "reference": "Accepted track contribution pr-87-49108d909fc5-fee5c09757f4 (tseitin-cutwidth-complete-upper, PR #87)",
+      "relationship": "Imported formal dependency: TseitinCut.result part (1), the vertex-sweep width bound, is applied. Its limitations name the hypercube as open."
+    },
+    {
+      "reference": "Accepted track contribution pr-85-da8ed4324705-be63be8d54d0 (tseitin-hypercube-size, PR #85)",
+      "relationship": "Source of the hypercube encoding hnb restated here and of the first width lower bound on Q_d. Not imported: it cannot share a verifier closure with pr-87."
+    },
+    {
+      "reference": "Accepted track contribution harper-edge-isoperimetry (PR #164)",
+      "relationship": "Width lower bound n/2 on the same encoding; names the missing upper bound on Q_d. Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-84-2a6c916b850b-c7e4c08d5b43 (tseitin-torus-width, PR #84)",
+      "relationship": "Its general handshake theorem (TseitinTorus.result part 1) gives odd-charge unsatisfiability; used through pr-87's closure, not declared."
+    },
+    {
+      "reference": "Accepted track contribution torus-tseitin-sweep-width (PR #153)",
+      "relationship": "The torus instance of pr-87's sweep (row-major order, cut 2n + 2). Not imported."
+    }
+  ],
+  "research_direction": "Resolution width of hypercube Tseitin formulas: an upper bound matching the credited lower bounds",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/87",
+        "title": "Tseitin refutations of width cutwidth + degree on any graph",
+        "authors": [
+          "acastellana (pr-87)"
+        ],
+        "relationship": "Supplies the general sweep theorem applied here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #87), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/85",
+        "title": "Tseitin formulas on the hypercube: edge isoperimetry, resolution width ≥ n/4, and a 2^Ω(n/log n) dag-like resolution size lower bound",
+        "authors": [
+          "acastellana (pr-85)"
+        ],
+        "relationship": "Supplies the hypercube encoding restated here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #85), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/164",
+        "title": "Harper's exact edge-isoperimetric inequality on the hypercube, tight on subcubes, with Tseitin resolution width n/2 on Q_d",
+        "authors": [
+          "filipmm (pr-164)"
+        ],
+        "relationship": "Supplies the matching lower bound n/2 and names the missing upper bound.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #164), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the records on the research branch of MuncleUscles/p-vs-np and all open and closed pull requests were read; pr-87, pr-85 and #164 name a hypercube width upper bound as missing, and no pull request gives one (#135, closed, only claimed existence of refutations). Declaring pr-85 together with pr-87 fails the pinned verifier locally (\"Candidate changed trusted declaration: …TseitinCut.fal\"), so pr-85's encoding is restated. The proof was written against pr-87's, pr-84's and pr-71's exact sources and passes the pinned full-Lean verifier locally; HypercubeUpper.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-87-49108d909fc5-fee5c09757f4",
+      "use": "Part (1) applies the selected theorem's TseitinCut.result.1 to the binary order, with the prefix boundary bound of part (2), the d incidence slots, and odd-charge unsatisfiability from pr-84's TseitinTorus.result.1 (in pr-87's closure).",
+      "importance": "Essential: turns the cut bound into a refutation width bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The sweep theorem is pr-87's, the hypercube encoding pr-85's, the handshake theorem pr-84's and the resolution and Tseitin definitions pr-71's. No third-party code was copied."
+  },
+  "limitations": "Width only: the size of the refutations is not bounded. The binary order is not an optimal layout (the cutwidth of Q_d is known to be about 2^(d+1)/3), so the constant is not optimal, and a factor 2 (plus d) gap to pr-164's n/2 remains. The hypercube encoding (Vx, Ex, hnb) is restated, textually identical to pr-85's but as new constants, because declaring pr-85 with pr-87 fails the pinned verifier (pr-82's imports in pr-85's closure change pr-87's TseitinCut.fal); so the lower bounds of pr-85 and #164 are not linked formally, and odd-charge unsatisfiability is re-derived from pr-84's handshake theorem as pr-85 does. pr-84 is used through pr-87's closure without being declared. The closure (pr-87, pr-84, pr-71, pr-57) has depth 4, the verifier's limit, so no future bundle can declare this one. Passed the pinned full-Lean verifier locally; the official check has not yet run. No P-versus-NP consequence is claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hypercube-tseitin-width-upper.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hypercube-tseitin-width-upper.json --lean (dependency pr-87 fetched by exact bundle hash)."
+  }
+}

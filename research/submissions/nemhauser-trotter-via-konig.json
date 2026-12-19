@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Nemhauser–Trotter 2k-vertex kernel for vertex cover via König on the double cover (pr-192): half-integral LP, V0/V1/V½ partition, persistence",
+  "claim": "NemhauserTrotter.result takes a finite type V with a Bool adjacency adj that is loopless (adj v v = false) and symmetric (adj u v = adj v u). It returns A B : Finset V and proves, with V1 = A ∩ B, V0 = univ \\ (A ∪ B), V½ = (A ∪ B) \\ (A ∩ B), and 'S is a vertex cover' meaning adj u v = true → u ∈ S ∨ v ∈ S: (1) LP half-integrality in doubled ℕ form: every w : V → ℕ with 2 ≤ w u + w v on every edge has A.card + B.card ≤ ∑ v, w v, and the weight w v = [v∈A] + [v∈B] is feasible on every edge with sum A.card + B.card. (2) V0 is independent and every neighbour of a V0 vertex lies in V1. (3) Every vertex cover T of G[V½] (u, v ∈ V½, adj u v = true → u ∈ T ∨ v ∈ T) satisfies V½.card ≤ 2 * T.card. (4) Persistence: some minimum vertex cover S of G (S.card ≤ T.card for every vertex cover T) has V1 ⊆ S and S ∩ V0 = ∅. (5) Kernel: for every k : ℕ, G has a vertex cover of size ≤ k iff V1.card ≤ k and G[V½] has a vertex cover of size ≤ k − V1.card; and if G has a vertex cover of size ≤ k then V½.card ≤ 2 * (k − V1.card), so the reduced instance G[V½] has at most 2k vertices. Part (1) applies KonigHall.result on the bipartite double cover r u v := adj u v to obtain a König matching M and cover (A, B) with M.card = A.card + B.card, then bounds ∑ w below by summing w u + w v over the matching edges (each side injective). Part (2) uses the double-cover cover property and symmetry. Part (3) puts weight 2 on V1 ∪ (T ∩ V½), a cover of G, and uses (1). Part (4) takes any vertex cover S and the weight y = [S∩V0] + [V1] + [V1∩S] + [V½] (2·1_A+1_B lowered by 1 on V1 \\ S, raised by 1 on V0 ∩ S); y is a doubled fractional cover, so (1) gives |V1 \\ S| ≤ |V0 ∩ S|, hence (S \\ V0) ∪ V1 is a vertex cover no larger than S. Part (5) applies (4) to a cover of size ≤ k for the forward direction, lifts a G[V½] cover T to V1 ∪ (T ∩ V½) for the converse, and uses (3) for the size bound. ",
+  "novelty": "The new steps are the double-cover construction that turns pr-192's König matching into the doubled vertex-cover LP lower bound, and the perturbation argument that uses this bound to move any minimum vertex cover onto V1 and off V0, which yields the exact Nemhauser–Trotter kernel with at most 2k vertices on pr-192's model. König's theorem is cited as KonigHall.result on a new graph (the bipartite double cover), not re-proved. It addresses gaps named by credited records: pr-194 (pr-194-0fe44599b3fa-73747fcd9d1a) states \"no crown or LP kernel is attempted\"; pr-192 (pr-192-18893b82a549-521cc880a3cd) states \"weighted matching and Egervary's theorem, fractional matching and cover LP duality, Menger's theorem, edge-disjoint paths and Dilworth decomposition are not formalized\"; pr-171 (pr-171-a0a703c9d988-3efce3f66196) states \"no kernelization, reduction rules, measure-and-conquer or improved branching factor is claimed\". No credited record formalizes LP half-integrality, a linear vertex kernel or a fractional-cover bound. The mathematics is Nemhauser–Trotter (1975); no priority is claimed and this is a formalization, not a new combinatorial theorem.",
+  "prior_art": [
+    {
+      "reference": "G. L. Nemhauser, L. E. Trotter Jr., Vertex packings: structural properties and algorithms, Mathematical Programming 8 (1975), 232-248, https://doi.org/10.1007/BF01580444",
+      "relationship": "Original source of the NT partition, LP half-integrality and persistence for vertex cover; this record formalizes the double-cover/König route to all of these and to the 2k-vertex kernel on pr-192's model."
+    },
+    {
+      "reference": "D. König, Gráfok és mátrixok, Matematikai és Fizikai Lapok 38 (1931), 116-119",
+      "relationship": "König's theorem used as the cited dependency (pr-192) on the double cover; not re-proved."
+    },
+    {
+      "reference": "Accepted track contribution pr-192-18893b82a549-521cc880a3cd (konig-hall-bipartite-matching, PR #192)",
+      "relationship": "Imported formal dependency: KonigHall.result provides the matching/cover witness on the double cover. Its limitations name fractional matching/cover LP duality as not formalized."
+    }
+  ],
+  "research_direction": "Vertex-cover LP structure on the track graph model: Nemhauser–Trotter partition via König double cover",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/BF01580444",
+        "title": "Vertex packings: structural properties and algorithms",
+        "authors": [
+          "G. L. Nemhauser",
+          "L. E. Trotter Jr."
+        ],
+        "relationship": "Classical source of the NT decomposition, persistence and kernel formalized here.",
+        "priority_evidence": "Published in Mathematical Programming 8, 1975."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-540-68279-0",
+        "title": "Parameterized Algorithms (Cygan et al.)",
+        "authors": [
+          "Marek Cygan",
+          "Fedor V. Fomin",
+          "Lukasz Kowalik",
+          "Daniel Lokshtanov",
+          "Daniel Marx",
+          "Marcin Pilipczuk",
+          "Michal Pilipczuk",
+          "Saket Saurabh"
+        ],
+        "relationship": "Modern exposition of the König/double-cover proof route for NT (Theorem 2.5).",
+        "priority_evidence": "Springer 2015 textbook."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+        "title": "Konig and Hall: bipartite matching equals vertex cover",
+        "authors": [
+          "QdanF (pr-192)"
+        ],
+        "relationship": "Supplies KonigHall.result used on the double cover.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #192), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the credited records and open PRs on MuncleUscles/p-vs-np were read; pr-171/pr-192/pr-194 name LP/kernel/fractional-cover gaps and no record formalizes NT or LP half-integrality. The proof was written against pr-192's exact source and checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nemhauser-trotter-via-konig.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/nemhauser-trotter-via-konig.json --lean (dependency pr-192 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-192-18893b82a549-521cc880a3cd",
+      "use": "Part (1) applies KonigHall.result to the bipartite double cover r u v := adj u v to obtain a matching M and cover (A,B) with M.card = A.card + B.card; the matching edges give the doubled LP lower bound, which drives the V½ bound (3), the perturbation (4) and the kernel (5).",
+      "importance": "Essential: König's min-max witness on the double cover is the source of A,B,M and of the half-integrality bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Codex, OpenAI; Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Nemhauser–Trotter's; the cited König theorem is pr-192's. No third-party code was copied."
+  },
+  "limitations": "The kernel is stated as an equivalence of vertex-cover existence (G has a cover of size ≤ k iff |V1| ≤ k and G[V½] has one of size ≤ k − |V1|) plus the bound |V½| ≤ 2(k − |V1|); no algorithm, running-time bound or LP solver is formalized, and A, B come from König's existential witness rather than a computed matching. The LP is only stated in doubled integral form (weights in ℕ with 2 ≤ w u + w v), not over ℚ or ℝ, and no LP duality beyond this lower bound is proved. The persistence part says some minimum cover contains V1 and avoids V0; it does not say every minimum cover does. Adjacency is a Bool function with explicit looplessness and symmetry hypotheses; no crown decomposition and no weighted vertex cover are formalized. No P-versus-NP consequence is claimed. The local verifier was run; no hosted check --lean or Studio claim was performed."
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Buhrman–de Wolf's D ≤ C^(b)·deg on #154's model for each value b, so D ≤ min(C⁰, C¹)·deg and D ≤ C^(b)·s² with Huang",
+  "claim": "MidrCert.result works on pr-100's sens and unnormalized integer Fourier coefficients coefZ and on #154's decision trees DT ι (eval, depth), block flip bflip and degree bound DegLE f d (every S with coefZ f S ≠ 0 has |S| ≤ d), for every finite linearly ordered ι : Type and f : (ι → Bool) → Bool. It defines CertLE f b C for b : Bool: every input x with f x = b has a set S of at most C coordinates such that every y agreeing with x on S has f y = b (b-certificate complexity at most C). (1) Certificates meet maxonomials: if DegLE f d, |M| = d, 0 < d, coefZ f M ≠ 0, and every y agreeing with x on S has f y = f x, then M and S share a coordinate. (2) If CertLE f b C and DegLE f d, some t : DT ι with t.eval x = f x for all x has depth ≤ C·d, for either value b; so D(f) ≤ min(C⁰(f), C¹(f))·deg(f). (3) If CertLE f b C and sens f x ≤ s for every x, some such tree has depth ≤ C·s². Method for (1): if M missed S, #154's maxonomial lemma (its result part 3) gives a sensitive block B ⊆ M at x; bflip B x agrees with x on S, so it has value f x, a contradiction. Method for (2), by induction on d: degree 0 means constant (#154's const_of_deg0). Otherwise, if f never takes the value b it is constant; else take a b-input x and its certificate S (|S| ≤ C), and query every coordinate of S. For each answer y the restriction x ↦ f (fixW S y x) has degree ≤ d − 1: a top-degree set meeting S has coefficient 0 after the restriction (#154's coefZ_upd_in), and a top-degree set disjoint from S keeps its coefficient (#154's coef_fix), so it would be a maxonomial of f missing S, against (1). The restriction keeps CertLE f b C, because the certificate of the completed input still works. Induction gives depth ≤ C·(d − 1) below, C·d in all. (3) feeds pr-100's deg ≤ s² (HuangSens.result.2) into (2).",
+  "novelty": "#154's limitations say \"Midrijanis's sharper D ≤ bs·deg and D ≤ C₁·deg (Buhrman–de Wolf Theorem 14) are not formalized.\" #202's say \"D ≤ C₁·deg, the other half of #154's gap, is not formalized.\" This record proves D ≤ C^(b)·deg (part 2) on #154's DT and DegLE for both values b, closing that remaining half of #154's gap. It is a different inequality from #202's D ≤ bs·deg, and neither implies the other: bs ≤ C = max(C⁰, C¹), but min(C⁰, C¹) can be far below bs (OR_n has C¹ = 1, bs = n), and C^(b) can exceed bs. The round structure differs too: #202 queries a maxonomial and shows that block sensitivity drops; here each round queries a b-certificate and shows that the degree drops, because every b-certificate meets every maxonomial (part 1). #202's D ≤ bs·deg is not re-proved or used. The theorem is Buhrman and de Wolf's; this is a formalization, and no priority is claimed. #154's maxonomial lemma, restriction lemmas and pr-100's deg ≤ s² are used, not re-proved. The query-all-of-a-set and degree-under-restriction helpers (query_set, deg_fix) are written as in #202, because #202 is not in this record's closure.",
+  "prior_art": [
+    {
+      "reference": "H. Buhrman, R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288(1) (2002) 21–43, https://doi.org/10.1016/S0304-3975(01)00144-X",
+      "relationship": "Source of D(f) ≤ C^(1)(f)·deg(f) (the bound #154 cites as Buhrman–de Wolf Theorem 14). Parts (1) and (2) formalize it, for either value b."
+    },
+    {
+      "reference": "H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Annals of Mathematics 190(3) (2019) 949–955, https://doi.org/10.4007/annals.2019.190.3.6",
+      "relationship": "deg ≤ s², formalized in pr-100; with part (2) it gives part (3)."
+    },
+    {
+      "reference": "Accepted track contribution pr-154-8d6e283f9826-3820b8b0d134 (nisan-smolensky-depth-bs-degree, PR #154)",
+      "relationship": "Imported formal dependency: DT, bflip, DegLE, its maxonomial lemma (NisanSmol.result part 3) and its restriction lemmas. Its limitations name D ≤ C₁·deg as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-202-671acc1d51f4-8b9860644c23 (midrijanis-depth-bs-deg, PR #202)",
+      "relationship": "Not a dependency. Proves Midrijanis's D ≤ bs·deg, a different inequality with a different round (maxonomial queried, block sensitivity drops); its limitations name D ≤ C₁·deg as the open half of #154's gap."
+    },
+    {
+      "reference": "Accepted track contribution pr-99-f8538ea6d43d-1905bbde485f (certificate-decision-tree, PR #99)",
+      "relationship": "Not a dependency. D ≤ C⁰·C¹ on pr-70's ℕ-indexed trees, with certificates as lists; no degree. Part (2) replaces one certificate factor by the degree."
+    },
+    {
+      "reference": "Accepted track contribution pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100)",
+      "relationship": "In #154's closure, not declared: sens, coefZ and HuangSens.result part (2) (deg ≤ s²) are used in part (3)."
+    }
+  ],
+  "research_direction": "Boolean-function complexity on pr-100's Fourier model: decision-tree depth versus certificate complexity and degree",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(01)00144-X",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Source of D ≤ C^(1)·deg, formalized in parts (1) and (2).",
+        "priority_evidence": "Published in Theoretical Computer Science 288(1), October 2002, pages 21–43 (Crossref)."
+      },
+      {
+        "reference": "https://doi.org/10.4007/annals.2019.190.3.6",
+        "title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
+        "authors": [
+          "Hao Huang"
+        ],
+        "relationship": "deg ≤ s², used through pr-100 in part (3).",
+        "priority_evidence": "Published in Annals of Mathematics 190(3), 2019, pages 949–955."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/154",
+        "title": "Nisan–Smolensky on pr-100's model: decision-tree depth D(f) ≤ bs(f)·deg(f)², hence with Huang D(f) ≤ bs(f)·s(f)⁴",
+        "authors": [
+          "filipmm (pr-154)"
+        ],
+        "relationship": "Supplies the decision trees, DegLE, the maxonomial lemma and the restriction lemmas; its limitations name the gap closed here.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #154), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the records on the research branch of MuncleUscles/p-vs-np and all 206 pull requests were read. #154's and #202's limitations name D ≤ C₁·deg as not formalized, and a title search for Midrijanis, certificate, C₁, Buhrman and decision-tree depth finds no record or open pull request proving it. A brute-force check of D ≤ min(C⁰, C¹)·deg on 1008 random functions of at most 4 variables found no violation. No search for external proof-assistant formalizations was made. The proof was written against #154's and pr-100's exact sources and checked in the pinned Lean image; MidrCert.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/midrijanis-certificate-degree.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/midrijanis-certificate-degree.json --lean (dependency pr-154 and its closure pr-100 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-154-8d6e283f9826-3820b8b0d134",
+      "use": "The statements use #154's DT and DegLE. Its maxonomial lemma NisanSmol.result.2.2 proves part (1), which drives every round of part (2). The proofs also use its fixW, fix_insert, deg_upd, coef_fix, coefZ_upd_in and const_of_deg0, and part (3) uses HuangSens.result.2 from its closure.",
+      "importance": "Essential: the decision trees, the degree bound and the maxonomial lemma that makes each certificate lower the degree are #154's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem D ≤ C^(1)·deg is Buhrman and de Wolf's; deg ≤ s² is Huang's. The Fourier model and deg ≤ s² are pr-100's, the decision trees, the maxonomial lemma and the restriction lemmas are #154's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. Certificate complexity, degree and depth appear as bounds (CertLE, DegLE, a tree of bounded depth), not as minimized functions, and the trees come from existence proofs. CertLE is a local definition on #154's finite linearly ordered ι; no bridge is proved to pr-99's or pr-129's ℕ-indexed certificates and trees. Tightness (OR_n has C¹ = 1 and D = deg = n) is not formalized. Combining part (2) with #202's D ≤ bs·deg or #183's bs ≤ deg² is not attempted: declaring #202 or #183 brings the four-record closure that the pinned verifier rejects (\"Verifier stdout exceeds bound\"). pr-100 is used through #154's closure and not declared. The proofs use #154's internal lemmas besides its selected theorem, and the helpers query_set and deg_fix repeat #202's. The official verifier check has not yet run on the submitted artifact."
+}

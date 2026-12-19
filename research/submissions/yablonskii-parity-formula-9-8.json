@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Yablonskii's bound on pr-136's parity formulas: n = 2^k + m variables (m ≤ 2^k) need at most 2^k(2^k + 3m) ≤ 9n²/8 leaves, not n·2^⌈log₂n⌉",
+  "claim": "YablonskiiParity.result uses pr-101's De Morgan formulas (Form α with constants, literals, binary AND/OR; size = number of literal leaves) and parity, as in pr-136, for any finite variable type α. (1) If |α| = 2^k, some formula computing parity has exactly |α|² leaves and every formula computing parity has at least |α|² leaves; this conjunct is pr-136's ParityFormula.result part (2), cited unchanged. (2) If |α| = 2^k + m with m ≤ 2^k, some formula computing parity has at most 2^k·(2^k + 3m) leaves. (3) For every finite α, some formula computing parity has size F with 8·F ≤ 9·|α|², i.e. at most 9n²/8 leaves. Part (2) is proved by induction on k, building formulas for parity on S and its negation together: S is split into a part of size ⌊|S|/2⌋ = 2^(k−1) + ⌊m/2⌋ and the rest of size 2^(k−1) + ⌈m/2⌉, combined by x ⊕ y = (x ∧ ¬y) ∨ (¬x ∧ y) and ¬(x ⊕ y) = (x ∧ y) ∨ (¬x ∧ ¬y), and the closed form satisfies L(n) = 2L(⌈n/2⌉) + 2L(⌊n/2⌋) with equality, including the boundary ⌈m/2⌉ = 2^(k−1). Part (3) writes n = 2^⌊log₂n⌋ + m with m < 2^⌊log₂n⌋ and uses 9(2^k + m)² − 8·2^k(2^k + 3m) = (2^k − 3m)² ≥ 0; n = 0 is the empty formula.",
+  "novelty": "The new step solves the halving recursion L(n) ≤ 2L(⌈n/2⌉) + 2L(⌊n/2⌋) in closed form, L(2^k + m) ≤ 2^k(2^k + 3m) for 0 ≤ m ≤ 2^k, which narrows the gap pr-136 names in its limitations: \"Exactness is proved only when the number of variables is a power of two; for other n the value lies between n² and n·2^⌈log₂n⌉, and the known exact values (Rychkov) are not formalized.\" pr-136 bounds every n by padding to the next power of two, so its upper bound n·2^⌈log₂n⌉ approaches 2n² at n = 2^k + 1 (ratio 2 to Khrapchenko's n²). Tracking the unbalanced halves exactly, with the boundary case where the larger half reaches 2^k, gives 2^k(2^k + 3m), and (2^k − 3m)² ≥ 0 turns it into 9n²/8 for every n, so the gap between the proved upper bound and the n² lower bound shrinks from a factor 2 to 9/8 (e.g. n = 3: 10 instead of 12; n = 5: 28 instead of 40). The bound is classical (Yablonskii 1954) and no priority is claimed; the formula combination is the one in pr-136, whose upper lemma supplies the one- and two-variable base cases. The new part is the closed-form size analysis on pr-136's model. No credited record or open PR states a bound below n·2^⌈log₂n⌉ for parity at non-powers of two.",
+  "prior_art": [
+    {
+      "reference": "S. V. Yablonskii, 1954 (realization of a linear function in the class of π-schemes), as surveyed by Rychkov 2018",
+      "relationship": "Classical source of the 9n²/8 upper bound via the balanced halving recursion; reproduced here. The original paper was not consulted directly."
+    },
+    {
+      "reference": "K. L. Rychkov, Complexity of the Realization of a Linear Boolean Function in the Class of π-Schemes, Journal of Applied and Industrial Mathematics 12(3), 2018, https://doi.org/10.1134/s1990478918030146",
+      "relationship": "Exact π-scheme complexity of linear functions for small non-powers of two; those exact values are not reached here."
+    },
+    {
+      "reference": "V. M. Khrapchenko, Complexity of the realization of a linear function in the class of Π-circuits, Mathematical Notes 9(1), 1971, https://doi.org/10.1007/bf01405045",
+      "relationship": "The n² lower bound (formalized in pr-101, used through pr-136's part (2)) that the 9n²/8 upper bound is compared with."
+    },
+    {
+      "reference": "Accepted track contribution pr-136-5c36eeb1aba9-3ac63095b805 (parity-formula-size-exact, PR #136)",
+      "relationship": "Imported formal dependency: exact n² at powers of two, parS, parS_union, xor_form, xnor_form and the base-case upper lemma."
+    }
+  ],
+  "research_direction": "Exact De Morgan formula complexity of parity for every n on the track's formula model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1134/s1990478918030146",
+        "title": "Complexity of the Realization of a Linear Boolean Function in the Class of π-Schemes",
+        "authors": [
+          "K. L. Rychkov"
+        ],
+        "relationship": "Survey of the exact complexity of linear functions, crediting Yablonskii's recursive upper bound.",
+        "priority_evidence": "Published in Journal of Applied and Industrial Mathematics 12(3), 2018, pages 540–576."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/136",
+        "title": "Khrapchenko's bound is tight: parity of n = 2^k variables has minimum De Morgan formula size exactly n², and size at most n·2^⌈log₂n⌉ for every n",
+        "authors": [
+          "filipmm (pr-136)"
+        ],
+        "relationship": "Supplies the parity construction, the exact value at powers of two and the named gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #136), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 a scout of the research branch of MuncleUscles/p-vs-np read pr-136's limitations, which leave non-powers of two at n·2^⌈log₂n⌉. All 208 PRs (open, closed, merged) were searched for parity, formula, Yablonskii, Rychkov and 9/8; none states a sharper bound. No search for external proof-assistant formalizations was made. The proof was written against pr-136's exact source and compiled with its closure (pr-136, pr-101) in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/yablonskii-parity-formula-9-8.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/yablonskii-parity-formula-9-8.json --lean (dependency pr-136, and through it pr-101, fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-136-5c36eeb1aba9-3ac63095b805",
+      "use": "Part (1) applies ParityFormula.result part (2) (exact n² at n = 2^k) unchanged; parS, parS_union, xor_form, xnor_form build the halving step, and the upper lemma gives the base cases |S| ≤ 2. Form, eval, size and parity are pr-101's, through pr-136.",
+      "importance": "Essential: the construction, the parity-of-a-subset calculus and the exact power-of-two value are pr-136's; this record refines its size analysis."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The 9n²/8 bound is Yablonskii's; the model is pr-101's and the halving construction pr-136's. No third-party code was copied."
+  },
+  "limitations": "A formalization of a classical bound; no P-versus-NP consequence is claimed. Only the upper bound is new on the track: for n not a power of two the minimum lies between n² (Khrapchenko, pr-101) and 2^k(2^k + 3m), and Rychkov's exact values for non-powers of two are not reached or formalized. The formula combination is the same halving as pr-136's; only the size analysis is new. The closed form reaches 9n²/8 as m/2^k approaches 1/3, so 9/8 is the limit of this analysis. Depth is not bounded. The official full kernel check has not run; the source was compiled locally with the closure (pr-136, pr-101) in the pinned image."
+}

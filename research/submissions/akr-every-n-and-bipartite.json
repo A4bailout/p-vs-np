@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Rivest–Vuillemin for every n on pr-172: monotone graph properties on n ≥ 2 vertices need depth > n²/16; monotone bipartite properties on a×b need > ab/4",
+  "claim": "AKRGen.result works on pr-70's decision-tree model (DTree, evalT, depthT) with pr-172's graph encoding adj, Mono and Inv and pr-155's IsPermOn. A bipartite graph between A = {0, …, a−1} and B = {0, …, b−1} is an assignment x : Nat → Bool with edge (i, j) the variable b·i + j; bip a b x is its biadjacency matrix. BOK a b h says: h is monotone on matrices bip a b x (more edges keep h true), h is invariant under any permutation of A together with any permutation of B (IsPermOn), h is false on the empty and true on the complete bipartite graph. Part (1): for sides 2^p × 2^q, BOK implies every tree computing x ↦ h (bip x) has depth ≥ 2^p·2^q. Part (2): for all a, b ≥ 1, BOK implies depth ≥ 2^⌊log₂ a⌋·2^⌊log₂ b⌋ and a·b < 4·depth. Part (3): for every n ≥ 2 and every graph property h that is monotone (Mono n h), invariant under vertex relabelling (Inv n h), false on the empty and true on the complete graph, every tree computing x ↦ h (adj n x) has depth ≥ 4^(⌊log₂ n⌋−1) (written 2^(J−1)·2^(J−1), J = n.log2) and n·n < 16·depth. Method: (1) the xor-translations (i, j) ↦ (i xor u, j xor w) act transitively on the 2^(p+q) edge variables, so the property is weakly symmetric and pr-172's part (1) applies. (2) Vertex peeling: if a side is not a power of two, fix its last vertex isolated or joined to every vertex of the other side; one of the two restrictions stays nontrivial, because if both failed, the star at that vertex would have the property while the complete graph on the remaining vertices would not, although a relabelling embeds the star into it. Columns are peeled after transposing. Restricted trees are pr-172's subst trees, so depth does not grow. (3) If n is a power of two, pr-172's part (2). Otherwise fix vertex n−1 universal (if the star at n−1 lacks the property) or isolated (if K_{n−1} plus an isolated vertex has it) and recurse on n−1 with the same ⌊log₂⌋; else restrict to the crossing edges between ⌊n/2⌋ and ⌈n/2⌉ vertices with the second half a clique: that bipartite property is nontrivial and (2) gives 2^(J−1)·2^(J−1). Core Lean only, no imports.",
+  "novelty": "The new step is the vertex-peeling reduction from arbitrary sizes to power-of-two sizes (fix a vertex isolated or fully joined; both cannot fail since the star embeds into the complete graph on the other vertices), with the bipartite route for graphs. pr-172 (aanderaa-karp-rosenberg-power-of-two, PR #172) says in its limitations: \"Only n = 2^J vertices is proved. For other n the classical n²/16 bound needs a further reduction from n to a power of two (fixing extra vertices as isolated or universal), which is not formalized.\" and \"Directed graphs, bipartite properties (Yao) and randomized complexity are not treated.\" This record closes the first gap for every n ≥ 2 and gives the first bipartite-property bounds on the track. The naive reduction named in pr-172 (extra vertices isolated or universal) is not enough on its own: for the 3-vertex property \"at least two edges\" both restrictions to 2 vertices are trivial, so the proof goes through bipartite properties, as in Rivest–Vuillemin. Also new: the transitive xor-translation group on a 2^p × 2^q grid, the transpose and row restrictions of bipartite trees, and the ⌊n/2⌋ × ⌈n/2⌉ crossing-edge restriction with its block permutations. pr-172's theorem is cited, not re-proved: part (1) of pr-172 gives the power-of-two bipartite case, part (2) the power-of-two graph case. The n²/16 bound is Rivest and Vuillemin's (1976); provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "R. L. Rivest, J. Vuillemin, On recognizing graph properties from adjacency matrices, Theoretical Computer Science 3(3) (1976) 371–384, https://doi.org/10.1016/0304-3975(76)90053-0",
+      "relationship": "Source of the n²/16 bound for nontrivial monotone graph properties on any number of vertices, by reduction to weakly symmetric restrictions; formalized here."
+    },
+    {
+      "reference": "A. C. Yao, Monotone bipartite graph properties are evasive, SIAM Journal on Computing 17(3) (1988) 517–520, https://doi.org/10.1137/0217031",
+      "relationship": "Proves full evasiveness (depth a·b) of nontrivial monotone bipartite properties by topology; this record proves only the weaker 2^⌊log₂ a⌋·2^⌊log₂ b⌋ > ab/4 bound."
+    },
+    {
+      "reference": "J. Kahn, M. Saks, D. Sturtevant, A topological approach to evasiveness, Combinatorica 4(4) (1984) 297–306, https://doi.org/10.1007/BF02579140",
+      "relationship": "n²/4 − o(n²) for all n and evasiveness for prime powers by topology; not formalized here."
+    },
+    {
+      "reference": "C. A. Miller, Evasiveness of graph properties and topological fixed-point theorems, Foundations and Trends in Theoretical Computer Science 7(4) 337–415, arXiv:1306.0110",
+      "relationship": "Survey; presents the classical case split (vertex universal, vertex isolated, or a nontrivial bipartite restriction) that part (3) formalizes."
+    },
+    {
+      "reference": "Accepted track contribution pr-172-f9fa735c048f-693ead4e48ca (aanderaa-karp-rosenberg-power-of-two, PR #172)",
+      "relationship": "Imported formal dependency: AKR.result parts (1) and (2), the definitions adj, Mono, Inv and the restriction lemmas subst/subst_eval/subst_depth; its limitations name both gaps closed here."
+    },
+    {
+      "reference": "Accepted track contributions pr-155-ad3b33cd615a-0b2fcb56f606 (PR #155) and pr-70-2c32e5cd026a-e3bacd5c12a6 (PR #70)",
+      "relationship": "Reached through pr-172's closure: IsPermOn and WeaklySym (pr-155), the decision-tree model (pr-70)."
+    }
+  ],
+  "research_direction": "Evasiveness of graph and bipartite properties on the decision-tree model: quadratic lower bounds for every size",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0304-3975(76)90053-0",
+        "title": "On recognizing graph properties from adjacency matrices",
+        "authors": [
+          "Ronald L. Rivest",
+          "Jean Vuillemin"
+        ],
+        "relationship": "Source of the general-n quadratic bound and the reduction through bipartite properties.",
+        "priority_evidence": "Published in Theoretical Computer Science 3(3), 1976."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/172",
+        "title": "Rivest–Vuillemin's quadratic bound on pr-155: every nontrivial monotone graph property on n = 2^J vertices needs decision-tree depth ≥ n²/4",
+        "authors": [
+          "filipmm (pr-172)"
+        ],
+        "relationship": "Supplies the power-of-two cases used as the base of both reductions.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #172), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-172 names the general-n reduction and bipartite properties as not formalized, and a search of all 206 PR titles found no other record on these. The case split follows the classical Rivest–Vuillemin argument as presented in Miller's survey; the peeling lemma was checked on 1200 random monotone invariant bipartite properties before formalizing. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image and with the track's pinned verifier (b02a481) locally."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/akr-every-n-and-bipartite.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/akr-every-n-and-bipartite.json --lean (dependency pr-172 and its closure pr-155, pr-70 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-172-f9fa735c048f-693ead4e48ca",
+      "use": "Part (1) applies AKR.result part (1) to the bipartite property on the 2^p × 2^q grid after proving WeaklySym with xor-translations; part (3) applies AKR.result part (2) when n is a power of two. adj, Mono, Inv, subst, subst_eval and subst_depth are reused.",
+      "importance": "Essential: the power-of-two cases are pr-172's; the reductions to them are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Rivest and Vuillemin's; the decision-tree model is pr-70's, the prime-power theorem pr-155's and the power-of-two cases pr-172's. No third-party code was copied."
+  },
+  "limitations": "The constants are the classical ones: the graph bound 4^(⌊log₂ n⌋−1) lies between n²/16 and n²/4 (n²/4 for powers of two, as in pr-172), the bipartite bound 2^⌊log₂ a⌋·2^⌊log₂ b⌋ between ab/4 and ab; Kahn–Saks–Sturtevant's n²/4 − o(n²) and Yao's full bipartite evasiveness (depth a·b) need topology and are not formalized. Part (1) is a special case of part (2), kept separately as the direct application of pr-172. Graphs and bipartite graphs are variable assignments (n·u + v for u < v, resp. b·i + j); variables of other forms are ignored by the property but may still be queried by a tree. Monotonicity and invariance are assumed only on graphs of the form adj n x, resp. bip a b x. Directed graphs and randomized complexity are not treated. No P-versus-NP consequence is claimed."
+}

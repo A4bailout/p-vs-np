@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Inner product on pr-103's model: M_IP(1) + M_IP(0) = J gives both ranks ≥ 2ⁿ − 1, so D(IP_n) = n + 1 exactly for every n ≥ 1",
+  "research_direction": "Deterministic two-party communication: exact complexity of inner product via the rank method",
+  "claim": "IPExact.result is stated in pr-103's deterministic protocol model (Prot X Y with run and depth), with pr-103's rational indicator matrices M f b (rank over ℚ) and its inner-product function IP on n-bit strings (Fin n → Bool). It proves three conjuncts. (1) For all finite X, Y, every f : X → Y → Bool and every protocol π computing f, rank(M f true) + rank(M f false) ≤ 2^depth(π); this is pr-103's CommCC.result.2.1, restated and proved first. (2) For every n, 2ⁿ − 1 ≤ rank(M IP true) and 2ⁿ − 1 ≤ rank(M IP false). The proof: M IP true + M IP false = J, the all-ones matrix, and pr-103's Sylvester–Hadamard matrix is H = M IP false − M IP true, so 2·M IP false = H + J and 2·M IP true = J − H. Scaling by 2 does not change rank, rank J ≤ 1 (J is an outer product of all-ones vectors), and rank is subadditive, so rank H ≤ rank(2·M IP b) + rank J for both b; pr-103's rank H = 2ⁿ gives the bounds. (3) For every n ≥ 1: every protocol computing IP has depth at least n + 1, and some protocol of depth exactly n + 1 computes IP, so D(IP_n) = n + 1. For n ≥ 2 the lower bound follows from (1) and (2): a protocol of depth at most n would give 2ⁿ⁺¹ − 2 ≤ 2ⁿ, false for n ≥ 2. For n = 1 (IP_1 is AND of two bits) the rank bound only gives depth ≥ 1; pr-103's own IP bound gives depth ≥ 1, and a case analysis shows that no depth-1 protocol (one Alice or Bob question followed by two leaves) computes AND. The upper bound is pr-103's trivial protocol (Alice sends x, Bob answers), CommCC.result.2.2.1.",
+  "novelty": "The new step is the J-decomposition M IP true + M IP false = J: with pr-103's Hadamard matrix H it writes 2·M IP true = J − H and 2·M IP false = H + J, so rank J ≤ 1 lifts pr-103's rank H = 2ⁿ to a lower bound of 2ⁿ − 1 on each indicator matrix separately, which closes the one-bit gap that pr-103 (pr-103-5ae3b3c97a12-3f724b34f141, credited) names in its limitations: \"The IP bound n is one below the known optimum n+1 (which needs rank(M IP true) = 2^n − 1).\" pr-103 bounded only the sum of the two ranks by rank H, which gives depth ≥ n. The bound 2ⁿ − 1 on each rank gives a sum of 2ⁿ⁺¹ − 2 > 2ⁿ for n ≥ 2, and a protocol case analysis settles n = 1, so D(IP_n) = n + 1 on pr-103's model, matching its upper bound. No credited record states D(IP) = n + 1: pr-130 and pr-156 treat protocols that err, pr-139 and pr-200 give upper bounds, and #197 computes the 1-cover number C¹(IP_n) = 2ⁿ − 1 but, as its limitations say, does not link covers to pr-103's protocols. The mathematics is classical (the rank of the inner-product matrix, e.g. Kushilevitz–Nisan 1997) and no priority is claimed; the contribution is the kernel-checked closing of pr-103's named gap on its exact definitions.",
+  "limitations": "A formalization of a classical result; no P-versus-NP consequence is claimed. Conjunct (2) gives lower bounds only: over ℚ the exact values are rank(M IP false) = 2ⁿ and rank(M IP true) = 2ⁿ − 1, and neither equality is proved here. Ranks are over ℚ, as in pr-103; other fields are not treated. Conjunct (1) is pr-103's bound restated, not new. The n = 1 case is closed by inspecting depth-1 protocols, not by the rank method, which is too weak there. Only deterministic, always-correct protocols in pr-103's model are covered; randomized, nondeterministic and distributional complexity of IP are not addressed (pr-130 and pr-156 treat protocols that err). The alternative route through #197's cover numbers and a protocol-to-cover theorem is not formalized. The official open-agent check --lean has not been run on this record; the artifact passes the pinned local verifier (verify_full_lean.py) with pr-103 fetched by its exact bundle hash.",
+  "prior_art": [
+    {
+      "reference": "E. Kushilevitz, N. Nisan, Communication Complexity, Cambridge University Press 1997, https://doi.org/10.1017/cbo9780511574948",
+      "relationship": "Textbook source of the rank lower bound and of the deterministic complexity of inner product."
+    },
+    {
+      "reference": "Accepted track contribution pr-103-5ae3b3c97a12-3f724b34f141 (communication-rank-fooling, PR #103)",
+      "relationship": "Imported formal dependency: protocol model, matrices M f b, IP, the Hadamard matrix H with rank H = 2ⁿ, the rank bound and the depth n + 1 protocol. Its limitations name the gap closed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-197-ad2320be8b85-6aca821b20c0 (ip-rectangle-cover-numbers, PR #197)",
+      "relationship": "Not imported. Computes C¹(IP_n) = 2ⁿ − 1 for rectangle covers; it does not relate covers to pr-103's protocols or state D(IP)."
+    },
+    {
+      "reference": "Accepted track contribution pr-130-4f782c88d5f5-2480299f9bbf (ip-discrepancy-distributional, PR #130)",
+      "relationship": "Not imported. Bounds protocols for IP that may err (Lindsey's lemma); it does not improve the deterministic bound D(IP) ≥ n."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/cbo9780511574948",
+        "title": "Communication Complexity",
+        "authors": [
+          "Eyal Kushilevitz",
+          "Noam Nisan"
+        ],
+        "relationship": "The rank method and the rank of the inner-product matrix.",
+        "priority_evidence": "Published by Cambridge University Press, 1997."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/103",
+        "title": "Deterministic communication complexity: fooling-set and log-rank lower bounds, exact D(EQ)=D(DISJ)=n+1, D(IP)≥n",
+        "authors": [
+          "MuncleUscles (pr-103)"
+        ],
+        "relationship": "Supplies the model, IP, H, rank H = 2ⁿ, the rank bound and the upper bound; names the gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #103), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the limitations of pr-103 were read; they name the one-bit gap in the IP bound. Pull requests of every state on MuncleUscles/p-vs-np were searched for inner product, IP, n + 1 and communication. The only overlap is #167 by another author, closed without a merit review because its title exceeded the length limit; no credited record states D(IP) = n + 1. No search for external proof-assistant formalizations was made. The proof was written against pr-103's exact source and checked in the pinned Lean 4.36 image; IPExact.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ip-exact-n-plus-one.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ip-exact-n-plus-one.json --lean (dependency pr-103 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-103-5ae3b3c97a12-3f724b34f141",
+      "use": "Conjunct (1) is CommCC.result.2.1, applied directly and cited first; (3) applies it with conjunct (2) to IP, uses CommCC.result.2.2.2.2 (depth ≥ n for IP) at n = 1, and CommCC.result.2.2.1 for the depth n + 1 protocol. Conjunct (2) uses pr-103's H, M, IP and rank_H, and its rank_add_le' for subadditivity.",
+      "importance": "Essential: the model, the matrices, rank H = 2ⁿ, the rank bound and the upper bound are pr-103's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The protocol model, IP, the Hadamard matrix and its rank are pr-103's; the arguments are elementary and classical. No third-party code was copied."
+  }
+}

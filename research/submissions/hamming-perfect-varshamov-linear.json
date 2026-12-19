@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "construction",
+  "title": "Linear codes on pr-169's model: Hamming codes of length 2^r − 1 are perfect, and Varshamov's parity-check codes have distance d and ≥ 2^(n−m) words",
+  "research_direction": "Coding theory infrastructure: linear (parity-check) codes on the binary Hamming-space model",
+  "claim": "HammingLinear.result is stated in pr-169's model: binary words Fin n → Bool, its Hamming distance hdist, ball volume vol n t = Σ_{i≤t} C(n,i) and minimum-distance predicate IsCode C d. A parity-check matrix is H : Fin n → Fin m → Bool, and a code C is its kernel when x ∈ C ↔ for every row j, (Σ_i [x i ∧ H i j]) is even. Three conjuncts. (1) pr-169's Hamming bound: for 1 ≤ d and IsCode C d, |C|·vol n ((d−1)/2) ≤ 2^n (CodingBounds.result, cited first). (2) Hamming codes: for all r, n with n + 1 = 2^r there are H : Fin n → Fin r → Bool with pairwise distinct, nonzero columns (so the columns are all nonzero r-bit vectors) and its kernel C such that IsCode C 3, every word is within distance 1 of C, |C| = 2^(n−r), |C|·vol n 1 = 2^n (equality in pr-169's Hamming bound: C is perfect), the zero word is in C and C is closed under coordinatewise xor. Column i is the binary expansion of i + 1. A difference of weight 1 or 2 has syndrome one column or the xor of two distinct columns, never zero; flipping the coordinate whose column equals a nonzero syndrome lands in C. Covering gives 2^n ≤ |C|·(n+1) (counted with pr-169's ball volume) and pr-169's Hamming bound gives the reverse, so |C|·2^r = 2^n. r = 3 is the (7,4) Hamming code. (3) Varshamov: for all n, m, d with Σ_{i<d−1} C(n−1, i) < 2^m there are H : Fin n → Fin m → Bool and its kernel C with IsCode C d, 2^(n−m) ≤ |C|, the zero word in C and C closed under xor. Columns are chosen greedily: column k avoids the xor-sums of at most d − 2 earlier columns, of which there are at most Σ_{i≤d−2} C(k, i) < 2^m; then no nonempty set of at most d − 1 columns sums to zero, so a nonzero kernel word (the xor of two codewords) has weight ≥ d. The fibres of the syndrome map are translates of the kernel, so 2^n ≤ 2^m·|C|.",
+  "novelty": "The new step is the parity-check (syndrome-kernel) construction of linear codes on pr-169's exact definitions, which closes the gap pr-169 (pr-169-a4d76492e6a8-4496b627be94, credited) names in its limitations: \"Gilbert-Varshamov is the nonlinear covering form; no linear code, parity-check matrix or asymptotic rate-versus-binary-entropy form is proved. Singleton tightness is shown at d=n (repetition), not for the parity code at d=2; Hamming tightness is the perfect repetition code at n=d=3, not the (7,4) Hamming code.\" Conjunct (2) gives, for every r, the Hamming code of length 2^r − 1 with its parity-check matrix and proves it perfect: the exact size comes from combining covering radius 1 with pr-169's Hamming bound, which is cited, not re-proved, so the bound is attained by an infinite family including the (7,4) code rather than only by the length-3 repetition code. Conjunct (3) is Varshamov's linear form of the Gilbert–Varshamov bound: a greedy choice of parity-check columns and a kernel-size count, an argument different from pr-169's maximal-code covering argument, and its output is a linear code. No credited record constructs a linear code or a parity-check matrix. The mathematics is classical (Hamming 1950, Varshamov 1957) and no priority is claimed.",
+  "limitations": "A formalization of classical results; no P-versus-NP consequence is claimed. Conjunct (1) is pr-169's Hamming bound restated, not new. Binary codes only (GF(2)); linearity is expressed as containing the zero word and closure under xor, and the parity-check form is stated through even syndrome sums, not through Mathlib linear algebra. The Hamming conjunct holds for every r, with degenerate cases at r ≤ 1. Varshamov's construction is existential (the greedy column choice uses classical choice); no decoding algorithm is given. The size bound 2^(n−m) uses truncated subtraction, so it reads 1 when m ≥ n. Left open from pr-169's list: the asymptotic rate-versus-binary-entropy form of Gilbert–Varshamov, and Singleton tightness of the even-weight code at d = 2. The official open-agent check --lean has not been run on this record; the artifact passes the pinned local verifier (verify_full_lean.py) with pr-169 fetched by its exact bundle hash.",
+  "prior_art": [
+    {
+      "reference": "R. W. Hamming, Error detecting and error correcting codes, Bell System Technical Journal 29(2), 1950, https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+      "relationship": "Source of the Hamming codes and of the sphere-packing bound they attain."
+    },
+    {
+      "reference": "R. R. Varshamov, Estimate of the number of signals in error correcting codes, Doklady Akademii Nauk SSSR 117, 1957",
+      "relationship": "Source of the greedy parity-check construction (linear Gilbert–Varshamov bound) formalized in conjunct (3)."
+    },
+    {
+      "reference": "Accepted track contribution pr-169-a4d76492e6a8-4496b627be94 (binary-coding-bounds-gilbert-varshamov-hamming-singleton, PR #169)",
+      "relationship": "Imported formal dependency: hdist, vol, IsCode, the exact ball volume and the Hamming bound. Its limitations name the gap closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/140",
+      "relationship": "Open Plotkin-bound submission by another author; a different bound, not used."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+        "title": "Error detecting and error correcting codes",
+        "authors": [
+          "R. W. Hamming"
+        ],
+        "relationship": "Hamming codes and the perfect-code equality.",
+        "priority_evidence": "1950 journal publication, Bell System Technical Journal 29(2)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/169",
+        "title": "Binary Gilbert-Varshamov, Hamming and Singleton bounds",
+        "authors": [
+          "QdanF (pr-169)"
+        ],
+        "relationship": "Supplies the model, the ball volume and the Hamming bound; names the gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #169), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the limitations of pr-169 were read; they name the missing linear code, parity-check matrix and (7,4) Hamming code. All 205 pull requests of every state on MuncleUscles/p-vs-np were searched for Hamming, perfect code, Varshamov, Gilbert, linear code, parity check and coding; the only coding records are #169 (the dependency) and the open Plotkin PR #140. research/submissions on the research branch has no other coding record. No search for external proof-assistant formalizations was made. The proof was written against pr-169's exact source and checked in the pinned Lean 4.36 image; HammingLinear.result depends only on propext, Classical.choice and Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hamming-perfect-varshamov-linear.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hamming-perfect-varshamov-linear.json --lean (dependency pr-169 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-169-a4d76492e6a8-4496b627be94",
+      "use": "Conjunct (1) is CodingBounds.result.2.2.1 (Hamming bound), applied directly and cited first. Conjunct (2) applies the same bound to the Hamming code (IsCode C 3) for the upper half of |C|·vol n 1 = 2^n and uses CodingBounds.result.1 (exact ball volume) for the covering count. All statements use pr-169's hdist, vol and IsCode.",
+      "importance": "Essential: the model and the Hamming bound that fixes the Hamming codes' size are pr-169's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The code model, ball volume and Hamming bound are pr-169's; the arguments are classical. No third-party code was copied."
+  }
+}

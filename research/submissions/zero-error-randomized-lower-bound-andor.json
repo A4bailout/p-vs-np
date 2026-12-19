@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Certificate (√n) lower bound for zero-error randomized trees on pr-199's AND-OR tree: ≥ 2^⌈h/2⌉ expected queries vs pr-199's (43/16)(27/16)^h; not tight",
+  "claim": "ZeroErrAndOr.result works on pr-70's decision trees (DTree, evalT, queriesT) and pr-199's zero-error randomized model and AND-OR tree: RComputes L f (L a nonempty list of DTrees drawn uniformly, each computing f), tot x L (total length of the evaluation paths queriesT t x over L, so the expected cost on x is tot x L / |L|) and ao h c 0, the complete alternating binary AND-OR tree of height h on leaves 0, …, 2^h − 1 (n = 2^h) with top gate OR for c = true and AND for c = false. A list P of variables certifies f at x if every y agreeing with x on P has f y = f x. The theorem proves three things. (1) For every h and c: some L with RComputes L (ao h c 0) has 16·16^h·tot x L ≤ 43·27^h·|L| for every x (pr-199's RandAndOrRV.result, cited), and every L with RComputes L (ao h c 0) has 2^⌈h/2⌉·|L| ≤ tot (const !c) L, i.e. expected cost at least 2^⌈h/2⌉ = Ω(√n) on the constant input !c (all-false under an OR root, all-true under an AND root). So √n ≤ R₀(AND-OR_h) ≤ O(n^0.755). (2) General certificate bound: for every f, x and m, if every list certifying f at x has length at least m, then every L with RComputes L f has m·|L| ≤ tot x L. The evaluation path of each member certifies f at x (pr-70's agree_eval). (3) Every list certifying ao h c 0 at the constant input !c has length at least 2^⌈h/2⌉. The proof counts the certificate's variables in each leaf block. At the constant input b, a gate whose output is its non-controlling value forces certificates of both children, and a gate whose output is its controlling value forces a certificate of at least one child. The last step is shown by gluing two counterexamples on the disjoint leaf blocks. This gives the bounds 2^⌈h/2⌉ (non-controlling) and 2^⌊h/2⌋ (controlling) by induction. All arithmetic is in ℕ with no imports.",
+  "novelty": "pr-199 (saks-wigderson-on-pr155, PR #199) says in its limitations: \"Only an upper bound is proved. The matching randomized lower bound and the optimality of the directional algorithm (Saks–Wigderson), Yao's minimax principle for queries, the Heiman–Newman–Wigderson bounds and general read-once formulas are not formalized.\" No credited record proves any lower bound for zero-error randomized decision trees; pr-199 defines the model and proves only an upper bound. This record gives the first such lower bound on pr-199's model. The step no credited record contains is the exact certificate recursion for the alternating AND-OR tree at a constant input (2^⌈h/2⌉ at a non-controlling output, 2^⌊h/2⌋ at a controlling one), proved by gluing counterexamples on disjoint leaf blocks. It is stated against pr-199's upper bound, giving √n ≤ R₀ ≤ O(n^0.755). Part (2) lifts the deterministic fact that an evaluation path is a certificate (pr-99 and pr-129 prove C ≤ D on pr-70's model) to zero-error randomized trees; this is the standard R₀ ≥ C_x averaging and is not claimed as new mathematics. This is the easy certificate lower bound, not the tight Saks–Wigderson bound: Saks and Wigderson proved growth (1+√33)/4 ≈ 1.686 per level (exponent ≈ 0.7537), which is not formalized. Provenance is formalization; no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "M. Saks, A. Wigderson, Probabilistic Boolean decision trees and the complexity of evaluating game trees, 27th FOCS (1986) 29–38, https://doi.org/10.1109/SFCS.1986.44",
+      "relationship": "Proves the tight randomized bound for AND-OR trees; the weaker certificate bound formalized here is the elementary lower bound their result improves. Their bound is not formalized."
+    },
+    {
+      "reference": "H. Buhrman, R. de Wolf, Complexity measures and decision tree complexity: a survey, Theoretical Computer Science 288 (2002) 21–43, https://doi.org/10.1016/S0304-3975(01)00144-X",
+      "relationship": "Textbook source for the certificate lower bound on zero-error randomized query complexity (R₀ ≥ C) and the AND-OR tree bounds."
+    },
+    {
+      "reference": "Accepted track contribution pr-199-face44f287c0-86fdab0fd723 (saks-wigderson-on-pr155, PR #199)",
+      "relationship": "Imported formal dependency: its randomized model (RComputes, tot), its AND-OR tree ao and its upper bound (RandAndOrRV.result, cited in part (1)). Its limitations name the matching lower bound as not formalized."
+    },
+    {
+      "reference": "Accepted track contribution pr-129-c2166c4b1474-07cc99703dd0 (block-sensitivity-chain, PR #129) and pr-99-f8538ea6d43d-1905bbde485f",
+      "relationship": "Prove the deterministic chain C ≤ D on pr-70's model (trees give certificates). Part (2) is the randomized analogue of that step. Not imported."
+    },
+    {
+      "reference": "Accepted track contribution pr-70-2c32e5cd026a-e3bacd5c12a6 (decision-tree-complexity, PR #70)",
+      "relationship": "Decision-tree model (DTree, evalT, queriesT) and agree_eval, reached through pr-199's closure."
+    }
+  ],
+  "research_direction": "Randomized decision-tree complexity on the track's model: lower bounds for zero-error randomized queries on AND-OR trees",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1986.44",
+        "title": "Probabilistic Boolean decision trees and the complexity of evaluating game trees",
+        "authors": [
+          "Michael Saks",
+          "Avi Wigderson"
+        ],
+        "relationship": "Context for the randomized AND-OR tree lower bound; only the weaker certificate bound is formalized here.",
+        "priority_evidence": "Published in the 27th Annual Symposium on Foundations of Computer Science, 1986."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(01)00144-X",
+        "title": "Complexity measures and decision tree complexity: a survey",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Standard statement of R₀(f) ≥ C(f).",
+        "priority_evidence": "Published in Theoretical Computer Science 288, 2002."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/199",
+        "title": "Snir's randomized AND-OR tree evaluation on pr-70's model",
+        "authors": [
+          "filipmm (pr-199)"
+        ],
+        "relationship": "Supplies the randomized model, the AND-OR tree and the upper bound; names the lower bound as not formalized.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #199), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-199's limitations name the matching randomized lower bound as not formalized, and no credited record proves a randomized query lower bound. A brute-force check gave maximum minimum certificate sizes 2, 2, 4 for h = 1, 2, 3, equal to 2^⌈h/2⌉. No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/zero-error-randomized-lower-bound-andor.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/zero-error-randomized-lower-bound-andor.json --lean (dependency pr-199 and its closure pr-155, pr-70 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-199-face44f287c0-86fdab0fd723",
+      "use": "Part (1) cites RandAndOrRV.result part (4) for the upper bound and states the lower bound for the same ao h c 0; RComputes, tot and ao appear in the statement, and the lower bound is proved for exactly pr-199's randomized model.",
+      "importance": "Essential: the model, the function and the upper bound are pr-199's; the lower bound and the certificate recursion are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The certificate lower bound R₀ ≥ C is textbook; the model and upper bound are pr-199's, the decision trees pr-70's. No third-party code was copied."
+  },
+  "limitations": "This is the certificate lower bound only: 2^⌈h/2⌉ = √n up to a factor √2 for odd h, far below the optimal Saks–Wigderson growth (1+√33)/4 per level (exponent ≈ 0.7537) and pr-199's upper bound exponent ≈ 0.7549. The gap between √n and n^0.754 stays open here. Yao's minimax principle, distributional bounds, Saks–Wigderson and Heiman–Newman–Wigderson are not formalized. The lower bound is proved at one input, the constant !c, which is enough for worst-case expected cost. That the 2^⌈h/2⌉ certificate size is attained is not proved. Part (2) is the standard averaging of the credited deterministic fact C ≤ D and is not claimed as new. Randomized trees are pr-199's uniform finite lists, so only rational distributions are covered. Only complete binary alternating AND-OR trees are treated. No P-versus-NP consequence is claimed."
+}

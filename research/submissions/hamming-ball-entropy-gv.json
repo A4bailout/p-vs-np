@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Hamming balls in entropy form on pr-206: V(n,k)·k^k(n−k)^(n−k) ≤ n^n ≤ (n+1)·C(n,k)·k^k(n−k)^(n−k), giving entropy-form Varshamov and Hamming bounds",
+  "claim": "All in ℕ on pr-169's binary code model (CodingBounds.vol, IsCode, hdist on Fin n → Bool), with pr-206's linear Varshamov theorem; HammingBallEntropy.result has four conjuncts. (1) Entropy-form Varshamov (cites pr-206's HammingLinear.result first): if 2(d−2) ≤ n−1 and (n−1)^(n−1) < 2^m·(d−2)^(d−2)·((n−1)−(d−2))^((n−1)−(d−2)), there is a parity-check matrix H : Fin n → Fin m → Bool whose kernel C (even-syndrome membership) satisfies IsCode C d, 2^(n−m) ≤ |C|, contains the zero word and is closed under xor. (2) Upper ball estimate: for 2k ≤ n, vol n k · k^k · (n−k)^(n−k) ≤ n^n, from the binomial identity n^n = Σ_j C(n,j)·k^j·(n−k)^(n−j) (proved by hand) and k^k(n−k)^(n−k) ≤ k^j(n−k)^(n−j) for j ≤ k ≤ n−k. (3) Lower estimate: for every k ≤ n, n^n ≤ (n+1)·C(n,k)·k^k·(n−k)^(n−k): the term j = k is the largest of the n+1 binomial terms, by the ratio identity T(j+1)·(j+1)(n−k) = T(j)·(n−j)k, so the terms increase up to k and decrease after it. (4) Entropy-form Hamming bound: a code C with IsCode C (2t+1) and t ≤ n has |C|·n^n ≤ 2^n·(n+1)·t^t·(n−t)^(n−t), from pr-169's CodingBounds.hamming, vol n t ≥ C(n,t) and (3).",
+  "novelty": "The two-sided entropy estimate of the Hamming ball, k^k(n−k)^(n−k)·V(n,k) ≤ n^n ≤ (n+1)·C(n,k)·k^k(n−k)^(n−k), is new on the ledger, and it gives the entropy (rate) forms of both coding bounds. It closes the gap named in pr-206-3311d7cf963e-c2500e1f9368: \"Left open from pr-169's list: the asymptotic rate-versus-binary-entropy form of Gilbert–Varshamov\", and the matching part of pr-169-a4d76492e6a8-4496b627be94: \"no linear code, parity-check matrix or asymptotic rate-versus-binary-entropy form is proved\" (pr-206 supplied the linear code; the entropy form is supplied here). Taking logarithms, (1) says linear codes of rate ≥ 1 − H((d−2)/(n−1)) exist, and (4) says no code of distance 2t+1 has rate above 1 − H(t/n) + log₂(n+1)/n. New compared with pr-169 and pr-206, which bound only the ball sum itself: the binomial identity, the maximum-term lemma and both entropy comparisons, all proved in ℕ under pr-206's seven imports. The estimates are classical (textbook), formalized here, not discovered.",
+  "research_direction": "Entropy (rate) forms of the binary Gilbert–Varshamov and Hamming bounds on the pr-169/pr-206 model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+        "title": "Error detecting and error correcting codes",
+        "authors": [
+          "R. W. Hamming"
+        ],
+        "relationship": "Classical source of the sphere-packing bound whose entropy form is conjunct (4).",
+        "priority_evidence": "Published in Bell System Technical Journal 29(2), 1950."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/206",
+        "title": "Linear codes on pr-169's model: Hamming codes of length 2^r - 1 are perfect, and Varshamov's parity-check codes have distance d and >= 2^(n-m) words",
+        "authors": [
+          "filipmm (pr-206)"
+        ],
+        "relationship": "Dependency: HammingLinear.result.2.2 (Varshamov's parity-check code) is applied in conjunct (1); its limitations name the entropy form as open.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #206), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/169",
+        "title": "Binary Gilbert-Varshamov, Hamming and Singleton bounds",
+        "authors": [
+          "QdanF (pr-169)"
+        ],
+        "relationship": "In the closure: CodingBounds.vol, IsCode and the Hamming bound used in conjunct (4); its limitations name the entropy form as not proved.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #169), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the records of pr-206 and pr-169 on the research branch of MuncleUscles/p-vs-np were read; both name the rate-versus-binary-entropy form as open, and no open or merged PR proves it. The proof was written against the exact pr-206/pr-169 sources and checked in the pinned Lean 4.36 image. No search for external proof-assistant formalizations was made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hamming-ball-entropy-gv.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hamming-ball-entropy-gv.json --lean (dependency pr-206 and its closure pr-169 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-206-3311d7cf963e-c2500e1f9368",
+      "use": "HammingLinear.result.2.2 (pr-206's Varshamov parity-check theorem) is applied in the first conjunct of HammingBallEntropy.result: entropy_implies_varshamov turns the entropy hypothesis into pr-206's ball-sum hypothesis Σ_{i<d−1} C(n−1,i) < 2^m via the new upper estimate (2), and the proof then applies HammingLinear.result.2.2 n m d. pr-169 (in pr-206's closure) supplies CodingBounds.vol, IsCode and CodingBounds.hamming, used in conjunct (4).",
+      "importance": "Essential: pr-206 supplies the linear code whose hypothesis the new estimate discharges; pr-169, in its closure, supplies the code model and the Hamming bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statement, proof and this record were prepared by an AI coding agent (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The code model and the ball-sum forms of Varshamov's and Hamming's bounds are pr-169's and pr-206's; the entropy estimates are classical. No third-party code was copied."
+  },
+  "limitations": "A formalization of classical estimates; no P-versus-NP consequence is claimed. Everything is a finite inequality in ℕ: no real logarithm or binary entropy function H appears, so the rate statements 1 − H(δ) and 1 − H(t/n) + log₂(n+1)/n are the logarithmic readings of (1) and (4), not proved limits. The upper estimate (2) needs 2k ≤ n (it fails for k > n/2, e.g. n = 10, k = 6); conjunct (1) inherits 2(d−2) ≤ n−1. The lower estimate (3) loses the factor n+1, so (4) is off from the sphere-packing rate by log₂(n+1)/n. Subtraction is truncated (0^0 = 1), which makes the boundary cases k = 0 and k = n hold trivially. Conjunct (1) is existential and inherits pr-206's construction; no decoding is given. Binary codes only. The official open-agent check --lean has not been run on this record; the artifact passes the pinned local verifier (verify_full_lean.py) with pr-206 and pr-169 fetched by exact bundle hash.",
+  "prior_art": [
+    {
+      "reference": "R. R. Varshamov, Estimate of the number of signals in error correcting codes, Doklady Akademii Nauk SSSR 117 (1957), 739–741.",
+      "relationship": "Source of the parity-check construction (formalized in pr-206); conjunct (1) is its entropy form."
+    },
+    {
+      "reference": "R. W. Hamming, Error detecting and error correcting codes, Bell System Technical Journal 29(2) (1950), 147-160. https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+      "relationship": "Source of the sphere-packing bound; conjunct (4) is its entropy form."
+    },
+    {
+      "reference": "E. N. Gilbert, A comparison of signalling alphabets, Bell System Technical Journal 31(3) (1952), 504-522. https://doi.org/10.1002/j.1538-7305.1952.tb01393.x",
+      "relationship": "Source of the Gilbert–Varshamov bound and its rate form 1 − H(δ), named in the pr-206/pr-169 gap."
+    },
+    {
+      "reference": "Accepted track contribution pr-206-3311d7cf963e-c2500e1f9368 (hamming-perfect-varshamov-linear, PR #206)",
+      "relationship": "Imported formal dependency: HammingLinear.result.2.2, the linear Varshamov code used in conjunct (1); its limitations name the entropy form as left open."
+    },
+    {
+      "reference": "Accepted track contribution pr-169-a4d76492e6a8-4496b627be94 (binary-gilbert-varshamov-hamming-singleton, PR #169)",
+      "relationship": "In the closure: CodingBounds.vol, IsCode and the Hamming bound used in conjunct (4); its limitations name the entropy form as not proved."
+    }
+  ]
+}

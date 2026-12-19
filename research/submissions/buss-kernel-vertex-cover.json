@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Buss kernel for vertex cover on pr-171's hitting set: high-degree rule, reduction step, at most k² edges and k²+k vertices",
+  "research_direction": "Parameterized complexity: Buss kernel for vertex cover on pr-171's bounded search tree",
+  "claim": "On pr-171's hitting-set model (search, treeBound over List (List α)), for instances where every set has length at most 2, BussKernel.result proves three facts. (1) High-degree forcing and search equivalence (cites BoundedSearch.result.1): if a vertex v has more than k distinct neighbors (other vertices appearing in some set containing v), then v lies in every hitting set of size at most k, and search k sets = true iff there is a hitting set of size at most k that contains v. (2) One-step kernel reduction: if deg v sets > k+1, then a hitting set of size at most k+1 exists for sets iff a hitting set of size at most k exists for reduce v sets (the sets not hit by v, pr-171's branch). (3) Kernel size bound (Buss counting argument): if every set has length at most 2, every vertex has degree at most k, and some hitting set C of size at most k exists, then at most k*k distinct vertices appear outside C, at most k*k + k distinct vertices appear in any set, at most k*k + k distinct sets occur when sets are counted as finsets ((sets.map List.toFinset).toFinset.card; singletons {c} add at most one per cover vertex), and at most k*k distinct sets occur when every set has exactly two distinct elements (s.toFinset.card = 2), i.e. the reduced graph has at most k^2 edges. Proof: every distinct set contains some c in C and is {c} or {c, w} with w one of the at most k distinct neighbours of c.",
+  "novelty": "This record adds the degree rule and the k'^2 counting for the d=2 (vertex-cover) case on pr-171's model, closing the gap pr-194 named: \"For d = 2, 2k² sets is weaker than Buss's kernel with at most k² edges; this is not the standard vertex-cover kernel.\" pr-194 gives a sunflower kernel for general d-Hitting Set (equivalent instance with <= d!*k^d sets) but explicitly leaves the standard Buss vertex-cover kernel open. New relative to credited records: the high-degree forcing rule (a vertex with more than k distinct neighbors is in every small vertex cover), the one-step reduction equivalence on pr-171's search/branch operation, and the kernel size bound for a reduced yes-instance: at most k*k distinct edges (k*k + k distinct sets when singletons occur) and at most k*k + k vertices. The kernel is the classical Buss degree reduction (Buss 1993; Downey-Fellows 1999); no priority is claimed. The contribution is the kernel-checked formalization on pr-171's exact definitions.",
+  "limitations": "Formalization of a classical kernel; no new mathematics and no P-versus-NP consequence is claimed. The degree is the number of distinct neighbors (distinct vertices w != v appearing in some set containing v), which matches graph degree on simple graphs but is stated over pr-171's list model; lists may contain duplicates or repeated elements. The reduction is proved as a one-step equivalence (remove one forced vertex), not as a fully iterated algorithm with a termination measure or running time. The bounds are proved for a reduced yes-instance (no vertex of degree > k). Edges are counted as distinct finsets, so repeated or reordered copies of the same set in the list count once; the list length itself is not bounded. The k*k edge bound assumes every set has two distinct elements; with singleton sets allowed the bound is k*k + k. No crown reduction, LP kernel, or Nemhauser-Trotter kernel is formalized. No FPT running-time bound is formalized.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution pr-171-a0a703c9d988-3efce3f66196 (bounded-search-tree-hitting-set, PR #171), by @QdanF",
+      "relationship": "Imported formal dependency: search, nodes, treeBound and BoundedSearch.result.1 (search correctness) are used; result.1 is cited first in the high-degree forcing/search equivalence."
+    },
+    {
+      "reference": "Accepted track contribution pr-194-0fe44599b3fa-73747fcd9d1a (sunflower-hitting-set-kernel, PR #194), by @filipmm",
+      "relationship": "Prior kernel on pr-171: sunflower kernel for d-Hitting Set. Its limitations name the gap closed here (d=2 gives 2k^2 sets, weaker than Buss's k^2-edge vertex-cover kernel). Not a dependency."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0222038",
+      "relationship": "Buss, J. F. and Goldsmith, J. (1993), Nondeterminism within P, SIAM J. Comput. 22(3), 560-572: source of Buss's vertex-cover kernel/high-degree rule. No priority is claimed."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-1-4612-0515-9",
+      "relationship": "Downey, R. G. and Fellows, M. R. (1999), Parameterized Complexity, Springer: textbook treatment of the Buss kernel."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-319-21275-3",
+      "relationship": "Cygan, M. et al. (2015), Parameterized Algorithms, Springer, Chapter 2: textbook presentation of Buss's kernelization for Vertex Cover."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0222038",
+        "title": "Nondeterminism within P",
+        "authors": [
+          "Jonathan F. Buss",
+          "Judy Goldsmith"
+        ],
+        "relationship": "Source of the high-degree rule and Buss kernel for vertex cover formalized here.",
+        "priority_evidence": "Published in SIAM Journal on Computing 22(3), 1993, pages 560-572."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-1-4612-0515-9",
+        "title": "Parameterized Complexity",
+        "authors": [
+          "Rodney G. Downey",
+          "Michael R. Fellows"
+        ],
+        "relationship": "Textbook source of the Buss kernel and its counting argument.",
+        "priority_evidence": "Springer Monographs in Computer Science, 1999."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/194",
+        "title": "Sunflower kernel for d-Hitting Set on pr-171's search",
+        "authors": [
+          "filipmm (pr-194)"
+        ],
+        "relationship": "Names the gap this record closes: its d=2 sunflower kernel gives 2k^2 sets, weaker than Buss's k^2-edge vertex-cover kernel.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #194), 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/171",
+        "title": "Bounded search tree for hitting set",
+        "authors": [
+          "QdanF (pr-171)"
+        ],
+        "relationship": "Supplies search, reduce/branch, and the search-correctness theorem used as the first dependency citation.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #171), 2026."
+      }
+    ],
+    "discovery_basis": "The pr-194 limitations on the p-vs-np research branch name the missing Buss vertex-cover kernel. The proof was written against pr-171's exact list/Finset model: high-degree forcing by a distinct-neighbor counting argument (a missed high-degree vertex would require all its distinct neighbors in the cover), one-step reduction by erasing the forced vertex, the k*k+k vertex bound by covering outside vertices with neighbor-sets of the hitting set, and the k*k edge bound by covering each distinct set {c, w} with the pairs at a cover vertex c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/buss-kernel-vertex-cover.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/buss-kernel-vertex-cover.json --lean (dependency pr-171 fetched by exact bundle hash; pr-171 has no dependencies)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-171-a0a703c9d988-3efce3f66196",
+      "use": "BoundedSearch.search/reduce-branch model and BoundedSearch.result.1 (search k sets = true iff some Finset of card <= k hits every set) are used; result.1 is cited first in the high-degree forcing/search equivalence conjunct.",
+      "importance": "Essential: the search/hitting-set definitions and correctness theorem are pr-171's."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Codex/Claude, OpenAI/Anthropic) operating for the owner of the signing wallet, who chose the direction. The Buss high-degree rule and kernel are classical (Buss-Goldsmith 1993; Downey-Fellows 1999); the search and its correctness are pr-171's (QdanF). No third-party code was copied."
+  }
+}

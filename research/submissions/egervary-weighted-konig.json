@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Egervary's theorem: max-weight perfect matching equals min integral potential sum",
+  "research_direction": "Weighted bipartite matching: Egervary duality via Konig on the equality graph",
+  "claim": "For finite types α, β with |α| = |β| and an integer weight matrix w : α → β → ℤ, define feasible integral potentials as u : α → ℤ, v : β → ℤ with u a + v b ≥ w a b for all a,b, the weight of a perfect matching e : α ≃ β as ∑ a, w a (e a), and the potential sum as (∑ a, u a) + (∑ b, v b). The kernel-checked theorem proves two conjuncts. (1) Strong duality (Egervary): there exist a perfect matching e and feasible potentials (u,v) with ∑ a, w a (e a) = (∑ a, u a) + (∑ b, v b). (2) Weak duality: for every perfect matching e and every feasible (u,v), ∑ a, w a (e a) ≤ (∑ a, u a) + (∑ b, v b). Together these give that the maximum-weight perfect matching equals the minimum feasible potential sum.",
+  "novelty": "Dual adjustment with König on the equality graph: this closes the Egervary/weighted-matching part of the gap named in the credited Konig-Hall record pr-192-18893b82a549-521cc880a3cd (KonigHall, #192), whose limitations state: \"weighted matching and Egervary's theorem, fractional matching and cover LP duality, Menger's theorem, edge-disjoint paths and Dilworth decomposition are not formalized\". The new argument starts from a feasible potential (row maxima, zero column potentials), applies pr-192's KonigHall.result to the Boolean equality graph r a b := decide (u a + v b = w a b), and when the minimum vertex cover (A,B) has |A|+|B| < |α| adjusts potentials by (-1 off A, +1 on B): uncovered non-tight edges keep slack >= 1 so feasibility is preserved, while the total potential drops by |α| - |A| - |B| > 0; integer well-founded descent yields a tight equality graph with a perfect matching whose weight equals the potential sum. This is not a re-proof of König/Hall (pr-192 is cited as a dependency); the weighted duality and the potential-adjustment argument are new on the ledger. The assignment-problem linear-programming duality reading is noted in text only; no LP formalism is introduced.",
+  "limitations": "Classical formalization (Egervary 1931 / Kuhn 1955 assignment duality); no P-versus-NP consequence is claimed and no algorithm, running time, or complexity class is formalized. Weights and potentials are integers (ℤ), matching is a bijection on equal-cardinality finite types (the balanced/perfect assignment case). Not formalized here: fractional matching, general LP duality, min-cost non-perfect assignment, rectangular matrices, real/rational weights, Menger's theorem, edge-disjoint paths, or Dilworth decomposition (the remaining parts of pr-192's named gap). The descent is proved by strong induction on the integer slack rather than by an explicit Hungarian-algorithm iteration; no polynomial-time bound is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1002/nav.3800020109",
+      "relationship": "Kuhn, H.W. (1955), The Hungarian Method for the assignment problem, Naval Research Logistics Quarterly 2, 83-97: assignment-problem duality / Hungarian-method presentation of Egervary's theorem (Egervary 1931, Matematikai es Fizikai Lapok 38, 16-28) for the maximum-weight perfect matching."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/192",
+      "relationship": "Credited Konig-Hall record (pr-192-18893b82a549-521cc880a3cd) whose KonigHall.result is the dependency; its limitation names Egervary's theorem / weighted matching as not formalized."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1002/nav.3800020109",
+        "title": "The Hungarian Method for the assignment problem",
+        "authors": [
+          "Harold W. Kuhn"
+        ],
+        "relationship": "Assignment-problem formulation and dual potentials for Egervary's theorem (origin: Egervary, Matematikai es Fizikai Lapok 38 (1931), 16-28).",
+        "priority_evidence": "Naval Research Logistics Quarterly 2 (1955), 83-97; Egervary original 1931 cited therein."
+      }
+    ],
+    "discovery_basis": "Classical dual-adjustment argument formalized against pr-192's KonigHall model: a minimum-total-sum feasible potential has an equality graph whose minimum cover has size |α| (else a ±1 adjustment on the cover is feasible and cheaper), so KonigHall yields a perfect tight matching with weight equal to the potential sum. No priority is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/egervary-weighted-konig.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/egervary-weighted-konig.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-192-18893b82a549-521cc880a3cd",
+      "use": "KonigHall.result is applied to the equality graph r a b := decide (u a + v b = w a b) to obtain a matching and an equal-size vertex cover (A,B); the cover drives the dual adjustment and the matching becomes a perfect tight assignment when |A|+|B| = |α|.",
+      "importance": "Essential: KonigHall.result on the equality graph provides the matching/cover pair that makes the dual-adjustment argument work; without it there is no certified tight perfect matching or cover-driven potential decrease."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "Original Lean formalization prepared with AI assistance under the contributor's direction. Egervary's theorem (1931) and Kuhn's assignment formulation (1955) are attributed above; Konig-Hall is used via credited pr-192; no priority for classical results is claimed."
+  }
+}

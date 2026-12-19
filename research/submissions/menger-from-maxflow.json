@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "Menger's edge theorem on pr-191 by flow decomposition: in a unit-capacity digraph the maximum number of edge-disjoint s–t paths equals the minimum s–t cut",
+  "claim": "MengerDecomp.result works on pr-191's model: cap : V → V → ℤ on a finite vertex type, skew-symmetric integral flows MaxFlowMinCut.IsFlow, value MaxFlowMinCut.net f s and cut capacity MaxFlowMinCut.cutCap cap S. Assume s ≠ t and every cap u v is 0 or 1 (the digraph with an edge u→v iff cap u v = 1). GPath cap s t p says the list p of pairs is an s–t walk: p = [(s,v₁),(v₁,v₂),…,(v_k,t)] with each pair an edge. Two paths are edge-disjoint when p.toFinset and q.toFinset are disjoint. Part (1): there are a finite set P of pairwise edge-disjoint s–t paths and a set S with s ∈ S, t ∉ S such that |P| = cutCap cap S, S has minimum capacity among all s–t cuts, every feasible flow has value at most |P|, and every set Q of pairwise edge-disjoint s–t paths has |Q| ≤ |P|. So the maximum number of edge-disjoint s–t paths equals the minimum number of edges in an s–t cut and the maximum flow value. Part (2), flow decomposition: every feasible flow f of value n ≥ 0 yields n pairwise edge-disjoint s–t paths with f = 1 on every edge of every path. Part (3), weak duality: any finite set of pairwise edge-disjoint s–t walks has at most cutCap cap S members for every s–t cut S. Method: part (1) takes the maximum flow and minimum cut from MaxFlowMinCut.result and applies part (2) to the maximum flow. Part (2) inducts on n: in a flow of positive value t is reachable from s along edges with f = 1 (otherwise the net flow out of the reachable set, which equals the value by conservation, would be ≤ 0); cutting out repeated vertices turns the reachability into a path without repeated vertices; subtracting one unit along it gives a feasible flow of value n − 1 that is 0 on the path's edges and 1 only where f was 1, so the paths obtained from it by induction avoid the new path. Part (3) picks on each walk an edge leaving S; disjointness makes the choice injective into the cut edges.",
+  "novelty": "The new step is integral flow decomposition on pr-191's model: a feasible flow of value n is peeled into n pairwise edge-disjoint s–t paths (find a simple path in the positive-flow support, subtract one unit, induct), which combined with pr-191's max-flow/min-cut gives Menger's edge theorem. It closes gaps named by two credited records: pr-191 (pr-191-e74f551b7af8-8c2fd81b6c47) says \"The applications that make flow central - bipartite matching and Konig's theorem, Hall's condition, Menger's theorem, edge-disjoint paths - are not conjuncts here\", and pr-192 (pr-192-18893b82a549-521cc880a3cd) says \"weighted matching and Egervary's theorem, fractional matching and cover LP duality, Menger's theorem, edge-disjoint paths and Dilworth decomposition are not formalized\". pr-191's theorem is cited, not re-proved: the maximum flow and the minimum cut come from MaxFlowMinCut.result, and the new work is the path extraction, the unit subtraction with its invariants (feasibility, conservation away from s and t, value drop by one, zero on the peeled path, no new unit edges), the disjointness induction and the counting of cut edges. Open PR #201 proves only the weak direction (disjoint walks are bounded by every cut) on its own edge relation without a flow model; here weak duality is part (3) only, and the content is the strong direction and the equality max paths = min cut. Menger's theorem (1927) and the flow route (Ford–Fulkerson 1956) are classical; provenance is formalization and no priority is claimed.",
+  "prior_art": [
+    {
+      "reference": "K. Menger, Zur allgemeinen Kurventheorie, Fundamenta Mathematicae 10 (1927) 96–115, https://doi.org/10.4064/fm-10-1-96-115",
+      "relationship": "Menger's theorem on disjoint paths and separating sets; the directed edge version for unit capacities is formalized here."
+    },
+    {
+      "reference": "L. R. Ford Jr., D. R. Fulkerson, Maximal flow through a network, Canadian Journal of Mathematics 8 (1956) 399–404, https://doi.org/10.4153/CJM-1956-045-5",
+      "relationship": "Max-flow min-cut; the derivation of the edge-disjoint paths theorem from an integral maximum flow by path decomposition is the classical route followed here."
+    },
+    {
+      "reference": "Accepted track contribution pr-191-e74f551b7af8-8c2fd81b6c47 (max-flow-min-cut-integral, PR #191)",
+      "relationship": "Imported formal dependency: the flow model and MaxFlowMinCut.result (maximum flow equals minimum cut); its limitations name Menger's theorem and edge-disjoint paths as not covered."
+    },
+    {
+      "reference": "Accepted track contribution pr-192-18893b82a549-521cc880a3cd (konig-hall-bipartite-matching, PR #192)",
+      "relationship": "Names Menger's theorem and edge-disjoint paths as not formalized; separate model, not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/201",
+      "relationship": "Open PR (zengjingsi): weak direction only, edge-disjoint walks bounded by every cut, own edge relation, no flow model or decomposition. Not imported."
+    }
+  ],
+  "research_direction": "Applications of pr-191's integral max-flow min-cut: flow decomposition and Menger-type disjoint-path theorems",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.4064/fm-10-1-96-115",
+        "title": "Zur allgemeinen Kurventheorie",
+        "authors": [
+          "Karl Menger"
+        ],
+        "relationship": "Source of the theorem formalized here.",
+        "priority_evidence": "Published in Fundamenta Mathematicae 10, 1927."
+      },
+      {
+        "reference": "https://doi.org/10.4153/CJM-1956-045-5",
+        "title": "Maximal Flow Through a Network",
+        "authors": [
+          "L. R. Ford Jr.",
+          "D. R. Fulkerson"
+        ],
+        "relationship": "Max-flow min-cut and the flow route to edge-disjoint paths.",
+        "priority_evidence": "Published in Canadian Journal of Mathematics 8, 1956."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/191",
+        "title": "Integral max-flow min-cut with the augmenting-path criterion, exactly",
+        "authors": [
+          "QdanF (pr-191)"
+        ],
+        "relationship": "Supplies the flow model and the maximum flow / minimum cut used in part (1).",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #191), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the credited records on the research branch of MuncleUscles/p-vs-np were read; pr-191 and pr-192 both name Menger's theorem and edge-disjoint paths as not formalized. A search of all 210 PR titles for Menger, edge-disjoint, flow decomposition and path packing found only open PR #201 (weak direction only). No search for external proof-assistant formalizations was made. The proof was checked in the pinned Lean 4.36 image and with the track's pinned verifier (b02a481) locally."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/menger-from-maxflow.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/menger-from-maxflow.json --lean (dependency pr-191 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-191-e74f551b7af8-8c2fd81b6c47",
+      "use": "Part (1) applies MaxFlowMinCut.result part (2) to obtain a maximum flow f and a minimum cut S with net f s = cutCap cap S, then decomposes f into that many edge-disjoint paths. IsFlow, net and cutCap are pr-191's definitions.",
+      "importance": "Essential: the maximum flow and minimum cut are pr-191's; the decomposition into paths is new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by AI coding agents (Claude, Anthropic) operating for the owner of the signing wallet, who chose the direction. The theorem is Menger's and the flow route Ford and Fulkerson's; the flow model and max-flow/min-cut are pr-191's. No third-party code was copied."
+  },
+  "limitations": "Only the directed edge version with unit capacities (cap u v ∈ {0, 1}) is proved: the vertex-disjoint version, undirected graphs and the general integral decomposition of flows with larger capacities into paths with multiplicities are not formalized. Paths are edge lists forming s–t walks; the paths built in parts (1) and (2) have no repeated vertex, but the statement only asserts that they are walks, and part (3) holds for arbitrary walks. Flow cycles are not decomposed: part (2) extracts value-many paths and ignores any circulation left in f. The cut in part (1) is the one from pr-191's theorem, its capacity counting the edges u→v with u ∈ S, v ∉ S. No algorithm or running time is formalized (path extraction uses inductive reachability), and no P-versus-NP consequence is claimed."
+}

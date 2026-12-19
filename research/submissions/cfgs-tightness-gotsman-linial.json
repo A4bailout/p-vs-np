@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "p-vs-np",
+  "kind": "lemma",
+  "title": "CFGS tightness of Huang part (1) on pr-152: a 2^(k²−1)+1-vertex induced subgraph of Q_{k²} with max degree k",
+  "claim": "CFGSTight.result is stated on pr-100's cube/flip/sens/coefZ notions and pr-152's orAnd function. (1) Citing pr-152 (HuangTight.result.1): for k ≥ 1 and a bijection e : ι ≃ Fin k × Fin k, orAnd e has some input of sensitivity exactly k and |ι| = k*k. (2) The Gotsman–Linial converse step: for k ≥ 1, there exists H : Finset (ι → Bool) with 2^(k*k-1)+1 ≤ H.card and, for every x ∈ H, (univ.filter fun i => HuangSens.flip i x ∈ H).card ≤ k. The proof takes f = orAnd e and t(x) = sgZ(f x) * ∏ i, sgZ(x i) (the f⊕parity character). pr-152 gives coefZ f univ = ∑ t = 2, so the side H = {x | t x = 1} has 2*|H| - 2^(k*k) = 2 and hence |H| ≥ 2^(k*k-1)+1; and t(flip i x) = t(x) iff f(flip i x) ≠ f x because parity flips on a cube edge, so the induced degree of x in H is sens f x ≤ k (pr-152). This is the tightness of pr-100 part (1) (max degree ≥ √|ι|) on Q_{k*k}.",
+  "novelty": "The converse Gotsman–Linial step (full degree => a large f⊕parity side whose induced adjacency is exactly f-sensitivity) is formalized to close two named gaps: pr-152 (pr-152-99aa9e60485c-8fba2aed7ef1) states \"The Chung–Füredi–Graham–Seymour induced-subgraph construction showing tightness of part (1) is not formalized.\" and pr-100 (pr-100-f00890bc0bec-518c92bf74e1) states \"and the √n bound's tightness (Chung–Füredi–Graham–Seymour) is not formalized.\" pr-100 uses only the forward Gotsman–Linial direction to prove the lower bound; pr-152 gives the function (degree k², sensitivity k) but not the induced-subgraph side. The new content is the converse direction plus the exact side count |H| ≥ 2^(k*k-1)+1, applied to pr-152's function on pr-100's cube/flip notions. The CFGS/Gotsman–Linial construction is classical (Chung–Füredi–Graham–Seymour 1988; Gotsman–Linial 1992); no priority is claimed. This is a formalization combining credited ingredients with the converse step made explicit, not a new extremal result.",
+  "prior_art": [
+    {
+      "reference": "F. R. K. Chung, Z. Füredi, R. L. Graham, P. Seymour, On induced subgraphs of the cube, J. Combin. Theory Ser. A 49(1):180-187, 1988, https://doi.org/10.1016/0097-3165(88)90034-9",
+      "relationship": "Source of the induced-subgraph tightness construction for Huang's cube degree bound; this record formalizes it on the track's model."
+    },
+    {
+      "reference": "C. Gotsman, N. Linial, The equivalence of two problems on the cube, J. Combin. Theory Ser. A 61(1):142-146, 1992, https://doi.org/10.1016/0097-3165(92)90060-8",
+      "relationship": "Source of the equivalence/connection between Fourier degree and induced-cube degree used in the converse step (full degree => large constant-parity side)."
+    },
+    {
+      "reference": "H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, Annals of Mathematics 190(3):949-955, 2019, https://doi.org/10.4007/annals.2019.190.3.6",
+      "relationship": "Proves the lower bound whose tightness (pr-100 part 1) this record witnesses."
+    },
+    {
+      "reference": "Accepted track contributions pr-100-f00890bc0bec-518c92bf74e1 (huang-sensitivity, PR #100) and pr-152-99aa9e60485c-8fba2aed7ef1 (huang-sensitivity-tight, PR #152)",
+      "relationship": "Imported formal dependency is pr-152 (which depends on pr-100): pr-152 supplies orAnd, degree k^2 and sensitivity <= k; pr-100 supplies cube/flip/sens/coefZ notions and the part-(1) lower bound being tightened."
+    }
+  ],
+  "research_direction": "Tightness of Huang's induced-subgraph bound via the Gotsman–Linial converse on pr-152's OR-of-ANDs",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/0097-3165(88)90034-9",
+        "title": "On induced subgraphs of the cube",
+        "authors": [
+          "F. R. K. Chung",
+          "Zoltan Furedi",
+          "R. L. Graham",
+          "P. Seymour"
+        ],
+        "relationship": "Classical induced-subgraph tightness construction (CFGS) formalized here.",
+        "priority_evidence": "Published in J. Combin. Theory Ser. A 49(1):180-187, 1988."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0097-3165(92)90060-8",
+        "title": "The equivalence of two problems on the cube",
+        "authors": [
+          "Craig Gotsman",
+          "Nathan Linial"
+        ],
+        "relationship": "Classical source of the degree/parity-side equivalence; the converse direction is made explicit in the proof.",
+        "priority_evidence": "Published in J. Combin. Theory Ser. A 61(1):142-146, 1992."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/152",
+        "title": "Huang's sensitivity bound is tight: OR of k ANDs of k bits has full degree k^2 and sensitivity exactly k",
+        "authors": [
+          "filipmm (pr-152)"
+        ],
+        "relationship": "Credited dependency supplying the function and its degree/sensitivity properties; its limitation names this gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #152), December 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/100",
+        "title": "Huang's sensitivity theorem",
+        "authors": [
+          "MuncleUscles (pr-100)"
+        ],
+        "relationship": "Credited record whose part (1) is tightened and whose limitation names this gap.",
+        "priority_evidence": "Credited formal contribution on the P vs NP ledger (PR #100), December 2026."
+      }
+    ],
+    "discovery_basis": "On 2026-12-19 the credited records on MuncleUscles/p-vs-np research were read; pr-100 and pr-152 both name the CFGS induced-subgraph tightness of Huang part (1) as unformalized. The converse Gotsman–Linial step was applied to pr-152's existing orAnd/coefZ/sens lemmas on pr-100's cube model and checked in the pinned Lean 4.36 image. No external proof-assistant formalization was searched for."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cfgs-tightness-gotsman-linial.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/cfgs-tightness-gotsman-linial.json --lean (dependency pr-152 fetched by exact bundle hash)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-152-99aa9e60485c-8fba2aed7ef1",
+      "use": "Conjunct 1 cites HuangTight.result.1 (degree k^2 and sensitivity witness). Conjunct 2 uses HuangTight.result.2.1 (coefZ f univ = 2, the full-degree/nonzero top Fourier coefficient) and HuangTight.result.2.2 (sens f x <= k) to build the f⊕parity side and bound its induced degree.",
+      "importance": "Essential: pr-152 supplies the function (orAnd) and its degree/sensitivity properties; the new converse step is applied to it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "The Lean statements, proofs and this record were prepared by an AI coding agent (Codex, OpenAI) operating for the owner of the signing wallet, who chose the direction. The mathematical construction is classical (Chung–Füredi–Graham–Seymour 1988; Gotsman–Linial 1992) applied to pr-152's function on pr-100's model; no priority is claimed. No third-party code was copied."
+  },
+  "limitations": "This is a formalization of a classical tightness construction, not a new extremal result. It covers only n = k^2 (pr-152's parameter). The induced subgraph is stated as a Finset with the pr-100 flip-adjacency (max degree ≤ k, size ≥ 2^(k*k-1)+1), not as a separate graph object; it witnesses tightness of pr-100 part (1) but does not re-prove pr-100. The converse step is proved only for this f⊕parity side, not as a general Gotsman–Linial equivalence. No P-versus-NP consequence is claimed. The official hosted verifier (check --lean) was not run here; only the local official verify_full_lean.py was run."
+}
